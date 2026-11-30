@@ -1,17 +1,6 @@
 {
-  "generated_at": "2026-11-30T14:23:30.705842+00:00",
+  "generated_at": "2026-11-30T14:43:57.601670+00:00",
   "threshold": 3,
-  "active_alerts": 1,
-  "alerts": [
-    {
-      "source": "Rigspolitiet/politi.dk",
-      "severity": "error",
-      "consecutive_failures": 9,
-      "message": "Kilden har fejlet teknisk i 9 kørsel(er) i træk.",
-      "errors": [
-        "Politiets officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7e604b912120>, 'Connection to politi.dk timed out. (connect timeout=12)'))",
-        "Liste kunne ikke hentes: https://politi.dk/nyhedsliste?district=Rigspolitiet: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7e604c6c4f50>, 'Connection to politi.dk timed out. (connect timeout=12)'))"
-      ]
-    }
-  ]
+  "active_alerts": 0,
+  "alerts": []
 }
