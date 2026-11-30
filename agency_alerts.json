@@ -1,25 +1,16 @@
 {
-  "generated_at": "2026-11-30T13:53:32.610956+00:00",
+  "generated_at": "2026-11-30T14:23:30.705842+00:00",
   "threshold": 3,
-  "active_alerts": 2,
+  "active_alerts": 1,
   "alerts": [
     {
       "source": "Rigspolitiet/politi.dk",
       "severity": "error",
-      "consecutive_failures": 8,
-      "message": "Kilden har fejlet teknisk i 8 kørsel(er) i træk.",
+      "consecutive_failures": 9,
+      "message": "Kilden har fejlet teknisk i 9 kørsel(er) i træk.",
       "errors": [
-        "Politiets officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7f5fdf4a8cb0>, 'Connection to politi.dk timed out. (connect timeout=12)'))",
-        "Liste kunne ikke hentes: https://politi.dk/nyhedsliste?district=Rigspolitiet: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7f5fded8a9c0>, 'Connection to politi.dk timed out. (connect timeout=12)'))"
-      ]
-    },
-    {
-      "source": "PET",
-      "severity": "error",
-      "consecutive_failures": 8,
-      "message": "Kilden har fejlet teknisk i 8 kørsel(er) i træk.",
-      "errors": [
-        "Liste kunne ikke hentes: https://pet.dk/: HTTPSConnectionPool(host='pet.dk', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='pet.dk', port=443) at 0x7f5fdf20daf0>, 'Connection to pet.dk timed out. (connect timeout=12)'))"
+        "Politiets officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7e604b912120>, 'Connection to politi.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://politi.dk/nyhedsliste?district=Rigspolitiet: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7e604c6c4f50>, 'Connection to politi.dk timed out. (connect timeout=12)'))"
       ]
     }
   ]
