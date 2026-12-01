@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-01T08:14:03.831730+00:00",
+  "generated_at": "2026-12-01T08:43:35.384522+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 504,
+  "total_rejected": 505,
   "summary_by_reason": {
     "before_archive_start": 493,
+    "missing_safe_publication_date": 1,
     "source_filter_mismatch": 11
   },
   "rejected": [
@@ -4868,6 +4869,15 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2022-04-21T06:58:16+00:00"
+    },
+    {
+      "source": "Miljøstyrelsen",
+      "title": "Den første danske plan for naturgenopretning sendes i høring",
+      "url": "https://mst.dk/nyheder/2026/december/den-foerste-danske-plan-for-naturgenopretning-sendes-i-hoering",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Officielt MST-nyheds-API",
+      "detail": ""
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
