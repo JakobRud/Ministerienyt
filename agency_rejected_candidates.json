@@ -1,10 +1,9 @@
 {
-  "generated_at": "2026-12-01T07:14:02.824471+00:00",
+  "generated_at": "2026-12-01T07:43:34.581038+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 493,
+  "total_rejected": 492,
   "summary_by_reason": {
     "before_archive_start": 481,
-    "missing_safe_publication_date": 1,
     "source_filter_mismatch": 11
   },
   "rejected": [
@@ -4749,15 +4748,6 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2022-04-21T06:58:16+00:00"
-    },
-    {
-      "source": "Miljøstyrelsen",
-      "title": "Den danske vandsektor leverer gode resultater",
-      "url": "https://mst.dk/nyheder/2026/december/den-danske-vandsektor-leverer-gode-resultater",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Officielt MST-nyheds-API",
-      "detail": ""
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
