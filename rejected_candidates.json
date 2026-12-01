@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-01T06:09:24.279957+00:00",
+  "generated_at": "2026-12-01T06:39:30.493580+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 875,
+  "total_rejected": 876,
   "summary_by_reason": {
-    "before_archive_start": 875
+    "before_archive_start": 876
   },
   "rejected": [
     {
@@ -748,6 +748,16 @@
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "HTML",
       "detail": ""
+    },
+    {
+      "source": "Justitsministeriet",
+      "title": "Grønt lys til at politiet kan få udbetalt overarbejdstimer",
+      "url": "https://www.justitsministeriet.dk/pressemeddelelse/groent-lys-til-at-politiet-kan-faa-udbetalt-overarbejdstimer/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2015-07-02T10:00:00+00:00"
     },
     {
       "source": "Justitsministeriet",
