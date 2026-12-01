@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-01T10:53:46.405485+00:00",
+  "generated_at": "2026-12-01T21:41:35.069336+00:00",
   "full_audit": true,
   "source_count": 22,
   "technical_ok": 22,
@@ -134,11 +134,12 @@
       "technical_ok": true,
       "self_test": "pass",
       "methods": [
-        "GoBasic API",
         "HTML",
         "Sitemap"
       ],
-      "redirects": [],
+      "redirects": [
+        "https://www.digmin.dk/digitalisering/nyheder/nyhedsarkiv/2026 -> https://fudm.dk/"
+      ],
       "unexpected_redirects": [],
       "errors": []
     },
@@ -259,7 +260,6 @@
       "technical_ok": true,
       "self_test": "pass",
       "methods": [
-        "RSS/Atom",
         "Sitemap"
       ],
       "redirects": [],
@@ -279,10 +279,8 @@
       ],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
-      "methods": [
-        "Sitemap"
-      ],
+      "self_test": "warn",
+      "methods": [],
       "redirects": [
         "https://skm.dk/aktuelt/presse-nyheder/pressemeddelelser -> https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser",
         "https://skm.dk/aktuelt/presse-nyheder/nyheder -> https://svmn.dk/aktuelt/presse-nyheder/nyheder"
@@ -346,13 +344,15 @@
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "HTML"
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Sikkerhedsgrænsen på 6 listesider blev nået; kontrollér kilden ved meget store arkiver."
+      ]
     },
     {
       "source": "Ministeriet for Samfundssikkerhed og Beredskab",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-01T11:14:51.659194+00:00",
+  "generated_at": "2026-12-01T21:59:34.293707+00:00",
   "full_audit": true,
   "source_count": 79,
   "technical_ok": 79,
@@ -218,7 +218,8 @@
       "self_test": "pass",
       "methods": [
         "GoBasic API",
-        "HTML"
+        "HTML",
+        "Sitemap"
       ],
       "redirects": [],
       "unexpected_redirects": [],
@@ -549,9 +550,9 @@
     },
     {
       "source": "Klimadatastyrelsen",
-      "home_url": "https://www.klimadatastyrelsen.dk/",
+      "home_url": "https://dmikg.dk/",
       "active_start_urls": [
-        "https://www.klimadatastyrelsen.dk/om-klimadatastyrelsen/nyheder/nyhedsarkiv/2026"
+        "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder"
       ],
       "historical_start_urls": [],
       "rss_urls": [],
