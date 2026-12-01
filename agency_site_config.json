@@ -34,17 +34,19 @@
         "Klimadatastyrelsen"
       ],
       "effective_from": "2026-12-01",
-      "home_url": "https://www.dmi.dk/",
-      "official_notice": "https://www.kefm.dk/aktuelt/nyheder/2026/sep/dmi-og-klimadatastyrelsen-sammenlaegges-til-ny-styrelse"
+      "home_url": "https://dmikg.dk/",
+      "official_notice": "https://www.dmi.dk/nyheder/2026/ny-styrelse-slaar-doerene-op-velkommen-til-dmi-kort-og-grunddata"
     }
   ],
   "authority_watchlist": [
     {
       "name": "Dyrevelfærdskontrollen",
       "change": "Ny selvstændig styrelse under Justitsministeriet",
-      "expected_from": "Begyndelsen af 2027; præcis dato endnu ikke bekræftet",
+      "expected_from": "1. januar 2027",
       "action": "Tilføj først en aktiv kilde, når etablering og en officiel nyhedsside er verificeret.",
-      "official_notice": "https://regeringen.dk/aktuelt/nyheder/2026/flere-kontroller-og-haardere-konsekvenser-regeringen-styrker-kontrollen-af-dyrevelfaerd-markant/"
+      "official_notice": "https://candidate.hr-manager.net/ApplicationInit.aspx?DepartmentId=19122&MediaId=5321&ProjectId=172818&cid=3010",
+      "effective_from": "2027-01-01",
+      "supporting_notice": "https://bygst.dk/facility-management/statens-facility-management/boelge-2/institutioner-i-boelge-2/"
     },
     {
       "name": "Digital Sundhed Danmark",
@@ -52,6 +54,15 @@
       "change": "Sundhedsdatastyrelsen indgår i ny fællesejet organisation",
       "action": "Verificér officiel nyhedskilde som afløser. Ingen automatisk omdøbning af historiske artikler eller antagelse om ny URL.",
       "official_notice": "https://sundhedsdatastyrelsen.dk/om-os/organisation/digital-sundhed-danmark"
+    },
+    {
+      "name": "Styrelsen for Arealer og Vand",
+      "previous_name": "Styrelsen for Grøn Arealomlægning og Vandmiljø",
+      "abbreviation": "STAVA",
+      "change": "Omdøbning af SGAV",
+      "expected_from": "I løbet af 2027; præcis dato meldes ud i begyndelsen af 2027",
+      "action": "Bevar SGAV som aktiv kilde. Omdøb først efter bekræftet ikrafttrædelsesdato og kontrol af den officielle nyhedskilde; bevar historiske afsendere, identiteter og favoritvalg.",
+      "official_notice": "https://sgav.dk/alle-nyheder/nyheder/2026/nov/styrelsen-skifter-navn"
     }
   ]
 }

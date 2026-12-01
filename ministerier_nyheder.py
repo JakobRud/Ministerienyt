@@ -51,7 +51,7 @@ from defusedxml import ElementTree as SafeET
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-APP_VERSION = "8.0.2"
+APP_VERSION = "8.0.3"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -380,6 +380,25 @@ def normalize_url(url: str, *, keep_query: bool = True) -> str:
     return urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), path, "", query, ""))
 
 
+DMIKG_ARCHIVE_PREFIX = "/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/"
+KDS_ARCHIVE_PREFIX = "/om-klimadatastyrelsen/nyheder/nyhedsarkiv/"
+# Disse to gamle adresser findes endnu ikke på det nye domæne. Bevar dem
+# som historik i stedet for at opfinde en ny artikeladresse.
+KDS_UNMIGRATED_PATHS = {
+    "2026/november/api-noegler-og-organisationer-paa-dataforsyningens-nye-driftsplatform",
+    "2026/api-noegler-og-organisationer-paa-dataforsyningens-nye-driftsplatform",
+}
+
+
+def migrated_kds_url(url: str) -> str:
+    parsed = urlparse(url)
+    if normalize_host(parsed.netloc) == "klimadatastyrelsen.dk" and parsed.path.startswith(KDS_ARCHIVE_PREFIX):
+        suffix = parsed.path[len(KDS_ARCHIVE_PREFIX):]
+        if suffix.rstrip("/") not in KDS_UNMIGRATED_PATHS:
+            return urlunparse(("https", "dmikg.dk", DMIKG_ARCHIVE_PREFIX + suffix, "", parsed.query, ""))
+    return url
+
+
 def canonical_url(url: str) -> str:
     normalized = normalize_url(url, keep_query=True)
     if not normalized:
@@ -390,6 +409,11 @@ def canonical_url(url: str) -> str:
     alias = CANONICAL_HOST_ALIASES.get(normalize_host(parsed.netloc))
     if alias:
         netloc = alias
+    # Bevar den gamle interne identitet ved både domæne- og stiskift.
+    migrated = urlparse(migrated_kds_url(normalized))
+    if normalize_host(migrated.netloc) == "dmikg.dk" and migrated.path.startswith(DMIKG_ARCHIVE_PREFIX):
+        netloc = "www.klimadatastyrelsen.dk"
+        path = KDS_ARCHIVE_PREFIX + migrated.path[len(DMIKG_ARCHIVE_PREFIX):].rstrip("/") + "/"
     return urlunparse((parsed.scheme, netloc, path, "", parsed.query, ""))
 
 
@@ -490,6 +514,18 @@ def browser_seen_alias_ids(url: str) -> list[str]:
     path = parsed.path.rstrip("/") + "/"
     query = parsed.query
     variants: set[str] = set()
+
+    migrated = urlparse(migrated_kds_url(normalized))
+    if normalize_host(migrated.netloc) == "dmikg.dk" and migrated.path.startswith(DMIKG_ARCHIVE_PREFIX):
+        suffix = migrated.path[len(DMIKG_ARCHIVE_PREFIX):].rstrip("/") + "/"
+        for netloc, prefix in [
+            ("klimadatastyrelsen.dk", KDS_ARCHIVE_PREFIX),
+            ("www.klimadatastyrelsen.dk", KDS_ARCHIVE_PREFIX),
+            ("dmikg.dk", DMIKG_ARCHIVE_PREFIX),
+            ("www.dmikg.dk", DMIKG_ARCHIVE_PREFIX),
+        ]:
+            legacy = urlunparse((parsed.scheme, netloc, prefix + suffix, "", query, ""))
+            variants.add(hashlib.sha256(legacy.encode("utf-8")).hexdigest())
 
     groups = []
     if host in {"trm.dk", "bltm.dk"}:
@@ -4023,6 +4059,8 @@ def item_from_archive_dict(raw: dict) -> Item | None:
         source = clean_text(str(raw.get("source", "")))
         title = clean_text(str(raw.get("title", "")))
         url = normalize_url(str(raw.get("url", "")), keep_query=True)
+        if source == "Klimadatastyrelsen":
+            url = migrated_kds_url(url)
         # Det gamle domæne sender nu artikeladresser til forsiden. De samme
         # arkivstier er verificeret på FUDM; bevar indhold og artikelidentitet.
         parsed_url = urlparse(url)
@@ -5844,7 +5882,8 @@ def build_html(
     changelog_html = '''<details class="changelog"><summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong><ul><li>Workflowet opdaterer hver time kl. 06–18 samt kl. 21, 00 og 03 i dansk tid; de hyppige tjek er begrænset til få aktive sider pr. kilde.</li><li>En diskret driftsbemærkning vises først efter to udeblevne planlagte opdateringer.</li><li>Kildetjek og advarsler er fjernet fra toppen; konkrete bemærkninger vises i stedet under “Kilder og dækning”.</li><li>“Mine ministerier” samler nu valg og filtrering i én tydelig menu.</li><li>Mellemrum ved tælleren for unikke besøg er rettet.</li></ul><strong>v6.2</strong><ul><li>Sitemap-baserede kilder kontrolleres nu ved hver kørsel, når HTML, RSS og Ritzau ikke giver kandidater.</li><li>Fuld audit springer sikre før-2026-URLer over og kan startes manuelt fra Actions.</li><li>Gamle generiske overskrifter kan heles automatisk, og det medfølgende arkiv har fået 10 manglende artikler.</li><li>Delte visninger med “Mine ministerier” indeholder nu de valgte favoritter.</li><li>Kvalitetsadvarsler, social metadata og offentlig status.json er gjort tydeligere.</li></ul><strong>v6.1</strong><ul><li>Datoaflæsning rettet for STM, Kulturministeriet, Natur og Dyrevelfærd, Samfundssikkerhed og Miljø.</li><li>Miljøministeriets officielle Via Ritzau-pressroom bruges som supplerende discovery-kilde, så det dynamiske arkiv ikke giver huller.</li><li>Artikeloverskrifter foretrækker nu en meningsfuld H1 frem for generiske site-metadata, bl.a. hos BAEBM.</li><li>Selvtesten advarer internt, hvis mange kandidater findes men kasseres pga. manglende sikker dato.</li><li>Berørte kilder genopbygges kontrolleret fra schema 9.</li></ul><strong>v6.0</strong><ul><li>Automatiske selvtests, genforsøg, cache og senest-gode-resultat beskytter alle 22 kilder.</li><li>Permanente artikel-ID'er og stærkere dubletkontrol gør domæne- og URL-skift mindre synlige for brugerne.</li><li>Interne driftsalarmer efter gentagne reelle kildefejl samt månedlig fuld kildeaudit.</li><li>Udvidet diagnostics.json og en intern diagnostics.html med kandidater, afvisninger, cache og selvtest.</li><li>Visuel finpudsning af status, filtre, kort og footer uden at gøre forsiden mere kompleks.</li></ul><strong>v5.6</strong><ul><li>Historisk backfill markeres ikke længere som "Ny siden sidst"; lidt forsinkede artikler får en 7-dages tolerance.</li><li>TRM/BLTM-domæneskift behandles som samme artikelidentitet, hvor URL-stien svarer til hinanden.</li><li>Footeren er låst til to kompakte rækker med en kort mobiltekst.</li><li>Workflowet kører to gange i timen for at mindske virkningen af forsinkede eller droppede GitHub-schedules.</li></ul><strong>v5.5</strong><ul><li>Footer strammet op til to tydelige linjer på almindelige skærme.</li><li>Mere kompakt topområde og mere ensartede artikelkort.</li><li>Relativ status for seneste opdatering samt advarsel, hvis siden ikke er blevet opdateret i over tre timer.</li><li>Del visning-knap, tydeligere resultattæller og tastaturgenveje.</li><li>Diskret Til toppen-knap og finpudset layout på mobil og meget brede skærme.</li></ul><strong>v5.4</strong><ul><li>Diskret tæller for unikke besøg på hele Ministerienyt de seneste 30 dage via valgfri GoatCounter-integration.</li><li>Footer komprimeret: RSS-feed, version og besøgstal samles på samme linje.</li><li>RSS-linket fjernet fra topbjælken, så det kun vises ét sted.</li><li>Den ekstra introduktionslinje under overskriften er fjernet for en lavere top.</li></ul><strong>v5.3</strong><ul><li>BAEBM-kilden gjort robust over for domæneskiftet mellem aeldremin.dk og baebm.dk.</li><li>BAEBM accepterer nu den officielle rene datolinje umiddelbart efter artikeloverskriften.</li><li>Kildestatus måler nu kun teknisk crawl-status; perioder uden nye artikler reducerer ikke antallet af kilder OK.</li></ul><strong>v5.2</strong><ul><li>Alle 21 aktive ministerielle nyhedskilder gennemgået pr. 24. august 2026.</li><li>Børne-, Ældre- og Boligministeriets aktive domæne opdateret til baebm.dk.</li><li>Ekstra officielle RSS- og årsarkiver tilføjet, hvor de giver mere robust dækning.</li></ul><strong>v5.1</strong><ul><li>Advarsel ved usædvanlig stilhed fra normalt aktive kilder.</li><li>Kopiér-link på hver artikel.</li><li>Filtre for alle, 7 dage og 30 dage.</li><li>Installerbar webapp (PWA) og forbedret mobilbetjening.</li><li>Intern diagnostics.json med kvalitetsmålinger.</li></ul><strong>v5.0</strong><ul><li>Kildestatus, dubletkontrol, artikeltyper, favoritter og delbare filtre.</li></ul><strong>v4.7</strong><ul><li>Nye siden sidst sorteres øverst.</li></ul><strong>v4.6</strong><ul><li>Skjult log over afviste kandidater.</li></ul><strong>v4.5</strong><ul><li>Sikker datohåndtering for bl.a. Kulturministeriet og Skatte- og Vækstministeriet.</li></ul></div></details>'''
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
-        '<summary>v8.0.2</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<summary>v8.0.3</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.0.3</strong><ul><li>DMI, Kort og Grunddata hentes fra den nye officielle hjemmeside og fortsat fra DMI. Verificerede historiske links flyttes med bevaret artikelidentitet.</li><li>SGAVs kommende navneskifte og Dyrevelfærdskontrollens etablering registreres til opfølgning; nye kilder aktiveres først efter kontrol.</li></ul>'
         '<strong>v8.0.2</strong><ul><li>DREAM bruger sit officielle sitemap som reserve for det tomme nyhedsarkiv.</li><li>GoBasic-søgninger genforsøges ved kortvarige netværksfejl. Fejl fra et overstået forsøg bevares som diagnostik.</li><li>Natur og Dyrevelfærds lette opdateringer henter den nyeste resultatside; dybe kontroller dækker fortsat arkivet.</li></ul>'
         '<strong>v8.0.1</strong><ul><li>DNS-fejl genkontrolleres med en ny forbindelse før udgivelse; vedvarende fejl vises fortsat.</li><li>Sundhedsdatastyrelsens kilde overgår til bevaret arkiv fra 1. januar 2027. Kommende myndighedsændringer er dokumenteret.</li></ul>'
         '<strong>v8.0</strong><ul><li>Opdateringskontrol undgår dobbelte hentninger, og bygge- og udgivelsestrin er adskilt. Understøtter en uafhængig ekstern udløser.</li><li>Fem kilder med usædvanlig stilhed er kontrolleret mod de officielle arkiver.</li><li>Fødevarestyrelsen hentes fra den fungerende www-adresse med normal certifikatkontrol; eksisterende artikellinks og identiteter bevares.</li><li>Om siden forklarer nu, at oversigten kan være forsinket eller ufuldstændig.</li></ul>'

@@ -358,9 +358,15 @@
     {
       "name": "Klimadatastyrelsen",
       "responsible_ministry": "Klima-, Energi- og Forsyningsministeriet",
-      "home_url": "https://www.klimadatastyrelsen.dk/",
-      "start_urls": ["https://www.klimadatastyrelsen.dk/om-klimadatastyrelsen/nyheder/nyhedsarkiv/2026"],
-      "article_url_regex": "^/om-klimadatastyrelsen/nyheder/nyhedsarkiv/2026/",
+      "home_url": "https://dmikg.dk/",
+      "start_urls": ["https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder"],
+      "article_url_regex": "^/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/",
+      "gobasic_dynamic_list": true,
+      "gobasic_list_selector": ".module.dynamic-list[data-config]",
+      "allow_unlabeled_after_h1_date": true,
+      "after_h1_date_max_text_nodes": 12,
+      "max_listing_pages": 40,
+      "stop_pagination_before_archive_start": true,
       "disable_sitemap": false,
       "refresh_before_schema": 14
     },

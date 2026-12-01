@@ -1,5 +1,28 @@
-# Ministerienyt og Styrelsesnyt 8.0.2
+# Ministerienyt og Styrelsesnyt 8.0.3
 
+
+## Version 8.0.3 – DMI, Kort og Grunddata og kommende myndighedsændringer
+
+Kontrolleret den 1. december 2026 mod den aktuelle version 8.0.2:
+
+- **DMI, Kort og Grunddata:** Fusionen træder i kraft 1. december 2026. Klimadatastyrelsens gamle nyhedsarkiv svarer nu 404. Kilden bruger derfor den nye officielle hjemmeside på `dmikg.dk`, dens dynamiske GoBasic-nyhedsliste og officielle sitemap. DMI.dk hentes fortsat som supplerende nyhedskanal. Den eksisterende fælles kildevisning og oversættelse af gamle favoritvalg bevares, og kildelinket fører til den nye hjemmeside.
+- **Historiske links:** 14 af de 16 gemte Klimadatastyrelsen-adresser er verificeret på det nye domæne med samme overskrift. De flyttes til den nye artikelsti. Artikel-ID, første registrering, historisk afsender og publiceringsdato bevares. Gamle og nye URL-hashværdier genkendes, så flytningen også bevarer tidligere læsemarkeringer. De sidste to gemte adresser til nyheden om API-nøgler findes ikke på den nye hjemmeside og svarer 404 ved den tilsvarende nye sti. De gamle arkivposter bevares uden at opfinde et nyt link eller slå forskellige historiske datoer sammen. De to utilgængelige links er en kendt begrænsning; rettelsen genopretter den løbende nyhedshentning.
+- **SGAV → Styrelsen for Arealer og Vand (STAVA):** Navneskiftet er registreret til opfølgning i `authority_watchlist`. Den officielle meddelelse den 26. november 2026 angiver 2027, men ingen præcis dato. SGAV beholder derfor sit nuværende navn og sin kilde, indtil dato og officiel nyhedskanal er kontrolleret. Ingen automatisk omdøbning er aktiveret.
+- **Dyrevelfærdskontrollen:** Den tidligere upræcise forventning om begyndelsen af 2027 er opdateret til 1. januar 2027 på baggrund af myndighedens officielle rekrutteringsopslag. Datoen er registreret i opfølgningslisten. En aktiv kilde tilføjes først efter kontrol af etablering og en fungerende officiel nyhedsside. Digital Sundhed Danmark og Sundhedsdatastyrelsens eksisterende overgang ved årsskiftet bevares.
+
+Opfølgningslisten er dokumentation. Den foretager ikke selv internetsøgninger, sender ikke beskeder og aktiverer ikke kilder automatisk.
+
+Officielle kilder:
+
+- [DMI, 30. november 2026: Ny styrelse slår dørene op](https://www.dmi.dk/nyheder/2026/ny-styrelse-slaar-doerene-op-velkommen-til-dmi-kort-og-grunddata).
+- [DMI, Kort og Grunddatas officielle nyhedsside](https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder).
+- [SGAV, 26. november 2026: Styrelsen skifter navn](https://sgav.dk/alle-nyheder/nyheder/2026/nov/styrelsen-skifter-navn).
+- [Officielt rekrutteringsopslag: Vi søger stærke lederprofiler til Dyrevelfærdskontrollen](https://candidate.hr-manager.net/ApplicationInit.aspx?DepartmentId=19122&MediaId=5321&ProjectId=172818&cid=3010) (opslaget er nu lukket; den indekserede opslagstekst angav oprettelse 1. januar 2027).
+- [Bygningsstyrelsens institutionsoversigt, opdateret 11. november 2026](https://bygst.dk/facility-management/statens-facility-management/boelge-2/institutioner-i-boelge-2/), hvor Dyrevelfærdskontrollen er anført fra 1. januar 2027.
+
+Validering: 132 regressionstests består. Den nye DMIKG-kilde består selvtesten i både let kørsel (7 aktuelle kandidater) og fuld arkivkontrol (15 aktuelle kandidater og artikler) uden hentefejl. Alle 16 eksisterende Klimadatastyrelsen-poster bevares ved sammenfletningen. Begge visninger er genereret fra de eksisterende arkiver, og den genererede JavaScript er syntakskontrolleret.
+
+Upload pakkens seks filer samlet. Workflow, token, cron-job.org og eksisterende artikelarkiver skal bevares. `agency_site_config.json` er med i denne pakke og skal uploades sammen med kilde- og crawlerrettelsen.
 
 ## Version 8.0.2 – tre kildebemærkninger rettet
 

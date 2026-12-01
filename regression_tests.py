@@ -97,8 +97,62 @@ class RecoveryAndRetirementTests(unittest.TestCase):
         config = m.load_site_config(Path("agency_site_config.json"))
         planned = {row["name"] for row in config["authority_watchlist"]}
         active = {row["name"] for row in m.load_sources_config(Path("agency_sources.json"))}
-        self.assertEqual(planned, {"Dyrevelfærdskontrollen", "Digital Sundhed Danmark"})
+        self.assertEqual(planned, {"Dyrevelfærdskontrollen", "Digital Sundhed Danmark", "Styrelsen for Arealer og Vand"})
         self.assertTrue(planned.isdisjoint(active))
+
+
+class DecemberAuthorityTests(unittest.TestCase):
+    def test_kds_host_and_path_move_preserves_identity_and_read_markers(self):
+        old = "https://www.klimadatastyrelsen.dk/om-klimadatastyrelsen/nyheder/nyhedsarkiv/2026/okt/bbr-flytter-ind-hos-klimdatastyrelsen"
+        new = "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/okt/bbr-flytter-ind-hos-klimdatastyrelsen"
+        self.assertEqual(m.canonical_url(old), m.canonical_url(new))
+        self.assertEqual(m.browser_seen_alias_ids(old), m.browser_seen_alias_ids(new))
+        raw = dict(source="Klimadatastyrelsen", title="BBR flytter ind hos Klimadatastyrelsen", url=old,
+                   published="2026-10-30T00:00:00+00:00", description="Den gemte beskrivelse.",
+                   article_id="stable-kds", first_seen_at="2026-10-30T08:00:00+00:00")
+        item = m.item_from_archive_dict(raw)
+        self.assertEqual(item.url, new)
+        for field in ["source", "title", "description", "article_id"]:
+            self.assertEqual(getattr(item, field), raw[field])
+        self.assertEqual(item.published.isoformat(), raw["published"])
+        self.assertEqual(item.first_seen_at.isoformat(), raw["first_seen_at"])
+        current = m.Item(item.source, item.title, new, item.published, item.description)
+        merged = m.merge_archive([item], [current])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0].article_id, raw["article_id"])
+
+    def test_unavailable_kds_links_are_preserved_without_inventing_replacements(self):
+        for suffix in m.KDS_UNMIGRATED_PATHS:
+            url = "https://www.klimadatastyrelsen.dk" + m.KDS_ARCHIVE_PREFIX + suffix
+            self.assertEqual(m.migrated_kds_url(url), url)
+        url = "https://example.dk" + m.KDS_ARCHIVE_PREFIX + "2026/okt/test"
+        self.assertEqual(m.migrated_kds_url(url), url)
+        self.assertNotEqual(m.canonical_url("https://dmikg.dk/om-os"), m.canonical_url("https://www.klimadatastyrelsen.dk/om-os"))
+
+    def test_new_kds_source_uses_news_module_and_keeps_dmi_crawl(self):
+        sources = m.load_sources_config(Path("agency_sources.json"))
+        source = next(s for s in sources if s["name"] == "Klimadatastyrelsen")
+        self.assertEqual(source["home_url"], "https://dmikg.dk/")
+        self.assertTrue(source["gobasic_dynamic_list"])
+        self.assertEqual(source["gobasic_list_selector"], ".module.dynamic-list[data-config]")
+        self.assertFalse(source["disable_sitemap"])
+        self.assertTrue(m.looks_like_article("https://dmikg.dk" + m.DMIKG_ARCHIVE_PREFIX + "2026/okt/en-nyhed", source))
+        self.assertFalse(m.looks_like_article(source["start_urls"][0], source))
+        self.assertTrue(any(s["name"] == "DMI" and s["home_url"] == "https://www.dmi.dk/" for s in sources))
+
+    def test_watchlist_confirms_dyrevelfaerd_date_without_premature_stava_rename(self):
+        config = m.load_site_config(Path("agency_site_config.json"))
+        watch = {s["name"]: s for s in config["authority_watchlist"]}
+        self.assertEqual(watch["Dyrevelfærdskontrollen"]["effective_from"], "2027-01-01")
+        stava = watch["Styrelsen for Arealer og Vand"]
+        self.assertNotIn("effective_from", stava)
+        self.assertEqual(stava["previous_name"], "Styrelsen for Grøn Arealomlægning og Vandmiljø")
+        self.assertFalse(any(t["name"] == stava["name"] for t in config["authority_transitions"]))
+        sources = m.load_sources_config(Path("agency_sources.json"))
+        shown, _, _, _ = m.source_presentation(sources, [], config, datetime(2027, 1, 2, tzinfo=timezone.utc))
+        self.assertIn(stava["previous_name"], {s["name"] for s in shown})
+        self.assertNotIn(stava["name"], {s["name"] for s in shown})
+        self.assertEqual(config["authority_transitions"][0]["home_url"], "https://dmikg.dk/")
 
 
 class NovemberSourceRecoveryTests(unittest.TestCase):
