@@ -1,10 +1,9 @@
 {
-  "generated_at": "2026-12-02T12:40:01.556242+00:00",
+  "generated_at": "2026-12-02T13:09:45.450810+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
   "total_rejected": 914,
   "summary_by_reason": {
-    "before_archive_start": 913,
-    "missing_safe_publication_date": 1
+    "before_archive_start": 914
   },
   "rejected": [
     {
@@ -6702,6 +6701,16 @@
     },
     {
       "source": "Sundheds- og Kirkeministeriet",
+      "title": "Nationale mål: Ny statusrapport om de nationale mål",
+      "url": "https://www.skim.dk/nyheder/2023/juni/ny-statusrapport-om-de-nationale-maal",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "RSS/Atom",
+      "detail": "",
+      "detected_date": "2023-06-16T00:00:00+00:00"
+    },
+    {
+      "source": "Sundheds- og Kirkeministeriet",
       "title": "Nationalt samarbejde om avancerede terapier – ATMP Danmark",
       "url": "https://www.skim.dk/nyheder/2025/februar/nationalt-samarbejde-om-avancerede-terapier-atmp-danmark",
       "reason": "before_archive_start",
@@ -9117,15 +9126,6 @@
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "HTML",
-      "detail": ""
-    },
-    {
-      "source": "Sundheds- og Kirkeministeriet",
-      "title": "Sundheds- og Kirkeministeriet får medhold i afskedigelsessag",
-      "url": "https://www.skim.dk/nyheder/2026/december/sundheds-og-kirkeministeriet-faar-medhold-i-afskedigelsessag",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "GoBasic API",
       "detail": ""
     }
   ]
