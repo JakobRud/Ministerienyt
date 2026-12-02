@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02T08:44:40.592352+00:00",
+  "generated_at": "2026-12-02T09:14:27.931545+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 492,
+  "total_rejected": 493,
   "summary_by_reason": {
     "before_archive_start": 480,
-    "source_filter_mismatch": 12
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4848,6 +4848,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "Webinarer om den nye overenskomstordning",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/11/Webinarer-Overenskomstordningen",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2026-12-02T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
