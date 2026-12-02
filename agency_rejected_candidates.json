@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-02T11:43:29.822885+00:00",
+  "generated_at": "2026-12-02T12:13:57.764943+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 492,
+  "total_rejected": 491,
   "summary_by_reason": {
-    "before_archive_start": 480,
+    "before_archive_start": 479,
     "source_filter_mismatch": 12
   },
   "rejected": [
@@ -84,15 +84,6 @@
       "source": "Beredskabsstyrelsen",
       "title": "Tjek din røgalarm",
       "url": "https://www.brs.dk/da/nyheder/2025/tjek-din-rogalarm/",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "Officiel ListPage API",
-      "detail": ""
-    },
-    {
-      "source": "Beredskabsstyrelsen",
-      "title": "Ukrainsk besøg med fokus på erfaringsdeling og samarbejde",
-      "url": "https://www.brs.dk/da/nyheder/2025/fokus-pa-erfaringsdeling-og-samarbejde-ved-ukrainsk-besog/",
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "Officiel ListPage API",
