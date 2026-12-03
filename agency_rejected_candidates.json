@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T09:57:53.072299+00:00",
+  "generated_at": "2026-12-03T10:43:07.958736+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 491,
+  "total_rejected": 490,
   "summary_by_reason": {
     "before_archive_start": 478,
-    "source_filter_mismatch": 13
+    "source_filter_mismatch": 12
   },
   "rejected": [
     {
@@ -4829,16 +4829,6 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "SIRIs callcenter holder lukket fredag den 4. december",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Callcenter-holder-lukket",
-      "reason": "source_filter_mismatch",
-      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
-      "discovered_by": "Ny i Danmark API",
-      "detail": "",
-      "detected_date": "2026-12-03T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
