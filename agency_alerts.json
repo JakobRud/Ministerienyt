@@ -1,17 +1,6 @@
 {
-  "generated_at": "2026-12-03T09:13:33.212203+00:00",
+  "generated_at": "2026-12-03T09:58:08.938608+00:00",
   "threshold": 3,
-  "active_alerts": 1,
-  "alerts": [
-    {
-      "source": "Spillemyndigheden",
-      "severity": "error",
-      "consecutive_failures": 3,
-      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
-      "errors": [
-        "Officielt nyheds-API kunne ikke hentes: 404 Client Error: Not Found for url: https://spillemyndigheden.dk/nyheder",
-        "Liste kunne ikke hentes: https://www.spillemyndigheden.dk/nyheder: 404 Client Error: Not Found for url: https://spillemyndigheden.dk/nyheder"
-      ]
-    }
-  ]
+  "active_alerts": 0,
+  "alerts": []
 }
