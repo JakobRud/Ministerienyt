@@ -1,6 +1,34 @@
 {
-  "generated_at": "2026-12-03T21:46:19.214528+00:00",
+  "generated_at": "2026-12-03T22:16:06.968060+00:00",
   "threshold": 3,
-  "active_alerts": 0,
-  "alerts": []
+  "active_alerts": 3,
+  "alerts": [
+    {
+      "source": "Arbejdstilsynet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://at.dk/nyheder/: 503 Server Error: Service Unavailable for url: https://at.dk/nyheder/"
+      ]
+    },
+    {
+      "source": "Styrelsen for Arbejdsmarked og Rekruttering",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://star.dk/om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering: 503 Server Error: Service Unavailable for url: https://star.dk/om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering"
+      ]
+    },
+    {
+      "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://nfa.dk/nyt/: 503 Server Error: Service Unavailable for url: https://nfa.dk/nyt/"
+      ]
+    }
+  ]
 }
