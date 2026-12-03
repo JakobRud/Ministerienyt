@@ -1,16 +1,6 @@
 {
-  "generated_at": "2026-12-03T11:39:25.176112+00:00",
+  "generated_at": "2026-12-03T12:09:46.661286+00:00",
   "threshold": 3,
-  "active_alerts": 1,
-  "alerts": [
-    {
-      "source": "Ministeriet for Natur og Dyrevelfærd",
-      "severity": "error",
-      "consecutive_failures": 3,
-      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
-      "errors": [
-        "Liste kunne ikke hentes: https://mgtp.dk/nyheder: 400 Client Error: Bad Request for url: https://www.mgtp.dk/nyheder"
-      ]
-    }
-  ]
+  "active_alerts": 0,
+  "alerts": []
 }
