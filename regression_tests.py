@@ -101,6 +101,173 @@ class RecoveryAndRetirementTests(unittest.TestCase):
         self.assertTrue(planned.isdisjoint(active))
 
 
+class DecemberCatalogueRecoveryTests(unittest.TestCase):
+    def test_nature_domain_move_preserves_archive_identity_and_seen_markers(self):
+        source = next(s for s in m.load_sources_config(Path("sources.json")) if s["name"] == "Ministeriet for Natur og Dyrevelfærd")
+        old = "https://www.mgtp.dk/nyheder/2026/dec/ny-skovlov-skaber-mere-friluftsliv"
+        new = old.replace("www.mgtp.dk", "www.mndv.dk")
+        self.assertEqual(source["home_url"], "https://www.mndv.dk/")
+        self.assertTrue(m.looks_like_article(new, source))
+        self.assertEqual(m.canonical_url(old), m.canonical_url(new))
+        self.assertEqual(m.browser_seen_alias_ids(old), m.browser_seen_alias_ids(new))
+        raw = dict(source=source["name"], title="Ny skovlov skaber mere friluftsliv", url=old,
+                   published="2026-12-02T00:00:00+00:00", description="Den gemte manchet.",
+                   article_id="stable-nature", first_seen_at="2026-12-02T08:00:00+00:00")
+        item = m.item_from_archive_dict(raw)
+        self.assertEqual(item.url, new)
+        self.assertEqual(item.article_id, raw["article_id"])
+        self.assertEqual(item.published.isoformat(), raw["published"])
+        self.assertEqual(item.first_seen_at.isoformat(), raw["first_seen_at"])
+        fresh = m.Item(item.source, item.title, new, item.published, item.description)
+        merged = m.merge_archive([item], [fresh])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0].article_id, raw["article_id"])
+
+    def test_nature_domain_rewrite_is_scoped_to_its_own_news(self):
+        raw = dict(source="Anden myndighed", title="En officiel nyhed om natur", url="https://mgtp.dk/nyheder/2026/sep/en-officiel-nyhed", published="2026-09-01T00:00:00+00:00")
+        self.assertEqual(m.item_from_archive_dict(raw).url, raw["url"])
+        raw["source"] = "Ministeriet for Natur og Dyrevelfærd"
+        raw["url"] = "https://mgtp.dk/om-ministeriet/"
+        self.assertEqual(m.item_from_archive_dict(raw).url, raw["url"])
+
+    def test_nature_legacy_host_variants_do_not_collapse_historical_ids_or_dates(self):
+        path = "/nyheder/2026/jan/minister-goer-det-nemmere-at-skyde-ulve-for-at-beskytte-husdyr"
+        rows = [dict(source="Ministeriet for Natur og Dyrevelfærd", title="Minister gør det nemmere at skyde ulve for at beskytte husdyr", url=host + path, published=date, article_id=ident, first_seen_at=date)
+                for host,date,ident in [("https://mgtp.dk", "2026-07-01T00:00:00+00:00", "legacy-early"), ("https://www.mgtp.dk", "2026-01-26T08:37:00+00:00", "legacy-later")]]
+        with TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "archive.json"
+            archive.write_text(json.dumps({"items": rows}))
+            items, _ = m.load_archive(archive, {rows[0]["source"]})
+        self.assertEqual({i.article_id for i in items}, {r["article_id"] for r in rows})
+        self.assertEqual({i.published.isoformat() for i in items}, {r["published"] for r in rows})
+
+    def source(self):
+        return dict(name="Testmyndighed", home_url="https://publisher.dk/",
+                    start_urls=["https://publisher.dk/nyheder"], article_prefixes=["/nyheder/"],
+                    next_index_search=True, next_index_name="publisher-da", next_index_fast_limit=50,
+                    next_index_fallback_api_url="https://shared.dk/api/indexSearch",
+                    next_index_fallback_parent_id="73543a1e-6bcf-4ba3-ba23-5bc29ea3b310")
+
+    def shell(self, url):
+        ident = url.rsplit("/", 1)[-1]
+        data = {"props": {"pageProps": {"content": {"page": {"id": ident}}}}}
+        return types.SimpleNamespace(url=url, text='<script id="__NEXT_DATA__">' + json.dumps(data) + '</script>')
+
+    def record(self, suffix="test", url=""):
+        return dict(title="Officiel nyhed om nye regler " + suffix,
+                    url=url or "https://publisher.dk/nyheder/nye-regler-for-virksomheder-" + suffix,
+                    date="2026-11-29T00:00:00Z", description="Den officielle manchet.")
+
+    def response(self, rows):
+        return types.SimpleNamespace(raise_for_status=lambda: None, json=lambda: rows)
+
+    def test_multiple_catalogues_use_distinct_ids_and_keep_both_streams(self):
+        from unittest.mock import Mock, patch
+        source = self.source()
+        source.update(start_urls=["https://publisher.dk/nyheder", "https://publisher.dk/presse"], next_index_all_entries=True)
+        session = Mock()
+        session.post.side_effect = lambda url, **kw: self.response([self.record(kw["json"]["parentGId"])])
+        status = m.SourceStatus(source["name"], source["home_url"])
+        with patch.object(m, "fetch", side_effect=lambda session, url: self.shell(url)):
+            items, ok = m.collect_next_index_items(session, source, set(), status)
+        self.assertTrue(ok)
+        self.assertEqual(len(items), 2)
+        self.assertEqual([call.kwargs["json"]["parentGId"] for call in session.post.call_args_list], ["nyheder", "presse"])
+        self.assertEqual(status.methods, ["Officielt nyheds-API"])
+
+    def test_failed_catalogue_is_visible_even_when_other_stream_has_normal_volume(self):
+        from unittest.mock import Mock, patch
+        source = self.source()
+        source.update(start_urls=["https://publisher.dk/nyheder", "https://publisher.dk/presse"], next_index_all_entries=True)
+        session = Mock()
+        session.post.side_effect = [self.response([self.record()]), m.requests.HTTPError("503 service unavailable")]
+        status = m.SourceStatus(source["name"], source["home_url"])
+        with patch.object(m, "fetch", side_effect=lambda session, url: self.shell(url)):
+            items, ok = m.collect_next_index_items(session, source, set(), status)
+        self.assertTrue(ok)
+        self.assertEqual(len(items), 1)
+        state = {"expected_candidate_count": 1}
+        m.evaluate_source_self_test(status, state)
+        m.evaluate_source_public_warning(status, state)
+        self.assertTrue(status.public_warning)
+        self.assertTrue(any("nyhedskataloger" in note for note in status.self_test_notes))
+
+    def test_fast_limits_leave_full_daily_crawl_enabled(self):
+        from unittest.mock import Mock, patch
+        source = self.source()
+        session = Mock()
+        session.post.return_value = self.response([self.record()])
+        with patch.object(m, "fetch", side_effect=lambda session, url: self.shell(url)):
+            for fast in [True, False]:
+                m.collect_next_index_items(session, source, set(), m.SourceStatus(source["name"], source["home_url"], fast_mode=fast))
+        self.assertEqual([call.kwargs["json"]["limit"] for call in session.post.call_args_list], [50, 1000])
+
+    def test_official_fallback_filters_other_sources_and_keeps_link_warning(self):
+        from unittest.mock import Mock, patch
+        source = self.source()
+        session = Mock()
+        session.post.return_value = self.response([self.record(), self.record("wrong", "https://other.dk/nyheder/wrong")])
+        status = m.SourceStatus(source["name"], source["home_url"])
+        with patch.object(m, "fetch", side_effect=m.requests.HTTPError("404 Not Found")) as fetch:
+            items, ok = m.collect_next_index_items(session, source, set(), status)
+        self.assertTrue(ok)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(len(items), 1)
+        self.assertTrue(items[0].url.startswith("https://publisher.dk/"))
+        self.assertEqual(session.post.call_args.args[0], source["next_index_fallback_api_url"])
+        self.assertEqual(session.post.call_args.kwargs["json"]["parentGId"], source["next_index_fallback_parent_id"])
+        self.assertEqual(session.post.call_args.kwargs["headers"]["Origin"], "https://shared.dk")
+        state = {"expected_candidate_count": 1}
+        m.evaluate_source_self_test(status, state)
+        m.evaluate_source_public_warning(status, state)
+        self.assertTrue(m.source_crawl_ok(status))
+        self.assertTrue(status.public_warning)
+        self.assertTrue(any("artikellinks" in note for note in status.self_test_notes))
+
+    def test_incomplete_fallback_config_does_not_guess_api_parent(self):
+        from unittest.mock import Mock, patch
+        source = self.source()
+        del source["next_index_fallback_parent_id"]
+        session = Mock()
+        with patch.object(m, "fetch", side_effect=m.requests.HTTPError("404 Not Found")):
+            items, ok = m.collect_next_index_items(session, source, set(), m.SourceStatus(source["name"], source["home_url"]))
+        self.assertFalse(ok)
+        self.assertFalse(items)
+        session.post.assert_not_called()
+
+    def test_failed_fallback_remains_failed_and_preserves_archive(self):
+        from unittest.mock import Mock, patch
+        source = self.source()
+        session = Mock()
+        session.post.side_effect = m.requests.HTTPError("500 Internal Server Error")
+        status = m.SourceStatus(source["name"], source["home_url"])
+        with patch.object(m, "fetch", side_effect=m.requests.HTTPError("404 Not Found")):
+            items, ok = m.collect_next_index_items(session, source, set(), status)
+        self.assertFalse(ok)
+        m.evaluate_source_self_test(status)
+        m.evaluate_source_public_warning(status, {"consecutive_failures": 2})
+        self.assertEqual(status.self_test, "fail")
+        self.assertTrue(status.public_warning)
+        old = m.with_item_identity(m.Item(source["name"], "Gemt nyhed om myndighedens arbejde", "https://publisher.dk/nyheder/old", datetime(2026, 11, 1, tzinfo=timezone.utc)))
+        self.assertEqual(m.merge_archive([old], items), [old])
+
+    def test_restored_primary_clears_warning_and_does_not_call_fallback(self):
+        from unittest.mock import Mock, patch
+        source = self.source()
+        session = Mock()
+        session.post.return_value = self.response([self.record()])
+        status = m.SourceStatus(source["name"], source["home_url"])
+        with patch.object(m, "fetch", side_effect=lambda session, url: self.shell(url)):
+            _, ok = m.collect_next_index_items(session, source, set(), status)
+        m.evaluate_source_self_test(status)
+        m.evaluate_source_public_warning(status)
+        self.assertTrue(ok)
+        self.assertFalse(status.public_warning)
+        self.assertFalse(status.public_site_warning)
+        self.assertFalse(status.errors)
+        self.assertEqual(session.post.call_args.args[0], "https://publisher.dk/api/indexSearch")
+
+
 class DecemberAuthorityTests(unittest.TestCase):
     def test_kds_host_and_path_move_preserves_identity_and_read_markers(self):
         old = "https://www.klimadatastyrelsen.dk/om-klimadatastyrelsen/nyheder/nyhedsarkiv/2026/okt/bbr-flytter-ind-hos-klimdatastyrelsen"

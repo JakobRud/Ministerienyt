@@ -215,6 +215,10 @@
     ],
     "allow_unlabeled_header_date": true,
     "refresh_before_schema": 5,
+    "next_index_search": true,
+    "next_index_name": "skm-da",
+    "next_index_all_entries": true,
+    "next_index_fast_limit": 100,
     "historical_start_urls": [
       "https://skm.dk/aktuelt/presse-nyheder/pressemeddelelser",
       "https://skm.dk/aktuelt/presse-nyheder/nyheder"
@@ -242,9 +246,9 @@
   },
   {
     "name": "Ministeriet for Natur og Dyrevelfærd",
-    "home_url": "https://mgtp.dk/",
+    "home_url": "https://www.mndv.dk/",
     "start_urls": [
-      "https://mgtp.dk/nyheder"
+      "https://www.mndv.dk/nyheder"
     ],
     "article_prefixes": [
       "/nyheder/"
@@ -252,7 +256,7 @@
     "default_article_type": "Nyhed",
     "fast_listing_pages": 2,
     "historical_start_urls": [
-      "https://mgtp.dk/nyheder/2026/"
+      "https://www.mndv.dk/nyheder/2026/"
     ],
     "allow_unlabeled_after_h1_date": true,
     "after_h1_date_max_text_nodes": 8,

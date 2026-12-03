@@ -51,7 +51,7 @@ from defusedxml import ElementTree as SafeET
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-APP_VERSION = "8.0.3"
+APP_VERSION = "8.0.4"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -236,6 +236,9 @@ CANONICAL_HOST_ALIASES = {
     "fudm.dk": "ufm.dk",
     "aeldremin.dk": "baebm.dk",
     "baebm.dk": "baebm.dk",
+    # Nye links følger det gamle www-arkiv. Bevar forskellen mellem gamle
+    # www- og ikke-www-poster, så historiske ID'er og datoer ikke kollapser.
+    "mndv.dk": "www.mgtp.dk",
     # Transportministeriets gamle trm.dk og det nuvaerende bltm.dk
     # behandles som samme officielle kilde ved intern identifikation.
     "trm.dk": "www.bltm.dk",
@@ -321,6 +324,7 @@ class SourceStatus:
     errors: list[str] | None = None
     recovery_errors: list[str] | None = None
     retired_from: str = ""
+    public_site_warning: str = ""
 
     def __post_init__(self) -> None:
         if self.methods is None:
@@ -538,6 +542,8 @@ def browser_seen_alias_ids(url: str) -> list[str]:
         groups = ["ufm.dk", "www.ufm.dk", "fudm.dk", "www.fudm.dk"]
     elif host in {"aeldremin.dk", "baebm.dk"}:
         groups = ["aeldremin.dk", "www.aeldremin.dk", "baebm.dk", "www.baebm.dk"]
+    elif host in {"mgtp.dk", "mndv.dk"}:
+        groups = ["mgtp.dk", "www.mgtp.dk", "mndv.dk", "www.mndv.dk"]
 
     for netloc in groups:
         legacy = urlunparse((parsed.scheme, netloc, path, "", query, ""))
@@ -2906,9 +2912,30 @@ def collect_next_index_items(
     if not start_urls or not index_name:
         append_error(status, "Next.js-kilden mangler start-URL eller indeksnavn.")
         return [], False
+    if source.get("next_index_all_entries") and len(start_urls) > 1:
+        # Et departement kan have separate kataloger for nyheder og presse.
+        # Hvert katalog får sit eget officielle side-id; fejl på den ene
+        # indgang må ikke gøre den anden indgang usynlig.
+        combined: dict[str, Item] = {}
+        any_succeeded = False
+        any_failed = False
+        for entry_url in dict.fromkeys(start_urls):
+            entry_source = dict(source, start_urls=[entry_url], next_index_all_entries=False)
+            items, succeeded = collect_next_index_items(session, entry_source, known_urls, status)
+            any_succeeded = any_succeeded or succeeded
+            any_failed = any_failed or not succeeded
+            for item in items:
+                key = canonical_url(item.url)
+                combined[key] = better_item(combined.get(key), item)
+        if any_succeeded and any_failed:
+            status.public_site_warning = (
+                "Et af kildens nyhedskataloger kunne ikke hentes; dækningen kan være ufuldstændig."
+            )
+        return sorted(combined.values(), key=lambda item: item.published, reverse=True), any_succeeded
     start_url = normalize_url(str(start_urls[0]), keep_query=True)
     page_id: object = None
     api_base_url = start_url
+    shell_failed = False
     for attempt in range(2):
         try:
             shell = fetch(session, start_url)
@@ -2920,13 +2947,30 @@ def collect_next_index_items(
         except Exception as exc:
             if attempt == 1:
                 append_error(status, f"Officielt nyheds-API kunne ikke hentes: {exc}")
-                return [], False
+                shell_failed = True
+                break
         if page_id:
             break
         if attempt == 0:
             status.retry_attempts += 1
             if REQUEST_DELAY_SECONDS:
                 time.sleep(REQUEST_DELAY_SECONDS)
+
+    fallback_endpoint = ""
+    if not page_id:
+        # Kun et udtrykkeligt verificeret, offentligt fælles indeks må bruges
+        # som reserve. URL og nyhedsrod kommer fra kildekonfigurationen.
+        fallback_endpoint = normalize_url(str(source.get("next_index_fallback_api_url", "")), keep_query=True)
+        fallback_parent = clean_text(str(source.get("next_index_fallback_parent_id", "")))
+        if fallback_endpoint and fallback_parent:
+            page_id = fallback_parent
+            if shell_failed:
+                status.public_site_warning = (
+                    "Nyhedsdata hentes via myndighedernes fælles officielle API, "
+                    "men udgiverens nyhedsside kan ikke hentes; artikellinks kan være utilgængelige."
+                )
+        else:
+            fallback_endpoint = ""
 
     if not page_id:
         # Nogle myndigheder flytter en eksisterende nyhedsside væk fra Next.js.
@@ -2938,7 +2982,11 @@ def collect_next_index_items(
         return [], False
 
     try:
-        endpoint = normalize_url(urljoin(api_base_url, "/api/indexSearch"), keep_query=True)
+        endpoint = fallback_endpoint or normalize_url(urljoin(api_base_url, "/api/indexSearch"), keep_query=True)
+        request_origin = urlunparse((*urlparse(endpoint)[:2], "", "", "", ""))
+        limit = source.get("next_index_limit", 1000)
+        if status.fast_mode:
+            limit = source.get("next_index_fast_limit", limit)
         payload = {
             "index": index_name,
             "parentGId": str(page_id),
@@ -2947,13 +2995,13 @@ def collect_next_index_items(
             "types": None,
             "operatorForTagsAndTypes": "and",
             "sort": "date",
-            "limit": max(20, min(int(source.get("next_index_limit", 1000)), 2000)),
+            "limit": max(20, min(int(limit), 2000)),
             "lang": clean_text(str(source.get("next_index_language", "da"))) or "da",
         }
         response = session.post(
             endpoint,
             json=payload,
-            headers={"Referer": api_base_url, "Origin": urlunparse((*urlparse(api_base_url)[:2], "", "", "", ""))},
+            headers={"Referer": request_origin + "/" if fallback_endpoint else api_base_url, "Origin": request_origin},
             timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
         )
         response.raise_for_status()
@@ -3000,7 +3048,10 @@ def collect_next_index_items(
 
     status.listing_pages += 1
     status.article_candidates += candidate_count
-    status.methods.append("Officielt nyheds-API")
+    if "Officielt nyheds-API" not in status.methods:
+        status.methods.append("Officielt nyheds-API")
+    if fallback_endpoint:
+        status.methods.append("Fælles officielt API (reserve)")
     return sorted(result.values(), key=lambda item: item.published, reverse=True), True
 
 
@@ -3775,6 +3826,9 @@ def evaluate_source_self_test(status: SourceStatus, previous_state: dict | None 
         if status.unexpected_redirects:
             status.self_test = "warn"
             notes.append("En officiel URL viderestillede til et uventet domæne.")
+        if status.public_site_warning:
+            status.self_test = "warn"
+            notes.append(status.public_site_warning)
         previous_candidates = max(
             int(previous_state.get("last_full_candidate_count", 0) or 0),
             int(previous_state.get("last_candidate_count", 0) or 0),
@@ -4064,6 +4118,12 @@ def item_from_archive_dict(raw: dict) -> Item | None:
         # Det gamle domæne sender nu artikeladresser til forsiden. De samme
         # arkivstier er verificeret på FUDM; bevar indhold og artikelidentitet.
         parsed_url = urlparse(url)
+        if (
+            source == "Ministeriet for Natur og Dyrevelfærd"
+            and parsed_url.netloc == "www.mgtp.dk"
+            and parsed_url.path.startswith("/nyheder/")
+        ):
+            url = urlunparse(("https", "www.mndv.dk", parsed_url.path, "", parsed_url.query, ""))
         if (
             source == "Forsknings-, Uddannelses- og Digitaliseringsministeriet"
             and normalize_host(parsed_url.netloc) == "ufm.dk"
@@ -5882,7 +5942,8 @@ def build_html(
     changelog_html = '''<details class="changelog"><summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong><ul><li>Workflowet opdaterer hver time kl. 06–18 samt kl. 21, 00 og 03 i dansk tid; de hyppige tjek er begrænset til få aktive sider pr. kilde.</li><li>En diskret driftsbemærkning vises først efter to udeblevne planlagte opdateringer.</li><li>Kildetjek og advarsler er fjernet fra toppen; konkrete bemærkninger vises i stedet under “Kilder og dækning”.</li><li>“Mine ministerier” samler nu valg og filtrering i én tydelig menu.</li><li>Mellemrum ved tælleren for unikke besøg er rettet.</li></ul><strong>v6.2</strong><ul><li>Sitemap-baserede kilder kontrolleres nu ved hver kørsel, når HTML, RSS og Ritzau ikke giver kandidater.</li><li>Fuld audit springer sikre før-2026-URLer over og kan startes manuelt fra Actions.</li><li>Gamle generiske overskrifter kan heles automatisk, og det medfølgende arkiv har fået 10 manglende artikler.</li><li>Delte visninger med “Mine ministerier” indeholder nu de valgte favoritter.</li><li>Kvalitetsadvarsler, social metadata og offentlig status.json er gjort tydeligere.</li></ul><strong>v6.1</strong><ul><li>Datoaflæsning rettet for STM, Kulturministeriet, Natur og Dyrevelfærd, Samfundssikkerhed og Miljø.</li><li>Miljøministeriets officielle Via Ritzau-pressroom bruges som supplerende discovery-kilde, så det dynamiske arkiv ikke giver huller.</li><li>Artikeloverskrifter foretrækker nu en meningsfuld H1 frem for generiske site-metadata, bl.a. hos BAEBM.</li><li>Selvtesten advarer internt, hvis mange kandidater findes men kasseres pga. manglende sikker dato.</li><li>Berørte kilder genopbygges kontrolleret fra schema 9.</li></ul><strong>v6.0</strong><ul><li>Automatiske selvtests, genforsøg, cache og senest-gode-resultat beskytter alle 22 kilder.</li><li>Permanente artikel-ID'er og stærkere dubletkontrol gør domæne- og URL-skift mindre synlige for brugerne.</li><li>Interne driftsalarmer efter gentagne reelle kildefejl samt månedlig fuld kildeaudit.</li><li>Udvidet diagnostics.json og en intern diagnostics.html med kandidater, afvisninger, cache og selvtest.</li><li>Visuel finpudsning af status, filtre, kort og footer uden at gøre forsiden mere kompleks.</li></ul><strong>v5.6</strong><ul><li>Historisk backfill markeres ikke længere som "Ny siden sidst"; lidt forsinkede artikler får en 7-dages tolerance.</li><li>TRM/BLTM-domæneskift behandles som samme artikelidentitet, hvor URL-stien svarer til hinanden.</li><li>Footeren er låst til to kompakte rækker med en kort mobiltekst.</li><li>Workflowet kører to gange i timen for at mindske virkningen af forsinkede eller droppede GitHub-schedules.</li></ul><strong>v5.5</strong><ul><li>Footer strammet op til to tydelige linjer på almindelige skærme.</li><li>Mere kompakt topområde og mere ensartede artikelkort.</li><li>Relativ status for seneste opdatering samt advarsel, hvis siden ikke er blevet opdateret i over tre timer.</li><li>Del visning-knap, tydeligere resultattæller og tastaturgenveje.</li><li>Diskret Til toppen-knap og finpudset layout på mobil og meget brede skærme.</li></ul><strong>v5.4</strong><ul><li>Diskret tæller for unikke besøg på hele Ministerienyt de seneste 30 dage via valgfri GoatCounter-integration.</li><li>Footer komprimeret: RSS-feed, version og besøgstal samles på samme linje.</li><li>RSS-linket fjernet fra topbjælken, så det kun vises ét sted.</li><li>Den ekstra introduktionslinje under overskriften er fjernet for en lavere top.</li></ul><strong>v5.3</strong><ul><li>BAEBM-kilden gjort robust over for domæneskiftet mellem aeldremin.dk og baebm.dk.</li><li>BAEBM accepterer nu den officielle rene datolinje umiddelbart efter artikeloverskriften.</li><li>Kildestatus måler nu kun teknisk crawl-status; perioder uden nye artikler reducerer ikke antallet af kilder OK.</li></ul><strong>v5.2</strong><ul><li>Alle 21 aktive ministerielle nyhedskilder gennemgået pr. 24. august 2026.</li><li>Børne-, Ældre- og Boligministeriets aktive domæne opdateret til baebm.dk.</li><li>Ekstra officielle RSS- og årsarkiver tilføjet, hvor de giver mere robust dækning.</li></ul><strong>v5.1</strong><ul><li>Advarsel ved usædvanlig stilhed fra normalt aktive kilder.</li><li>Kopiér-link på hver artikel.</li><li>Filtre for alle, 7 dage og 30 dage.</li><li>Installerbar webapp (PWA) og forbedret mobilbetjening.</li><li>Intern diagnostics.json med kvalitetsmålinger.</li></ul><strong>v5.0</strong><ul><li>Kildestatus, dubletkontrol, artikeltyper, favoritter og delbare filtre.</li></ul><strong>v4.7</strong><ul><li>Nye siden sidst sorteres øverst.</li></ul><strong>v4.6</strong><ul><li>Skjult log over afviste kandidater.</li></ul><strong>v4.5</strong><ul><li>Sikker datohåndtering for bl.a. Kulturministeriet og Skatte- og Vækstministeriet.</li></ul></div></details>'''
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
-        '<summary>v8.0.3</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<summary>v8.0.4</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.0.4</strong><ul><li>Skatte- og Vækstministeriets nye dynamiske nyheds- og pressekataloger hentes via det officielle API.</li><li>Natur- og Dyrevelfærdsministeriets nye mndv.dk-domæne understøttes med bevaret historik og læsemarkeringer.</li><li>Spillemyndigheden får en verificeret reserve via myndighedernes fælles officielle søgeindeks. En utilgængelig nyhedsside vises fortsat som en konkret bemærkning.</li></ul>'
         '<strong>v8.0.3</strong><ul><li>DMI, Kort og Grunddata hentes fra den nye officielle hjemmeside og fortsat fra DMI. Verificerede historiske links flyttes med bevaret artikelidentitet.</li><li>SGAVs kommende navneskifte og Dyrevelfærdskontrollens etablering registreres til opfølgning; nye kilder aktiveres først efter kontrol.</li></ul>'
         '<strong>v8.0.2</strong><ul><li>DREAM bruger sit officielle sitemap som reserve for det tomme nyhedsarkiv.</li><li>GoBasic-søgninger genforsøges ved kortvarige netværksfejl. Fejl fra et overstået forsøg bevares som diagnostik.</li><li>Natur og Dyrevelfærds lette opdateringer henter den nyeste resultatside; dybe kontroller dækker fortsat arkivet.</li></ul>'
         '<strong>v8.0.1</strong><ul><li>DNS-fejl genkontrolleres med en ny forbindelse før udgivelse; vedvarende fejl vises fortsat.</li><li>Sundhedsdatastyrelsens kilde overgår til bevaret arkiv fra 1. januar 2027. Kommende myndighedsændringer er dokumenteret.</li></ul>'

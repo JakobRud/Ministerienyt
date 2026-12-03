@@ -1,5 +1,31 @@
-# Ministerienyt og Styrelsesnyt 8.0.3
+# Ministerienyt og Styrelsesnyt 8.0.4
 
+
+## Version 8.0.4 – tre kildeproblemer rettet og ny samlet kontrol
+
+Kontrolleret den 3. december 2026 mod den aktuelle version 8.0.3. Pakken indeholder seks filer og ændrer ikke workflow, cron-job.org, artikelarkiver eller myndighedernes opfølgningsliste.
+
+- **Skatte- og Vækstministeriet:** De nye dynamiske kataloger for nyheder og pressemeddelelser hentes gennem hjemmesidens eget offentlige `/api/indexSearch` med indekset `skm-da`. Begge indgange gennemgås med hver sit officielle side-id. En fejl på det ene katalog bevares som en konkret bemærkning, selv om det andet virker. Lette kørsler henter højst 100 resultater pr. katalog; dybe kontroller beholder 1.000. Alle 78 gemte artikler bevares.
+- **Ministeriet for Natur og Dyrevelfærd:** `mgtp.dk` viderestiller nu til `www.mndv.dk`. Kildens forside og aktive og historiske nyhedsruter bruger det nye officielle domæne. Gamle `www.mgtp.dk`-artikellinks flyttes til samme verificerede sti på det nye domæne. Alle 40 gemte poster, artikel-ID'er, datoer, første registreringer og tidligere læsemarkeringer bevares. Ældre poster fra `mgtp.dk` uden www beholder deres fungerende viderestillingslinks, så gamle poster med særskilte ID'er og datoer ikke automatisk sammenlægges ved domæneskiftet.
+- **Spillemyndigheden:** Hjemmesiden svarede tidligere på dagen 404, men virker igen ved den afsluttende kontrol. Den normale officielle kilde bruges først. Hvis nyhedssiden ikke kan hentes efter genforsøg, kan crawleren hente fra det samme offentlige myndighedsindeks via Skatte- og Vækstministeriets fungerende API-adgang. Reserveadressen og den afgrænsede nyhedsrods UUID er verificeret og konfigureret udtrykkeligt; der gættes ikke adresser eller identifikatorer. Indekset og artikelstierne afgrænser resultatet til Spillemyndighedens egne nyheder. Alle 39 gemte 2026-artikler bevares.
+- **Reelle linkfejl forbliver synlige:** Hvis reservehentningen virker, men udgiverens nyhedsside stadig er utilgængelig, forklarer en konkret offentlig bemærkning, at nyhedsdata hentes, men artikellinks kan være utilgængelige. Når den normale kilde virker igen, bruges den automatisk, og bemærkningen forsvinder. En vellykket API-hentning skjuler således ikke et reelt problem med at åbne kilden.
+
+Officielle adresser kontrolleret:
+
+- [Skatte- og Vækstministeriets pressemeddelelser](https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser) og [nyheder](https://svmn.dk/aktuelt/presse-nyheder/nyheder).
+- [Natur- og Dyrevelfærdsministeriets nye nyhedsside](https://www.mndv.dk/nyheder). Alle 40 eksisterende artikelstier findes i det nye officielle sitemap; tre artikler fra forskellige dele af arkivet er også åbnet med korrekt viderestilling og overskrift.
+- [Spillemyndighedens nyheder](https://www.spillemyndigheden.dk/nyheder). Den officielle offentlige søgefunktion leverer 331 historiske nyhedsposter, heraf 39 fra 2026. UUID'et skal sendes med bindestreger; det bekræftede format er angivet i kildekonfigurationen.
+
+### Ny samlet test før pakning
+
+- **142 regressionstests består**, herunder nye kontroller af begge kataloger, delvise fejl, let/dyb hentning, reservehentning, afgrænsning mod andre myndigheder, fortsat offentlig linkadvarsel, vedvarende fejl og automatisk tilbagevenden til den normale kilde. Domæneskiftet testes også mod historiske ID'er, datoer og læsemarkeringer.
+- **Alle 101 hentekilder** er kontrolleret live: 22 ministerielle kilder og 79 myndighedskilder. Det nye Natur- og Dyrevelfærdsdomæne blev rettet og derefter kontrolleret igen. Det afsluttende resultat er teknisk vellykket hentning uden aktuelle offentlige bemærkninger for alle kilder. DMI og Klimadatastyrelsen vises fortsat samlet, så Styrelsesnyts synlige liste har én række færre end antallet af hentekilder.
+- De tre berørte kilder er desuden kontrolleret i både let og dyb kørsel. Natur og Dyrevelfærd gav 15/60 kandidater, Skatte- og Vækstministeriet 200/960 og Spillemyndigheden 50/331. API'erne indeholder også ældre år; kandidattal er derfor ikke antallet af viste 2026-artikler.
+- Spillemyndighedens reserve er testet med en simuleret fejl på den normale indgang og et **rigtigt kald til det fælles officielle API**. Nyhedsdata blev hentet, og advarslen om utilgængelige artikellinks blev bevaret som forventet.
+- Begge visninger er bygget fra de nyeste hentede arkiver: 1.121 ministerielle og 3.549 myndighedsposter. Samtlige eksisterende artikel-ID'er, publiceringsdatoer og første registreringer er bevaret. HTML, RSS, årsarkiver og PWA-filer er genereret; JavaScript-syntaks, kontakttekst og rækkefølgen **Alle, I dag, 3 dage, 7 dage, 30 dage** er kontrolleret.
+- De ti offentlige filer for begge visninger (HTML, status, RSS, årsarkiv og manifest) svarede 200. JSON og XML kunne læses. De seneste ti GitHub-kørsler var gennemført med succes; den eksterne opdateringsrytme fungerer.
+
+Upload pakkens seks filer samlet i repositoryets rod. De løbende artikelarkiver skal bevares og følger derfor ikke med pakken. Eksisterende kommende myndighedsændringer fra 8.0.3 bevares.
 
 ## Version 8.0.3 – DMI, Kort og Grunddata og kommende myndighedsændringer
 

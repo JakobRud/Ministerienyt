@@ -652,6 +652,9 @@
       "article_prefixes": ["/nyheder/"],
       "next_index_search": true,
       "next_index_name": "spillemyndigheden-da",
+      "next_index_fast_limit": 50,
+      "next_index_fallback_api_url": "https://svmn.dk/api/indexSearch",
+      "next_index_fallback_parent_id": "73543a1e-6bcf-4ba3-ba23-5bc29ea3b310",
       "refresh_before_schema": 14
     },
     {
