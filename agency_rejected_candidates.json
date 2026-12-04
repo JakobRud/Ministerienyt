@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-04T06:14:21.829292+00:00",
+  "generated_at": "2026-12-04T06:45:10.366883+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 489,
+  "total_rejected": 488,
   "summary_by_reason": {
-    "before_archive_start": 477,
+    "before_archive_start": 476,
     "source_filter_mismatch": 12
   },
   "rejected": [
@@ -601,16 +601,6 @@
     },
     {
       "source": "Bygningsstyrelsen",
-      "title": "Historisk smykkeskrin klar til dom",
-      "url": "https://bygst.dk/nyheder/2021/januar/historisk-smykkeskrin-klar-til-dom/",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "RSS/Atom",
-      "detail": "",
-      "detected_date": "2021-01-11T00:00:00+00:00"
-    },
-    {
-      "source": "Bygningsstyrelsen",
       "title": "Klare fordele ved strategisk samarbejde",
       "url": "https://bygst.dk/nyheder/2022/marts/klare-fordele-ved-strategisk-samarbejde/",
       "reason": "before_archive_start",
@@ -665,7 +655,7 @@
       "url": "https://bygst.dk/nyheder/2025/december/kundetilfredshed-med-bygningsstyrelsens-ydelser-i-2025/",
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "RSS/Atom+HTML",
+      "discovered_by": "RSS/Atom",
       "detail": "",
       "detected_date": "2025-12-18T00:00:00+00:00"
     },

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-04T06:09:41.145125+00:00",
+  "generated_at": "2026-12-04T06:40:00.922735+00:00",
   "threshold": 3,
   "active_alerts": 1,
   "alerts": [
     {
       "source": "Beskæftigelses- og Ligestillingsministeriet",
       "severity": "error",
-      "consecutive_failures": 7,
-      "message": "Kilden har fejlet teknisk i 7 kørsel(er) i træk.",
+      "consecutive_failures": 8,
+      "message": "Kilden har fejlet teknisk i 8 kørsel(er) i træk.",
       "errors": [
         "Liste kunne ikke hentes: https://bm.dk/nyheder/: 503 Server Error: Service Unavailable for url: https://bm.dk/nyheder/",
         "Liste kunne ikke hentes: https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate: 503 Server Error: Service Unavailable for url: https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-d"
