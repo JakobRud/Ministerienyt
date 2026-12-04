@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-04T05:44:52.995243+00:00",
+  "generated_at": "2026-12-04T06:14:37.587925+00:00",
   "threshold": 3,
   "active_alerts": 3,
   "alerts": [
     {
       "source": "Arbejdstilsynet",
       "severity": "error",
-      "consecutive_failures": 6,
-      "message": "Kilden har fejlet teknisk i 6 kørsel(er) i træk.",
+      "consecutive_failures": 7,
+      "message": "Kilden har fejlet teknisk i 7 kørsel(er) i træk.",
       "errors": [
         "Liste kunne ikke hentes: https://at.dk/nyheder/: 503 Server Error: Service Unavailable for url: https://at.dk/nyheder/"
       ]
@@ -15,8 +15,8 @@
     {
       "source": "Styrelsen for Arbejdsmarked og Rekruttering",
       "severity": "error",
-      "consecutive_failures": 6,
-      "message": "Kilden har fejlet teknisk i 6 kørsel(er) i træk.",
+      "consecutive_failures": 7,
+      "message": "Kilden har fejlet teknisk i 7 kørsel(er) i træk.",
       "errors": [
         "Liste kunne ikke hentes: https://star.dk/om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering: 503 Server Error: Service Unavailable for url: https://star.dk/om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering"
       ]
@@ -24,8 +24,8 @@
     {
       "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
       "severity": "error",
-      "consecutive_failures": 6,
-      "message": "Kilden har fejlet teknisk i 6 kørsel(er) i træk.",
+      "consecutive_failures": 7,
+      "message": "Kilden har fejlet teknisk i 7 kørsel(er) i træk.",
       "errors": [
         "Liste kunne ikke hentes: https://nfa.dk/nyt/: 503 Server Error: Service Unavailable for url: https://nfa.dk/nyt/"
       ]
