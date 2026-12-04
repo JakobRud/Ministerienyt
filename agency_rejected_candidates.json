@@ -1,12 +1,22 @@
 {
-  "generated_at": "2026-12-04T06:45:10.366883+00:00",
+  "generated_at": "2026-12-04T07:13:06.631009+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 488,
+  "total_rejected": 489,
   "summary_by_reason": {
-    "before_archive_start": 476,
+    "before_archive_start": 477,
     "source_filter_mismatch": 12
   },
   "rejected": [
+    {
+      "source": "Arbejdstilsynet",
+      "title": "Ny forbedret AMU går online i Grønland",
+      "url": "https://at.dk/nyheder/2026/01/ny-forbedret-amu-gaar-online-i-groenland/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "Sitemap",
+      "detail": "",
+      "detected_date": "2025-12-01T00:00:00+00:00"
+    },
     {
       "source": "Beredskabsstyrelsen",
       "title": "BESS-anlæg, parkeringskældre og solceller: Ny rapport sætter fokus på de vigtigste udviklinger inden for byggeriet i Danmark af betydning for redningsberedskabet",
