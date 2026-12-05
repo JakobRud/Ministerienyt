@@ -1,17 +1,6 @@
 {
-  "generated_at": "2026-12-05T11:45:18.054881+00:00",
+  "generated_at": "2026-12-05T12:13:57.208695+00:00",
   "threshold": 3,
-  "active_alerts": 1,
-  "alerts": [
-    {
-      "source": "Naturstyrelsen",
-      "severity": "error",
-      "consecutive_failures": 16,
-      "message": "Kilden har fejlet teknisk i 16 kørsel(er) i træk.",
-      "errors": [
-        "Officielt MST-nyheds-API kunne ikke forberedes: 503 Server Error: Hjemmesiden er under vedligeholdelse for url: https://naturstyrelsen.dk/nyheder",
-        "Liste kunne ikke hentes: https://naturstyrelsen.dk/nyheder: 503 Server Error: Hjemmesiden er under vedligeholdelse for url: https://naturstyrelsen.dk/nyheder"
-      ]
-    }
-  ]
+  "active_alerts": 0,
+  "alerts": []
 }
