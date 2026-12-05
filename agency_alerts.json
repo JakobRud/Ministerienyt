@@ -1,6 +1,27 @@
 {
-  "generated_at": "2026-12-05T04:32:20.192925+00:00",
+  "generated_at": "2026-12-05T05:15:07.156102+00:00",
   "threshold": 3,
-  "active_alerts": 0,
-  "alerts": []
+  "active_alerts": 2,
+  "alerts": [
+    {
+      "source": "Naturstyrelsen",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Officielt MST-nyheds-API kunne ikke forberedes: 503 Server Error: Hjemmesiden er under vedligeholdelse for url: https://naturstyrelsen.dk/nyheder",
+        "Liste kunne ikke hentes: https://naturstyrelsen.dk/nyheder: 503 Server Error: Hjemmesiden er under vedligeholdelse for url: https://naturstyrelsen.dk/nyheder"
+      ]
+    },
+    {
+      "source": "Miljøstyrelsen",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Officielt MST-nyheds-API kunne ikke forberedes: 503 Server Error: Hjemmesiden er under vedligeholdelse for url: https://mst.dk/nyheder",
+        "Liste kunne ikke hentes: https://mst.dk/nyheder: 503 Server Error: Hjemmesiden er under vedligeholdelse for url: https://mst.dk/nyheder"
+      ]
+    }
+  ]
 }
