@@ -1,5 +1,32 @@
-# Ministerienyt og Styrelsesnyt 8.0.4
+# Ministerienyt og Styrelsesnyt 8.0.5
 
+
+## Version 8.0.5 – automatisk genkontrol af delvise forbindelsesfejl
+
+Kontrolleret den 6. december 2026 mod version 8.0.4. Den konkrete bemærkning kom fra Miljøministeriet: Begge listeindgange havde forbindelsesfejl, mens den officielle Via Ritzau-kanal stadig leverede 52 kandidater. De 57 arkivposter blev bevaret. Hjemmesiden virkede igen ved den nye livekontrol; der er derfor ikke ændret kildeadresser eller antaget et nyt domæne.
+
+### Hvad der nu sker automatisk
+
+Tidligere fik totalt fejlede kilder normale genforsøg og ved DNS-fejl også en senere kontrol. Et delvist udfald kunne derimod blive stående uden senere genkontrol, fordi en alternativ metode havde leveret data.
+
+- Delvise, offentligt synlige forbindelsesfejl med fungerende hentning bliver nu lagt til senere genkontrol. Det gælder timeout, afbrudt forbindelse, midlertidige DNS-fejl og de genkendte HTTP 408/429/500/502/503/504-fejl.
+- Genkontrollen sker efter de øvrige kilder og tidligst 15 sekunder efter det foregående forsøg, med en ny HTTP-session. Den bruger samme kilde, samme lette/dybe tilstand og de eksisterende officielle reservemetoder. Nye artikler fra første forsøg indgår i cachen til genkontrollen.
+- Der er samlet **højst tre ekstra kildeforsøg pr. visning og kørsel**, inklusive den tidligere DNS-genkontrol. Totale DNS-udfald prioriteres først. Eventuelle øvrige kilder prøves igen ved næste almindelige opdatering.
+- For en delvist fungerende kilde bruges genkontrollen kun som erstatning, når den består kvalitetskontrollen, ikke har aktuelle fejl og mindst bevarer det tidligere kandidatantal. Et lavere kandidatantal eller en fortsat advarsel kan derfor ikke skjule et problem. Gyldige nye artikler fra begge forsøg bevares, også hvis genkontrollen ikke kan erstatte den første status.
+- Overståede fejl bevares i `recovery_errors`. `recovery_outcome` viser `recovered`, `partial` eller `unresolved` ved en udført genkontrol. Den vedvarende kildestatus gemmer seneste genkontroltidspunkt og udfald samt antal vellykkede genopretninger.
+- Hvis forbindelsesproblemet fortsætter, forklarer den offentlige bemærkning, at nyheder stadig hentes, at arkivet bevares, og at automatisk genkontrol er udført. De tekniske fejl ligger fortsat i status og diagnostik. Vedvarende problemer, usikre datoer, manglende dækning og utilgængelige artikellinks er fortsat synlige.
+- HTTP 403/404, certifikatfejl og layoutændringer får ikke den nye ekstra netværksgenkontrol. Der ændres ikke TLS-kontrol, gættes nye adresser eller omdøbes myndigheder automatisk. Kildens allerede eksisterende normale genforsøg og reservemetoder bevares.
+
+Denne ændring gør midlertidige netværksudfald mere selvkørende. Den kan ikke reparere en anden myndigheds hjemmeside eller automatisk skrive korrekt kode til alle fremtidige redesigns. Den opretter ingen ny ChatGPT-automatisering og sender ingen e-mails eller andre beskeder.
+
+### Validering før pakning
+
+- **153 regressionstests består.** De nye tests omfatter genopretning efter delvise udfald, vedvarende fejl, dårligere genforsøg, bevarelse af artikler fra begge forsøg, genbrug af cache, fælles forsøgsmaksimum, DNS-prioritet, fortsat linkadvarsel og bevaret teknisk diagnostik bag en forståelig offentlig bemærkning.
+- Miljøministeriets samlede hentning er testet med en simuleret første forbindelsesfejl og derefter en rigtig livehentning gennem den nye genkontrol. Resultatet var to forsøg, vellykket genopretning og ingen offentlig bemærkning. Samtlige eksisterende artikel-ID'er, datoer og første registreringer blev bevaret.
+- Alle **101 hentekilder** er kontrolleret live: 22 ministerielle kilder og 79 myndighedskilder. Alle havde teknisk vellykket hentning uden offentlige bemærkninger ved kontrollen. Naturstyrelsen havde en delvis intern hentefejl med bevaret normal dækning; fejlen er bevaret i diagnostikken og blev håndteret af den eksisterende regel for fungerende alternative metoder.
+- Begge visninger er bygget fra de aktuelle arkiver (1.137 ministerielle og 3.575 myndighedsposter). Artikel-ID'er, datoer og første registreringer er bevaret. HTML, RSS, årsarkiver, PWA, perioderækkefølge og JavaScript-syntaks er kontrolleret. Ingen arkivfiler følger med pakken.
+
+Pakken indeholder kun crawler, tests og de to vejledninger. Ingen kildelister, arkivfiler, myndighedsindstillinger, workflow eller cron-job.org-opsætning skal erstattes.
 
 ## Version 8.0.4 – tre kildeproblemer rettet og ny samlet kontrol
 

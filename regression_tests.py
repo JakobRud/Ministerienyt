@@ -19,6 +19,135 @@ import ministerier_nyheder as m
 import update_gate as gate
 
 
+class PartialConnectionRecoveryTests(unittest.TestCase):
+    def fixture(self, recovery="good", error="503 Server Error: Service Unavailable", count=1, with_items=False):
+        from unittest.mock import patch, MagicMock
+        sources = [dict(name="Myndighed " + str(i), home_url="https://example.dk/", start_urls=["https://example.dk/nyheder"]) for i in range(count)]
+        sources.append(dict(name="Anden kilde", home_url="https://other.dk/", start_urls=["https://other.dk/nyheder"]))
+        calls=[];known_checks=[]
+        def collect(session, source, known, *args, **kwargs):
+            name=source["name"];calls.append(name);attempt=calls.count(name)
+            status=m.SourceStatus(name, source["home_url"], fast_mode=True, listing_pages=1, article_candidates=50, methods=["Via Ritzau API"])
+            items=[]
+            if name.startswith("Myndighed"):
+                if attempt==1 or recovery=="fail": status.errors=[error]
+                elif recovery=="degraded": status.article_candidates=25
+                elif recovery=="link_warning": status.public_site_warning="Artikellinks er stadig utilgængelige."
+                else: status.article_candidates=100;status.methods.append("HTML")
+                if with_items:
+                    item=m.with_item_identity(m.Item(name, "En officiel nyhed fra myndigheden " + str(attempt), "https://example.dk/nyheder/en-officiel-nyhed-" + str(attempt), datetime(2026,11,1,tzinfo=timezone.utc)))
+                    items=[item]
+                    known_checks.append((attempt,set(known)))
+            return items,status
+        config=dict(m.RUNTIME_CONFIG)
+        try:
+            m.RUNTIME_CONFIG.update(source_retry_attempts=2,source_retry_wait_seconds=0)
+            state={s["name"]:{"expected_candidate_count":100,"consecutive_failures":2} for s in sources}
+            with patch.object(m,"collect_source",side_effect=collect),patch.object(m,"create_session",side_effect=lambda:MagicMock()),patch.object(m.time,"sleep"):
+                items,statuses=m.collect_fresh_items(sources,set(),state,fast=True)
+        finally:m.RUNTIME_CONFIG.clear();m.RUNTIME_CONFIG.update(config)
+        return calls,items,statuses,known_checks
+
+    def test_partial_outage_is_rechecked_after_other_sources_and_recovers(self):
+        calls,_,statuses,_=self.fixture()
+        self.assertEqual(calls,["Myndighed 0","Anden kilde","Myndighed 0"])
+        status=statuses[0]
+        self.assertEqual(status.self_test,"pass")
+        self.assertFalse(status.public_warning)
+        self.assertEqual(status.recovery_outcome,"recovered")
+        self.assertTrue(status.recovery_errors)
+        self.assertFalse(status.errors)
+
+    def test_persistent_partial_error_stays_visible_and_explains_automatic_check(self):
+        _,_,statuses,_=self.fixture(recovery="fail")
+        status=statuses[0]
+        self.assertTrue(status.public_warning)
+        self.assertEqual(status.recovery_outcome,"unresolved")
+        self.assertEqual(status.article_candidates,50)
+        self.assertIn("Automatisk genkontrol er udført", " ".join(m.public_source_notes(status)))
+        self.assertTrue(status.errors)
+
+    def test_degraded_retry_cannot_replace_better_initial_coverage(self):
+        _,_,statuses,_=self.fixture(recovery="degraded")
+        self.assertTrue(statuses[0].public_warning)
+        self.assertEqual(statuses[0].article_candidates,50)
+        self.assertEqual(statuses[0].recovery_outcome,"unresolved")
+
+    def test_retry_keeps_first_and_second_attempt_articles_and_reuses_known_urls(self):
+        _,items,statuses,known=self.fixture(with_items=True)
+        self.assertEqual(len(items),2)
+        self.assertEqual(statuses[0].fresh_items,2)
+        self.assertEqual(statuses[0].accepted_new,2)
+        self.assertIn(m.canonical_url("https://example.dk/nyheder/en-officiel-nyhed-1"),known[1][1])
+
+    def test_deterministic_http_and_tls_failures_do_not_get_extra_attempts(self):
+        for error in ["403 Client Error: Forbidden","404 Client Error: Not Found","SSLError: certificate verify failed"]:
+            with self.subTest(error=error):
+                calls,_,_,_=self.fixture(error=error)
+                self.assertEqual(calls,["Myndighed 0","Anden kilde"])
+
+    def test_automatic_extra_attempts_are_capped_at_three(self):
+        calls,_,statuses,_=self.fixture(count=5)
+        self.assertEqual(sum(name.startswith("Myndighed") for name in calls),8)
+        self.assertEqual(sum(s.recovery_outcome=="recovered" for s in statuses),3)
+        self.assertTrue(statuses[3].public_warning)
+        self.assertTrue(statuses[4].public_warning)
+
+    def test_real_public_link_warning_cannot_be_cleared_by_network_recovery(self):
+        _,_,statuses,_=self.fixture(recovery="link_warning")
+        self.assertTrue(statuses[0].public_warning)
+        self.assertEqual(statuses[0].recovery_outcome,"unresolved")
+
+    def test_recovery_state_is_retained_after_a_later_healthy_run(self):
+        _,_,statuses,_=self.fixture()
+        state=m.update_source_state({"sources":{}},statuses)
+        row=state["sources"][statuses[0].name]
+        self.assertEqual(row["recovered_runs"],1)
+        self.assertEqual(row["last_recovery_outcome"],"recovered")
+        status=m.SourceStatus(statuses[0].name,statuses[0].home_url,listing_pages=1,self_test="pass")
+        updated=m.update_source_state(state,[status])["sources"][status.name]
+        self.assertEqual(updated["last_recovery_at"],row["last_recovery_at"])
+        self.assertEqual(updated["recovered_runs"],1)
+
+    def test_error_classifier_matches_the_reported_environment_ministry_failure(self):
+        self.assertTrue(m.is_transient_source_error("HTTPSConnectionPool: Max retries exceeded (Caused by ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"))
+
+    def test_public_summary_keeps_raw_errors_in_health_and_the_warning_visible(self):
+        _,_,statuses,_=self.fixture(recovery="fail")
+        status=statuses[0]
+        source=dict(name=status.name,home_url=status.home_url,start_urls=[status.home_url])
+        html=m.build_html([],"feed.xml",[source],[status])
+        note=BeautifulSoup(html,"html.parser").select_one('.source-note').get_text()
+        self.assertIn("Nyheder hentes fortsat",note)
+        self.assertIn("Automatisk genkontrol",note)
+        self.assertNotIn("503 Server Error",note)
+        health=m.health_payload([status],[],{},0)
+        self.assertTrue(health['sources'][0]['public_warning'])
+        self.assertTrue(any("503 Server Error" in error for error in health['sources'][0]['errors']))
+
+    def test_dns_recovery_has_priority_within_the_shared_three_attempt_budget(self):
+        from unittest.mock import patch,MagicMock
+        sources=[dict(name=name,home_url="https://example.dk/",start_urls=["https://example.dk/nyheder"]) for name in ['partial0','partial1','partial2','partial3','dns']]
+        calls=[]
+        def collect(session,source,*args,**kwargs):
+            name=source['name'];calls.append(name);attempt=calls.count(name)
+            status=m.SourceStatus(name,source['home_url'],fast_mode=True)
+            if name=='dns' and attempt<=2:status.errors=["NameResolutionError: failed to resolve"]
+            else:
+                status.listing_pages=1;status.article_candidates=50 if attempt==1 else 100;status.methods=['HTML']
+                if attempt==1:status.errors=['503 Server Error: Service Unavailable']
+            return [],status
+        config=dict(m.RUNTIME_CONFIG)
+        try:
+            m.RUNTIME_CONFIG.update(source_retry_attempts=2,source_retry_wait_seconds=0)
+            with patch.object(m,'collect_source',side_effect=collect),patch.object(m,'create_session',side_effect=lambda:MagicMock()),patch.object(m.time,'sleep'):
+                _,statuses=m.collect_fresh_items(sources,set(),{s['name']:{'expected_candidate_count':100,'consecutive_failures':2} for s in sources},fast=True)
+        finally:m.RUNTIME_CONFIG.clear();m.RUNTIME_CONFIG.update(config)
+        self.assertEqual(calls[-3:],['dns','partial0','partial1'])
+        self.assertEqual(sum(bool(s.recovery_outcome) for s in statuses),3)
+        self.assertTrue(statuses[2].public_warning)
+
+
 class RecoveryAndRetirementTests(unittest.TestCase):
     def collect_fixture(self, recover=True, error="NameResolutionError: Failed to resolve 'dekom.dk'"):
         from unittest.mock import patch, MagicMock

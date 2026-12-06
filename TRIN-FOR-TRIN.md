@@ -1,24 +1,19 @@
-# Opdatér fra 8.0.3 til 8.0.4
+# Opdatér fra 8.0.4 til 8.0.5
 
-Pakken indeholder seks filer, som alle skal ligge i repositoryets rod:
+Denne pakke indeholder **kun fire filer**. Alle skal ligge i repositoryets rod:
 
 - `ministerier_nyheder.py`
 - `regression_tests.py`
-- `sources.json`
-- `agency_sources.json`
 - `README.md`
 - `TRIN-FOR-TRIN.md`
 
-1. Pak `Ministerienyt-8.0.4.zip` ud.
+1. Pak `Ministerienyt-8.0.5.zip` ud.
 2. Åbn [repositoryets rod](https://github.com/JakobRud/Ministerienyt), og vælg **Add file → Upload files**.
-3. Upload alle seks filer direkte i roden, og commit dem samlet til `main`. Bevar alle andre filer, især artikelarkiverne.
-4. Kontrollér under **Actions**, at `check`, `build` og `deploy` gennemføres. Begge visninger skal derefter vise **v8.0.4**.
-5. Kontrollér under **Kilder og dækning**, at Natur- og Dyrevelfærdsministeriet linker til `www.mndv.dk`, og at de berørte kilder henter normalt.
+3. Upload alle fire filer direkte i roden, og commit dem samlet til `main`. Bevar alle andre filer, især kildelister og artikelarkiver.
+4. Kontrollér under **Actions**, at `check`, `build` og `deploy` gennemføres. Begge visninger skal derefter vise **v8.0.5**.
 
-Skatte- og Vækstministeriets nyheder og pressemeddelelser hentes nu via deres officielle dynamiske kataloger. Spillemyndigheden bruger sin normale kilde, når den virker, og en verificeret reserve via myndighedernes fælles officielle søgeindeks ved udfald.
+Versionen udvider den automatiske genkontrol til delvise forbindelsesfejl, hvor en reserve stadig leverer nyheder. Der bruges højst tre ekstra kildeforsøg pr. visning og kørsel, og et dårligere genforsøg kan ikke skjule en eksisterende advarsel. Læs README for grænser og testresultater.
 
-Hvis Spillemyndighedens hjemmeside igen er utilgængelig, kan der fortsat stå en konkret bemærkning om artikellinks, selv om reservehentningen virker. Den forsvinder automatisk, når den normale kilde virker igen. Ved den afsluttende kontrol virkede den normale kilde.
+Miljøministeriets aktuelle problem var et midlertidigt udfald på hjemmesiden. Den officielle Ritzau-kanal virkede, og hjemmesiden kom op igen under kontrollen. En lignende bemærkning kan fremover forsvinde gennem genkontrollen, når forbindelsen bliver rask. Ved et vedvarende udfald forklarer bemærkningen, at nyheder stadig hentes, og at automatisk kontrol fortsætter. Du behøver normalt ikke indberette et enkeltstående forbindelsesudfald som en kodefejl.
 
-**Ny samlet kontrol før pakning:** Alle 101 hentekilder er kontrolleret, alle 142 regressionstests består, begge visninger er bygget, og RSS, årsarkiver, PWA og JavaScript er kontrolleret. Testresultaterne er beskrevet i README.
-
-Workflow, token, cron-job.org og `agency_site_config.json` skal ikke ændres. Arkiver, historiske artikel-ID'er, datoer, første registreringer, læsemarkeringer og favoritvalg bevares.
+Workflow, token, cron-job.org, myndighedsovervågning og kildelister skal ikke ændres. Der oprettes ingen ny beskedordning, og der sendes ingen e-mails.
