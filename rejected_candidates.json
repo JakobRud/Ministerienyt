@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T05:39:13.290788+00:00",
+  "generated_at": "2026-12-07T06:09:35.600544+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 910,
+  "total_rejected": 911,
   "summary_by_reason": {
-    "before_archive_start": 910
+    "before_archive_start": 911
   },
   "rejected": [
     {
@@ -1168,6 +1168,16 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2015-06-29T07:55:17+00:00"
+    },
+    {
+      "source": "Justitsministeriet",
+      "title": "Særlig indsatsgruppe mod syrienkrigere",
+      "url": "https://www.justitsministeriet.dk/pressemeddelelse/saerlig-indsatsgruppe-mod-syrienkrigere/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2015-07-03T04:25:00+00:00"
     },
     {
       "source": "Justitsministeriet",
