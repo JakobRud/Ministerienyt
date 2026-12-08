@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-07T21:43:09.627988+00:00",
+  "generated_at": "2026-12-08T05:13:28.800257+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 489,
+  "total_rejected": 490,
   "summary_by_reason": {
     "before_archive_start": 477,
-    "source_filter_mismatch": 12
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4819,6 +4819,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "Ændrede åbningstider i SIRIs callcenter op til jul og lukket mellem jul og nytår",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Christmas-opening-hours",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2026-12-08T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
