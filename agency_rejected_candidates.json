@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-08T08:43:34.877136+00:00",
+  "generated_at": "2026-12-08T09:13:55.235009+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 489,
+  "total_rejected": 491,
   "summary_by_reason": {
     "before_archive_start": 477,
+    "missing_safe_publication_date": 2,
     "source_filter_mismatch": 12
   },
   "rejected": [
@@ -4709,6 +4710,24 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2022-04-21T06:58:16+00:00"
+    },
+    {
+      "source": "Styrelsen for International Rekruttering og Integration",
+      "title": "SIRI Nuuk har ændrede åbningstider i julen",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/SIRI-Nuuk-christmas-opening-hours",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
+      "detail": ""
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "SIRI Nuuk har ændrede åbningstider i julen",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/SIRI-Nuuk-christmas-opening-hours",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
+      "detail": ""
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
