@@ -1,11 +1,10 @@
 {
-  "generated_at": "2026-12-08T09:43:58.149939+00:00",
+  "generated_at": "2026-12-08T10:14:01.590884+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 491,
+  "total_rejected": 490,
   "summary_by_reason": {
     "before_archive_start": 477,
-    "missing_safe_publication_date": 2,
-    "source_filter_mismatch": 12
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4713,24 +4712,6 @@
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "SIRI Nuuk har ændrede åbningstider i julen",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/SIRI-Nuuk-christmas-opening-hours",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
-      "detail": ""
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "SIRI Nuuk har ændrede åbningstider i julen",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/SIRI-Nuuk-christmas-opening-hours",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
-      "detail": ""
-    },
-    {
-      "source": "Styrelsen for International Rekruttering og Integration",
       "title": "Asylsager vedrørende personer fra Iran berostilles ikke længere",
       "url": "https://www.nyidanmark.dk/da/Nyheder/2026/09/Asylsager-vedr%C3%B8rende-personer-fra-Iran-berostilles-ikke-l%C3%A6ngere",
       "reason": "source_filter_mismatch",
@@ -4838,6 +4819,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "SIRI Nuuk har ændrede åbningstider i julen",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/SIRI-Nuuk-christmas-opening-hours",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2026-12-08T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
