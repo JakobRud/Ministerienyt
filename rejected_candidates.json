@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09T11:09:16.661814+00:00",
+  "generated_at": "2026-12-09T11:39:19.497115+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 864,
+  "total_rejected": 865,
   "summary_by_reason": {
-    "before_archive_start": 864
+    "before_archive_start": 865
   },
   "rejected": [
     {
@@ -758,6 +758,16 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2015-06-29T07:55:17+00:00"
+    },
+    {
+      "source": "Justitsministeriet",
+      "title": "Pressekontakt i sommerferien",
+      "url": "https://www.justitsministeriet.dk/pressemeddelelse/pressekontakt-i-sommerferien-2/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2015-07-03T08:40:49+00:00"
     },
     {
       "source": "Justitsministeriet",
