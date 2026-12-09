@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-09T07:49:10.465685+00:00",
+  "generated_at": "2026-12-09T08:14:20.692190+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 487,
+  "total_rejected": 488,
   "summary_by_reason": {
     "before_archive_start": 474,
+    "missing_safe_publication_date": 1,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -4681,6 +4682,15 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2022-04-21T06:58:16+00:00"
+    },
+    {
+      "source": "Den Uafhængige Politiklagemyndighed",
+      "title": "Afgørelser",
+      "url": "https://politiklagemyndigheden.dk/afgoerelser/",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "HTML",
+      "detail": ""
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
