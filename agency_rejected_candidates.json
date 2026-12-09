@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09T10:44:51.662960+00:00",
+  "generated_at": "2026-12-09T11:13:06.734508+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 488,
+  "total_rejected": 489,
   "summary_by_reason": {
     "before_archive_start": 474,
-    "missing_safe_publication_date": 1,
+    "missing_safe_publication_date": 2,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -4690,6 +4690,15 @@
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
+      "detail": ""
+    },
+    {
+      "source": "Naturstyrelsen",
+      "title": "Flere nye kvælstofprojekter sat i gang – Naturstyrelsen gør status på tredje kvartal",
+      "url": "https://naturstyrelsen.dk/nyheder/2026/december/flere-nye-kvaelstofprojekter-sat-i-gang-naturstyrelsen-goer-status-paa-tredje-kvartal",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Officielt MST-nyheds-API",
       "detail": ""
     },
     {
