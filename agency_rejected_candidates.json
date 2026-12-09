@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09T10:13:41.815681+00:00",
+  "generated_at": "2026-12-09T10:44:51.662960+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 490,
+  "total_rejected": 488,
   "summary_by_reason": {
     "before_archive_start": 474,
-    "missing_safe_publication_date": 3,
+    "missing_safe_publication_date": 1,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -4690,24 +4690,6 @@
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
-      "detail": ""
-    },
-    {
-      "source": "Naturstyrelsen",
-      "title": "Ny undersøgelse: Særligt unge er positive over for vild natur",
-      "url": "https://naturstyrelsen.dk/nyheder/2026/december/ny-undersoegelse-saerligt-unge-er-positive-over-for-vild-natur",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Officielt MST-nyheds-API",
-      "detail": ""
-    },
-    {
-      "source": "Naturstyrelsen",
-      "title": "Ny vandrerute i Vejle Ådal føjet til Danmarks Naturstier",
-      "url": "https://naturstyrelsen.dk/nyheder/2026/december/ny-vandrerute-i-vejle-aadal-foejet-til-danmarks-naturstier",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Officielt MST-nyheds-API",
       "detail": ""
     },
     {
