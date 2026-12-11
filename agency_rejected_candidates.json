@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11T08:55:33.877442+00:00",
+  "generated_at": "2026-12-11T11:40:55.677698+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 494,
+  "total_rejected": 497,
   "summary_by_reason": {
     "before_archive_start": 480,
-    "missing_safe_publication_date": 1,
+    "missing_safe_publication_date": 4,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -2138,7 +2138,7 @@
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "HTML",
       "detail": "",
-      "detected_date": "2025-01-29T00:00:00+00:00"
+      "detected_date": "2025-04-15T00:00:00+00:00"
     },
     {
       "source": "Nævnenes Hus",
@@ -2148,7 +2148,7 @@
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "HTML",
       "detail": "",
-      "detected_date": "2024-05-28T00:00:00+00:00"
+      "detected_date": "2024-06-07T00:00:00+00:00"
     },
     {
       "source": "Nævnenes Hus",
@@ -2158,7 +2158,7 @@
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "HTML",
       "detail": "",
-      "detected_date": "2024-03-05T00:00:00+00:00"
+      "detected_date": "2024-03-21T00:00:00+00:00"
     },
     {
       "source": "Rigsarkivet",
@@ -4740,6 +4740,33 @@
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
+      "detail": ""
+    },
+    {
+      "source": "Styrelsen for International Rekruttering og Integration",
+      "title": "SIRIs Borgercenter Valby udvider åbningstiden i december",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Extended-opening-hours-in-Valby",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
+      "detail": ""
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Job hos TET",
+      "url": "https://tet.dk/job/",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "HTML",
+      "detail": ""
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "SIRIs Borgercenter Valby udvider åbningstiden i december",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Extended-opening-hours-in-Valby",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
       "detail": ""
     },
     {
