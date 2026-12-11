@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T16:31:20.589537+00:00",
+  "generated_at": "2026-12-11T19:45:04.954144+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 496,
+  "total_rejected": 495,
   "summary_by_reason": {
     "before_archive_start": 480,
     "missing_safe_publication_date": 2,
-    "source_filter_mismatch": 14
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4870,16 +4870,6 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "SIRIs Borgercenter Valby udvider åbningstiden i december",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Extended-opening-hours-in-Valby",
-      "reason": "source_filter_mismatch",
-      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
-      "discovered_by": "Ny i Danmark API",
-      "detail": "",
-      "detected_date": "2026-12-11T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
