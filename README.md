@@ -1,4 +1,14 @@
-# Ministerienyt og Styrelsesnyt 8.0.5
+# Ministerienyt og Styrelsesnyt 8.0.6
+
+## Version 8.0.6 – korte artikeladresser
+
+Crawleren krævede tidligere mindst fem tegn i sidste del af de fleste artikeladresser. Det udelukkede gyldige nyheder fra Fødevarestyrelsen med adresser, der ender på fx `/bvd` og `/fvst`. Længdekravet er fjernet i det fælles filter. Kildens domæne og nyhedssektion afgrænser fortsat kandidaterne, og filtre for bl.a. arkiver, listesider, filer og usikre udgivelsesdatoer gælder stadig.
+
+Testet den 11. december 2026 mod Fødevarestyrelsens officielle arkiver: Den lette kørsel fandt de to kendte manglende artikler fra 8. juli og 17. november. En kørsel med sitemap fandt også en manglende artikel fra 30. marts. Med samme kildedata hentede 8.0.5 ingen af de tre. Artiklerne kunne føjes til det eksisterende arkiv med originale udgivelsesdatoer og uden at ændre eksisterende artikelidentiteter.
+
+Alle 155 regressionstests bestod. Begge visninger blev bygget lokalt, og de tre artikler blev bekræftet i Styrelsesnyts genererede årsarkiv.
+
+Pakken indeholder kun crawler, regressionstests og to vejledninger. Den normale kørsel efter upload kan hente de to første artikler; den tredje kan komme ind ved næste dybe kørsel, der gennemgår sitemapet.
 
 
 ## Version 8.0.5 – automatisk genkontrol af delvise forbindelsesfejl

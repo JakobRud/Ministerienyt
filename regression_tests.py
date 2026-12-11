@@ -19,6 +19,56 @@ import ministerier_nyheder as m
 import update_gate as gate
 
 
+class ShortArticleUrlTests(unittest.TestCase):
+    def setUp(self):
+        self.source = next(s for s in m.load_sources_config(Path("agency_sources.json")) if s["name"] == "Fødevarestyrelsen")
+        self.origin = self.source["home_url"].rstrip("/")
+
+    def test_short_official_article_paths_and_navigation(self):
+        for path in (
+            "/nyheder/pressemeddelelser/2026/nov/bvd",
+            "/nyheder/webnyheder/2026/jul/fvst",
+            "/nyheder/webnyheder/2026/mar/bvd/",
+            "/nyheder/webnyheder/2026/mar/42",
+        ):
+            with self.subTest(path=path):
+                self.assertTrue(m.looks_like_article(self.origin + path, self.source))
+        for path in (
+            "/nyheder/webnyheder?Page=1",
+            "/nyheder/webnyheder/2026/",
+            "/nyheder/webnyheder/2026/jul/",
+            "/nyheder/webnyheder/2026/07/",
+            "/nyheder/webnyheder/side/2/",
+            "/nyheder/webnyheder/page/2/",
+            "/nyheder/webnyheder/2026/jul/bvd.pdf",
+            "/kost-og-foedevarer/nyt/bvd",
+        ):
+            with self.subTest(path=path):
+                self.assertFalse(m.looks_like_article(self.origin + path, self.source))
+        self.assertFalse(m.looks_like_article("https://example.dk/nyheder/webnyheder/2026/jul/bvd", self.source))
+
+    def test_sitemap_recovers_short_url_with_article_title_and_date(self):
+        from unittest.mock import patch
+        url = self.origin + "/nyheder/webnyheder/2026/jul/fvst"
+        month_archive = url.rsplit("/", 1)[0]
+        sitemap = self.origin + "/sitemap.xml"
+        status = m.SourceStatus(self.source["name"], self.source["home_url"])
+        xml = f"<urlset><url><loc>{url}</loc></url><url><loc>{month_archive}</loc></url></urlset>"
+        page = '<h1>Ressortomlægning er trådt i kraft</h1><time itemprop="datePublished" datetime="2026-07-24T10:00:00Z"></time>'
+        responses = {sitemap: types.SimpleNamespace(content=xml.encode()),
+                     url: types.SimpleNamespace(url=url, text=page)}
+        with patch.object(m, "sitemap_seed_urls", return_value=[sitemap]), patch.object(
+            m, "fetch", side_effect=lambda _session, requested_url: responses[requested_url]
+        ):
+            candidates = m.discover_sitemap_candidates(None, self.source, status)
+            self.assertEqual(list(candidates), [m.canonical_url(url)])
+            item = m.item_from_candidate(None, self.source, next(iter(candidates.values())), status)
+        self.assertIsNotNone(item)
+        self.assertEqual(item.url, url)
+        self.assertEqual(item.title, "Ressortomlægning er trådt i kraft")
+        self.assertEqual(item.published.date().isoformat(), "2026-07-24")
+
+
 class PartialConnectionRecoveryTests(unittest.TestCase):
     def fixture(self, recovery="good", error="503 Server Error: Service Unavailable", count=1, with_items=False):
         from unittest.mock import patch, MagicMock
