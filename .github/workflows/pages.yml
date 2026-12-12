@@ -4,204 +4,50 @@ on:
   workflow_dispatch:
     inputs:
       full_audit:
-        description: "Gennemtving fuld kontrol af alle 2026-arkiver og sitemaps"
+        description: "Kontrollér alle officielle arkiver uden at forsinke udgivelsen"
         required: false
         type: boolean
         default: false
       only_if_stale:
-        description: "Spring over, hvis begge visninger netop er opdateret (ekstern udløser)"
+        description: "Spring en allerede gennemført opdatering over (ekstern udløser)"
         required: false
         type: boolean
         default: false
   push:
     branches: ["main"]
-    paths-ignore:
-      - "archive.json"
-      - "rejected_candidates.json"
-      - "health.json"
-      - "diagnostics.json"
-      - "diagnostics.html"
-      - "source_state.json"
-      - "alerts.json"
-      - "source_audit.json"
-      - "agency_archive.json"
-      - "agency_rejected_candidates.json"
-      - "agency_health.json"
-      - "agency_diagnostics.json"
-      - "agency_diagnostics.html"
-      - "agency_source_state.json"
-      - "agency_alerts.json"
-      - "agency_source_audit.json"
+    paths:
+      - ".github/workflows/**"
+      - "*.py"
+      - "*.json"
+      - "requirements.txt"
   schedule:
-    # Lette friskhedstjek hver halve time kl. 06-22 i dansk tid.
-    # Minut 17 og 47 giver flere forsøg uden at ramme starten af timen.
-    - cron: "17,47 6-22 * * *"
+    # Eksternt cron-job starter kl. :07 og (kl. 06–17) :37.
+    - cron: "17 * * * *"
       timezone: "Europe/Copenhagen"
-    - cron: "17 0 * * *"
+    - cron: "47 6-17 * * *"
       timezone: "Europe/Copenhagen"
-    # Kl. 03 køres den daglige dybere kontrol af aktive nyhedsarkiver og sitemaps.
-    - cron: "17 3 * * *"
+    - cron: "23 3 * * *"
       timezone: "Europe/Copenhagen"
-    # Månedlig fuld audit: historiske ruter og sitemaps gennemtvinges uanset cache.
     - cron: "23 4 1 * *"
       timezone: "Europe/Copenhagen"
 
 permissions:
-  actions: read
   contents: write
   pages: write
   id-token: write
 
 jobs:
-  check:
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    outputs:
-      run: ${{ steps.freshness.outputs.run }}
-      mode: ${{ steps.freshness.outputs.mode }}
-    steps:
-      - name: Hent opdateringskontrol
-        uses: actions/checkout@v7
-        with:
-          ref: main
-      - name: Kontrollér om opdatering er nødvendig
-        id: freshness
-        env:
-          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          UPDATE_EVENT: ${{ github.event_name }}
-          UPDATE_SCHEDULE: ${{ github.event.schedule }}
-          FULL_AUDIT: ${{ inputs.full_audit }}
-          ONLY_IF_STALE: ${{ inputs.only_if_stale }}
-        run: python3 update_gate.py
-
-  build:
-    needs: check
-    if: needs.check.outputs.run == 'true'
-    concurrency:
-      group: pages
-      # En upload eller manuel genstart må erstatte et gammelt blokeret build.
-      # Tidsplaner og eksterne tjek afbryder aldrig en igangværende crawl.
-      cancel-in-progress: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.only_if_stale) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-
-    steps:
-      - name: Hent repository
-        uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
-
-      - name: Konfigurer GitHub Pages
-        uses: actions/configure-pages@v6
-
-      - name: Installer Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Installer pakker
-        run: pip install -r requirements.txt
-
-      - name: Kør regressionstests
-        run: python regression_tests.py -v
-
-      - name: Generer hjemmeside, arkiv og kvalitetsdata
-        # Et fastlåst friskhedstjek skal give plads til næste kørsel.
-        timeout-minutes: ${{ needs.check.outputs.mode == 'fast' && 40 || 85 }}
-        env:
-          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          CRAWL_MODE: ${{ needs.check.outputs.mode }}
-        run: |
-          set -euo pipefail
-          mkdir -p site/styrelsesnyt
-          CRAWL_FLAG=""
-          case "$CRAWL_MODE" in
-            full) CRAWL_FLAG="--full-audit" ;;
-            deep) echo "Kører dyb kildekontrol." ;;
-            fast) CRAWL_FLAG="--fast" ;;
-            *) echo "Ukendt crawltype"; exit 1 ;;
-          esac
-          python ministerier_nyheder.py \
-            --archive archive.json \
-            --html-output site/index.html \
-            --rss-output site/feed.xml \
-            --health-output health.json \
-            --status-output site/status.json \
-            --diagnostics-output diagnostics.json \
-            --diagnostics-html diagnostics.html \
-            --source-state source_state.json \
-            --alerts-output alerts.json \
-            --source-audit-output source_audit.json \
-            --rejected-log rejected_candidates.json \
-            --config site_config.json \
-            --site-url "$PAGES_URL" \
-            --feed-url "${PAGES_URL}feed.xml" \
-            $CRAWL_FLAG &
-          minister_pid=$!
-
-          python ministerier_nyheder.py \
-            --sources agency_sources.json \
-            --archive agency_archive.json \
-            --html-output site/styrelsesnyt/index.html \
-            --rss-output site/styrelsesnyt/feed.xml \
-            --health-output agency_health.json \
-            --status-output site/styrelsesnyt/status.json \
-            --diagnostics-output agency_diagnostics.json \
-            --diagnostics-html agency_diagnostics.html \
-            --source-state agency_source_state.json \
-            --alerts-output agency_alerts.json \
-            --source-audit-output agency_source_audit.json \
-            --rejected-log agency_rejected_candidates.json \
-            --config agency_site_config.json \
-            --site-url "${PAGES_URL}styrelsesnyt/" \
-            --feed-url "${PAGES_URL}styrelsesnyt/feed.xml" \
-            $CRAWL_FLAG &
-          agency_pid=$!
-
-          # Begge visninger skal være færdige før arkiver gemmes og siden udgives.
-          minister_result=0
-          agency_result=0
-          wait "$minister_pid" || minister_result=$?
-          wait "$agency_pid" || agency_result=$?
-          if (( minister_result != 0 || agency_result != 0 )); then
-            echo "Bygning mislykkedes: Ministerienyt=$minister_result, Styrelsesnyt=$agency_result"
-            exit 1
-          fi
-
-      - name: Gem arkiv og intern kvalitetsstatus i repositoryet
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add archive.json rejected_candidates.json health.json diagnostics.json diagnostics.html source_state.json alerts.json source_audit.json \
-            agency_archive.json agency_rejected_candidates.json agency_health.json agency_diagnostics.json \
-            agency_diagnostics.html agency_source_state.json agency_alerts.json agency_source_audit.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Opdater nyhedsarkiv og kvalitetsstatus [skip ci]"
-            git push
-          else
-            echo "Arkiv og kvalitetsfiler er uændrede."
-          fi
-
-      - name: Upload hjemmeside
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: ministerienyt-publish
-      cancel-in-progress: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Udgiv GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+  minister:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/pages-view.yml
+    with:
+      view: minister
+      mode: ${{ (inputs.full_audit || github.event.schedule == '23 4 1 * *') && 'full' || (github.event.schedule == '23 3 * * *' && 'deep' || 'fast') }}
+      force: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.only_if_stale) }}
+  agency:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/pages-view.yml
+    with:
+      view: agency
+      mode: ${{ (inputs.full_audit || github.event.schedule == '23 4 1 * *') && 'full' || (github.event.schedule == '23 3 * * *' && 'deep' || 'fast') }}
+      force: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.only_if_stale) }}
