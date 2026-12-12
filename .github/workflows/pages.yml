@@ -21,10 +21,8 @@ on:
       - "*.json"
       - "requirements.txt"
   schedule:
-    # Eksternt cron-job starter kl. :07 og (kl. 06–17) :37.
-    - cron: "17 * * * *"
-      timezone: "Europe/Copenhagen"
-    - cron: "47 6-17 * * *"
+    # Reserve: Det eksterne cron-job starter kl. :07 og :37 hele døgnet.
+    - cron: "17,47 * * * *"
       timezone: "Europe/Copenhagen"
     - cron: "23 3 * * *"
       timezone: "Europe/Copenhagen"
