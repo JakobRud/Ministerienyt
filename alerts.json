@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-12T12:10:05.313193+00:00",
+  "generated_at": "2026-12-12T19:42:27.711901+00:00",
   "threshold": 3,
   "active_alerts": 1,
   "alerts": [
     {
       "source": "Ministeriet for Samfundssikkerhed og Beredskab",
       "severity": "error",
-      "consecutive_failures": 3,
-      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "consecutive_failures": 4,
+      "message": "Kilden har fejlet teknisk i 4 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: 503 Server Error: Service Unavailable for url: https://mssb.dk/nyheder/"
+        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: HTTPSConnectionPool(host='mssb.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='mssb.dk', port=443) at 0x7295b59ae9f0>, 'Connection to mssb.dk timed out. (connect timeout=12)'))"
       ]
     }
   ]
