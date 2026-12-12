@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import ALTERNATE_RUNNER, PRIMARY_RUNNER, broad_failure
 
-APP_VERSION = "8.1"
+APP_VERSION = "8.1.1"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -6085,6 +6085,7 @@ def build_html(
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.1.1</strong><ul><li>Begge visninger opdateres hvert 30. minut døgnet rundt. GitHubs reserve springer allerede gennemførte tidsrum over.</li></ul>'
         '<strong>v8.1</strong><ul><li>Visningerne udgives uafhængigt. En langsom kilde eller arkivkontrol holder ikke den anden visning tilbage.</li><li>Opdateringer startes hver halve time kl. 06–18 og hver time resten af døgnet. Ved over to timer uden opdatering vises en driftsbemærkning.</li><li>Begge visninger starter med 10 nyheder. Knappen til flere nyheder indlæser op til 10 ad gangen.</li></ul>'
         '<strong>v8.0.9</strong><ul><li>Kortere køretid ved forbindelsesudfald: En utilgængelig vært sættes på pause resten af henteforsøget. Andre officielle indgange prøves fortsat.</li><li>Ved mange samtidige udfald bliver næste kørsel ikke sprunget over efter en delvis udgivelse. Dækningen vises tydeligt under Kilder og dækning.</li></ul>'
         '<strong>v8.0.8</strong><ul><li>Fejl i danske tegn i rubrikker og beskrivelser er rettet i begge arkiver. Officielle UTF-8-sider uden tegnsæt i HTTP-svaret læses korrekt.</li></ul>'

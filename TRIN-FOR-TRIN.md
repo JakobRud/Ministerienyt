@@ -1,9 +1,7 @@
-# Opdatér fra 8.0.8 til 8.1
+# Opdatér fra 8.1 til 8.1.1
 
-1. Pak ZIP-filen ud. Læg pakkens ti rodfiler i roden af GitHub-repositoriet. Læg `pages.yml` og `pages-view.yml` i **`.github/workflows/`**. Den første erstatter den eksisterende workflowfil; den anden er ny.
-2. Upload filerne i **samme commit til `main`**, så workflowet har sine nye filer fra starten. Hvis du bruger GitHubs webupload, kan du trække pakkens indhold inklusive mappen `.github` ind. Kontrollér filstierne inden commit, især at workflowfilerne ikke ligger i roden. Hvis du må bruge flere commits, læg de nye hjælpefiler og den nye workflowfil ind før udskiftning af `pages.yml`, og undlad at starte ekstra manuelle kørsler imens.
-3. Bevar `archive.json`, `agency_archive.json`, `article_text_repairs.json`, `health.json` og de øvrige eksisterende arkiv- og indstillingsfiler. Kørsel på 8.1 opretter selv grenen `ministerienyt-state`. GitHub Pages skal fortsat stå til GitHub Actions.
-4. Åbn [Actions](https://github.com/JakobRud/Ministerienyt/actions). Under samme kørsel skal du kunne se **minister** og **agency** med hver sin kontrol, hentning og udgivelse. En visning kan udgive før den anden. Tjek begge [Ministerienyts status](https://jakobrud.github.io/Ministerienyt/status.json) og [Styrelsesnyts status](https://jakobrud.github.io/Ministerienyt/styrelsesnyt/status.json) for v8.1 og et nyt `updated_at` for hver visning. Ved totalt kildeudfald bevares det tidligere tidspunkt.
-5. Tilpas cron-job.org som vist i `EKSTERN-OPDATERING.md`. Token, GitHub-URL og request body er uændrede. GitHubs reserveplan virker også uden dette trin.
+1. Pak ZIP-filen ud. Upload de seks rodfiler til roden af GitHub-repositoriet på `main`.
+2. Erstat `.github/workflows/pages.yml` i den eksisterende workflowmappe. Behold `pages-view.yml`. Upload helst ændringerne i samme commit.
+3. Åbn [Actions](https://github.com/JakobRud/Ministerienyt/actions), og kontrollér at [Ministerienyt](https://jakobrud.github.io/Ministerienyt/status.json) og [Styrelsesnyt](https://jakobrud.github.io/Ministerienyt/styrelsesnyt/status.json) efter udgivelsen viser 8.1.1.
 
-En normal natlig arkivkontrol har trinnet `store-audit` i stedet for `publish`. Resultatet kommer med næste almindelige udgivelse. Hvis en gammel 8.0.8-kørsel var i gang under skiftet, lad den blive færdig og kontrollér derefter begge visningers tidsstempler på 8.1.
+Cron-job.org skal ikke ændres, hvis det allerede starter kl. :07 og :37 døgnet rundt. Arkiver, indstillinger og tokens skal ikke uploades igen.

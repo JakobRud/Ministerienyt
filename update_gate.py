@@ -61,12 +61,12 @@ def update_mode(event: str, schedule: str, full_audit: bool) -> str:
 
 
 def update_slot(now: datetime) -> datetime:
-    """Seneste primære start (:07 hele døgnet og :37 kl. 06–17)."""
+    """Seneste primære start (:07 og :37 hele døgnet)."""
     local = now.astimezone(DANISH_TIME)
     if local.minute < 7:
         # Gå tilbage i UTC, også når uret springer eller gentager en time.
         local = (now - timedelta(minutes=local.minute + 1)).astimezone(DANISH_TIME)
-    minute = 37 if 6 <= local.hour < 18 and local.minute >= 37 else 7
+    minute = 37 if local.minute >= 37 else 7
     return local.replace(minute=minute, second=0, microsecond=0).astimezone(timezone.utc)
 
 

@@ -753,12 +753,16 @@ class UpdateGateTests(unittest.TestCase):
 
     def test_primary_slots_in_danish_time(self):
         cases = {
-            "2026-12-12T04:36:00Z": "2026-12-12T04:07:00Z",  # kl. 05.36: én start i timen
+            "2026-12-12T04:36:00Z": "2026-12-12T04:07:00Z",  # kl. 05.36
+            "2026-12-12T04:37:00Z": "2026-12-12T04:37:00Z",  # kl. 05.37, ny opdatering
             "2026-12-12T05:07:00Z": "2026-12-12T05:07:00Z",  # kl. 06.07
             "2026-12-12T05:37:00Z": "2026-12-12T05:37:00Z",  # kl. 06.37
-            "2026-12-12T17:03:00Z": "2026-12-12T16:37:00Z",  # kl. 18.03: sidste dagstart
-            "2026-12-12T17:47:00Z": "2026-12-12T17:07:00Z",  # kl. 18.47: kun timestart
+            "2026-12-12T17:03:00Z": "2026-12-12T16:37:00Z",  # kl. 18.03
+            "2026-12-12T17:47:00Z": "2026-12-12T17:37:00Z",  # kl. 18.47, samme tidsrum som :37
+            "2026-12-12T23:02:00Z": "2026-12-12T22:37:00Z",  # kl. 00.02, forrige tidsrum
+            "2026-12-12T23:37:00Z": "2026-12-12T23:37:00Z",  # kl. 00.37, ny opdatering
             "2026-06-12T04:38:00Z": "2026-06-12T04:37:00Z",  # kl. 06.38 i sommertid
+            "2026-10-25T01:03:00Z": "2026-10-25T00:37:00Z",  # før :07 i den gentagne time
             "2026-10-25T01:07:00Z": "2026-10-25T01:07:00Z",  # anden forekomst af kl. 02
         }
         for now, expected in cases.items():
@@ -2661,7 +2665,7 @@ class IdentityAndSafetyTests(unittest.TestCase):
         updated = m.update_source_state(previous, [status])
         self.assertEqual(updated["sources"]["Testministeriet"]["last_full_candidate_count"], 120)
 
-    def test_workflow_schedule_matches_danish_daytime_and_separate_audit(self):
+    def test_workflow_schedule_runs_every_half_hour_and_keeps_separate_audit(self):
         try:
             import yaml
         except ImportError:
@@ -2669,7 +2673,7 @@ class IdentityAndSafetyTests(unittest.TestCase):
         workflow = yaml.load(Path(".github/workflows/pages.yml").read_text(), Loader=yaml.BaseLoader)
         schedule = workflow["on"]["schedule"]
         self.assertEqual({row["cron"] for row in schedule},
-                         {"17 * * * *", "47 6-17 * * *", gate.DEEP_SCHEDULE, gate.AUDIT_SCHEDULE})
+                         {"17,47 * * * *", gate.DEEP_SCHEDULE, gate.AUDIT_SCHEDULE})
         self.assertTrue(all(row["timezone"] == "Europe/Copenhagen" for row in schedule))
 
     def test_next_only_pagination_ignores_far_numeric_page_links(self):

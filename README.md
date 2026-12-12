@@ -1,4 +1,9 @@
-# Ministerienyt og Styrelsesnyt 8.1
+# Ministerienyt og Styrelsesnyt 8.1.1
+
+## Version 8.1.1 – opdatering hver halve time hele døgnet
+
+De almindelige opdateringer har to tidsrum hver time, også om aftenen og natten. Start kl. :07 og :37 i cron-job.org, med GitHub som reserve kl. :17 og :47 i dansk tid. GitHubs tjek for hvert tidsrum springer en normalt gennemført udgivelse over. Ministerienyt og Styrelsesnyt udgiver fortsat uafhængigt. Den dybe arkivkontrol og driftsbemærkningen efter mere end to timer er uændret.
+
 
 ## Version 8.1 – uafhængig udgivelse og løbende opdateringer
 

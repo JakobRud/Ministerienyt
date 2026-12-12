@@ -1,17 +1,8 @@
-# Tilpas cron-job.org til version 8.1
+# Cron-job.org fra version 8.1.1
 
-Hvis cron-job.org allerede er sat op, skal du kun ændre tidsplanen. Tidszone, token, GitHub-adresse og request body er de samme.
+Brug ét job på **minut 07 og 37 i alle timer**, alle ugens dage, med tidszonen `Europe/Copenhagen`. Er jobbet allerede sat sådan, skal du ikke ændre noget. Hvis du tidligere oprettede et særskilt job kl. :37 i dagtimerne, kan det slås fra efter samlingen i ét job.
 
-Brug to job med samme URL, POST, headers og request body:
-
-| Job | Timer, dansk tid | Minut |
-| --- | --- | --- |
-| Grundplan (det eksisterende job) | Alle timer | 07 |
-| Ekstra opdatering i dagtimerne (nyt job) | 06 til og med 17 | 37 |
-
-Begge kører alle ugens dage i tidszonen `Europe/Copenhagen`. Den sidste halve times start er kl. 17.37; fra kl. 18.07 fortsætter den almindelige timeplan. Slå meddelelser fra på begge job.
-
-GitHub prøver som reserve kl. :17 hele døgnet og desuden kl. :47 i dagtimerne. En reserve venter på en igangværende hentning for samme visning og springer derefter en normalt gennemført opdatering for tidsrummet over.
+GitHub prøver som reserve kl. :17 og :47 hele døgnet. En reserve venter på en igangværende hentning for samme visning og springer derefter en normalt gennemført opdatering for tidsrummet over.
 
 ## 1. Opret en begrænset GitHub-nøgle
 
@@ -25,7 +16,7 @@ GitHub prøver som reserve kl. :17 hele døgnet og desuden kl. :47 i dagtimerne.
 
 Kopiér nøglen direkte til næste trin. Den skal ikke sættes i repositoryet, workflowfilen, en URL eller denne vejledning og skal ikke sendes i chatten.
 
-## 2. Kopiér den samme GitHub-opsætning til begge job
+## 2. Brug den samme GitHub-opsætning
 
 Brug [cron-job.org](https://cron-job.org/) med indstillingerne i skemaet ovenfor og følgende fælles værdier:
 
@@ -34,7 +25,7 @@ Brug [cron-job.org](https://cron-job.org/) med indstillingerne i skemaet ovenfor
 | Titel | Ministerienyt – ekstern opdatering |
 | URL | `https://api.github.com/repos/JakobRud/Ministerienyt/actions/workflows/pages.yml/dispatches` |
 | Tidszone | `Europe/Copenhagen` |
-| Minutter og timer | Se tabellen ovenfor |
+| Minutter og timer | 07 og 37 i alle timer |
 | Dage, måneder og ugedage | Alle |
 | Request method | `POST` |
 | Notifications | Slå mail og andre beskeder fra |
@@ -58,7 +49,7 @@ Ingen HTTP basic authentication er nødvendig. Authorization-headeren bruges i s
 
 ## 3. Test én gang
 
-Upload først alle version 8.1-filer, herunder `.github/workflows/pages.yml`. Gem derefter jobbet, og brug tjenestens testfunktion.
+Upload først alle version 8.1.1-filer, herunder `.github/workflows/pages.yml`. Gem derefter jobbet, og brug tjenestens testfunktion.
 
 GitHub skal svare med en successtatus (200 eller 204). Se derefter [Actions](https://github.com/JakobRud/Ministerienyt/actions): en kørsel med typen **workflow_dispatch** skal dukke op.
 
@@ -71,7 +62,7 @@ Starttid er ikke udgivelsestid: GitHubs kø og svartiderne hos kilderne kan fors
 ## Ved fejl
 
 - **401/403:** kontrollér nøglens udløb og at den har Actions-skriveadgang til netop Ministerienyt.
-- **404/422:** kontrollér URL, at workflowfilen ligger på den rigtige sti på `main`, og at version 8.1 er uploadet samlet.
+- **404/422:** kontrollér URL, at workflowfilen ligger på den rigtige sti på `main`, og at version 8.1.1 er uploadet samlet.
 - **Succes hos cron-job.org, men gammel side:** åbn GitHub-kørslen og kontrollér `crawl` og `publish`. En vellykket POST betyder kun, at GitHub accepterede udløseren.
 - Ved nøglefornyelse ændres kun den private Authorization-header hos cron-job.org. GitHubs reserveplan virker fortsat, hvis den eksterne udløser stopper.
 
