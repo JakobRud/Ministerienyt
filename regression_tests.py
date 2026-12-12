@@ -19,6 +19,105 @@ import ministerier_nyheder as m
 import update_gate as gate
 
 
+class ArticleTextEncodingTests(unittest.TestCase):
+    def test_utf8_without_http_charset_and_legacy_html(self):
+        body = "<h1>Ørum og Ålbæk får hjælp – igen</h1>"
+        for encoding, expected_charset in (("utf-8", ""), ("iso-8859-1", "; charset=iso-8859-1")):
+            with self.subTest(encoding=encoding):
+                title = body.replace("–", "-") if encoding == "iso-8859-1" else body
+                response = m.requests.Response()
+                response._content = title.encode(encoding)
+                response.headers["Content-Type"] = "text/html" + expected_charset
+                response.encoding = m.requests.utils.get_encoding_from_headers(response.headers)
+                self.assertEqual(m.html_soup(response).h1.get_text(), title[4:-5])
+
+    def test_repairs_only_match_old_values_and_keep_identity(self):
+        import hashlib
+        url = "https://example.dk/nyheder/verificeret-rubrik"
+        stamp = datetime(2026, 11, 17, tzinfo=timezone.utc)
+        seen = datetime(2026, 11, 19, tzinfo=timezone.utc)
+        old = m.Item("Kilde", "Nyheder fra Ã\x98rum", url, stamp, "Kildens værdi er allerede rettet.", "a-old", seen)
+        payload = {m.canonical_url(url): {
+            "title": [hashlib.sha256(old.title.encode()).hexdigest(), "Nyheder fra Ørum"],
+            "description": [hashlib.sha256(b"a stale previous value").hexdigest(), "Skal ikke bruges."],
+        }}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "repairs.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            [current] = m.repair_archive_text([old], path)
+            self.assertEqual(m.repair_archive_text([current], path), [current])
+        self.assertEqual(current, m.replace(old, title="Nyheder fra Ørum"))
+
+
+class WeekdayFreshnessTests(unittest.TestCase):
+    def test_warning_respects_busy_hours_two_missed_runs_and_danish_time(self):
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node kræves for at kontrollere sidens JavaScript.")
+        source = {"name": "Kilde", "home_url": "https://example.dk", "start_urls": ["https://example.dk/nyheder"]}
+        html = m.build_html([], "feed.xml", [source], [m.SourceStatus("Kilde", source["home_url"])])
+        script = next(s.get_text() for s in BeautifulSoup(html, "html.parser").select("script")
+                      if "function updateIsLate(" in s.get_text())
+        freshness = script[script.index("  const STALLED_AFTER_MISSED_RUNS"):script.index("  function wasSeenBefore")]
+        checks = [
+            ("2026-12-11T08:45:00Z", "2026-12-11T10:14:59Z", False),  # fredag, 89:59
+            ("2026-12-11T08:45:00Z", "2026-12-11T10:15:00Z", True),   # fredag, 90 min.
+            ("2026-12-12T08:45:00Z", "2026-12-12T10:15:00Z", False),  # weekend
+            ("2026-12-12T08:45:00Z", "2026-12-12T11:45:00Z", True),   # weekend, 3 timer
+            ("2026-12-11T14:46:00Z", "2026-12-11T17:00:00Z", False),  # fredag, kl. 18
+            ("2026-12-11T02:25:00Z", "2026-12-11T06:06:59Z", False),  # morgen, kun én kørsel efter nattens
+            ("2026-12-11T02:25:00Z", "2026-12-11T06:07:00Z", True),   # anden kørsel + 20 min.
+            ("2026-06-05T04:30:00Z", "2026-06-05T06:00:00Z", True),   # sommer, dansk kl. 08
+        ]
+        program = freshness + """
+const assert = require('node:assert/strict');
+for (const [updated, now, expected] of CHECKS) {
+  assert.equal(updateIsLate(Date.parse(updated), Date.parse(now)), expected, now);
+}
+""".replace("CHECKS", json.dumps(checks))
+        subprocess.run([node, "-e", program], check=True)
+
+    def test_fast_http_leaves_retry_after_to_the_next_scheduled_pass(self):
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        from threading import Thread
+        from unittest.mock import patch
+        import urllib3.util.retry as retry
+
+        calls = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                calls.append(self.path)
+                self.send_response(429)
+                self.send_header("Retry-After", "600")
+                self.end_headers()
+
+            def log_message(self, format, *args):
+                pass
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                url = f"http://127.0.0.1:{server.server_port}"
+                with patch.object(retry.time, "sleep") as pause:
+                    with m.create_session(fast=True) as session:
+                        session.trust_env = False
+                        self.assertEqual(session.get(url + "/fast", timeout=2).status_code, 429)
+                    self.assertEqual(calls, ["/fast"])
+                    pause.assert_not_called()
+                    with m.create_session() as session:
+                        session.trust_env = False
+                        self.assertEqual(session.get(url + "/deep", timeout=2).status_code, 429)
+                    self.assertEqual(calls[1:], ["/deep"] * 3)
+                    pause.assert_called_with(600)
+            finally:
+                server.shutdown()
+                worker.join(timeout=3)
+
+
 class ShortArticleUrlTests(unittest.TestCase):
     def setUp(self):
         self.source = next(s for s in m.load_sources_config(Path("agency_sources.json")) if s["name"] == "Fødevarestyrelsen")
@@ -93,7 +192,7 @@ class PartialConnectionRecoveryTests(unittest.TestCase):
         try:
             m.RUNTIME_CONFIG.update(source_retry_attempts=2,source_retry_wait_seconds=0)
             state={s["name"]:{"expected_candidate_count":100,"consecutive_failures":2} for s in sources}
-            with patch.object(m,"collect_source",side_effect=collect),patch.object(m,"create_session",side_effect=lambda:MagicMock()),patch.object(m.time,"sleep"):
+            with patch.object(m,"collect_source",side_effect=collect),patch.object(m,"create_session",side_effect=lambda **_:MagicMock()),patch.object(m.time,"sleep"):
                 items,statuses=m.collect_fresh_items(sources,set(),state,fast=True)
         finally:m.RUNTIME_CONFIG.clear();m.RUNTIME_CONFIG.update(config)
         return calls,items,statuses,known_checks
@@ -190,7 +289,7 @@ class PartialConnectionRecoveryTests(unittest.TestCase):
         config=dict(m.RUNTIME_CONFIG)
         try:
             m.RUNTIME_CONFIG.update(source_retry_attempts=2,source_retry_wait_seconds=0)
-            with patch.object(m,'collect_source',side_effect=collect),patch.object(m,'create_session',side_effect=lambda:MagicMock()),patch.object(m.time,'sleep'):
+            with patch.object(m,'collect_source',side_effect=collect),patch.object(m,'create_session',side_effect=lambda **_:MagicMock()),patch.object(m.time,'sleep'):
                 _,statuses=m.collect_fresh_items(sources,set(),{s['name']:{'expected_candidate_count':100,'consecutive_failures':2} for s in sources},fast=True)
         finally:m.RUNTIME_CONFIG.clear();m.RUNTIME_CONFIG.update(config)
         self.assertEqual(calls[-3:],['dns','partial0','partial1'])
@@ -216,7 +315,7 @@ class RecoveryAndRetirementTests(unittest.TestCase):
         config = dict(m.RUNTIME_CONFIG)
         try:
             m.RUNTIME_CONFIG.update(source_retry_attempts=2, source_retry_wait_seconds=0)
-            with patch.object(m, "collect_source", side_effect=collect), patch.object(m, "create_session", side_effect=lambda: MagicMock()), patch.object(m.time, "sleep"):
+            with patch.object(m, "collect_source", side_effect=collect), patch.object(m, "create_session", side_effect=lambda **_: MagicMock()), patch.object(m.time, "sleep"):
                 _, statuses = m.collect_fresh_items(sources, set(), {sources[0]["name"]: {"consecutive_failures": 2}}, fast=True)
         finally:
             m.RUNTIME_CONFIG.clear(); m.RUNTIME_CONFIG.update(config)
@@ -1030,7 +1129,7 @@ class IdentityAndSafetyTests(unittest.TestCase):
         original_collect_source = m.collect_source
         original_create_session = m.create_session
         try:
-            m.create_session = lambda: types.SimpleNamespace(close=lambda: None)
+            m.create_session = lambda **_: types.SimpleNamespace(close=lambda: None)
 
             def fake_collect_source(session, current, known_urls, previous, *, fast, full_audit):
                 calls.append((fast, full_audit))
@@ -1697,7 +1796,7 @@ class IdentityAndSafetyTests(unittest.TestCase):
         config = dict(m.RUNTIME_CONFIG)
         try:
             m.RUNTIME_CONFIG.update(source_retry_attempts=2, source_retry_wait_seconds=0)
-            m.create_session = lambda: types.SimpleNamespace(close=lambda: None)
+            m.create_session = lambda **_: types.SimpleNamespace(close=lambda: None)
             def collect(*args, **kwargs):
                 calls.append(1)
                 status = m.SourceStatus(source["name"], source["home_url"])
@@ -2642,8 +2741,6 @@ class IdentityAndSafetyTests(unittest.TestCase):
         self.assertIn("const STALLED_GRACE_MS = 20 * 60 * 1000", html)
         self.assertIn("const STALLED_MIN_AGE_MS = 3 * 60 * 60 * 1000", html)
         self.assertIn("SCHEDULED_HOURS_COPENHAGEN", html)
-        self.assertIn("ageMs >= STALLED_MIN_AGE_MS", html)
-        self.assertIn("missedScheduledRuns(stamp, Date.now()) >= STALLED_AFTER_MISSED_RUNS", html)
         self.assertNotIn("Opdatering forsinket", html)
         self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], "https://example.dk/ministerienyt/")
         self.assertEqual(soup.select_one('meta[property="og:title"]')["content"], "Ministerienyt")

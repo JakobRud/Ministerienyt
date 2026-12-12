@@ -35,7 +35,7 @@ import struct
 import zlib
 from collections import Counter, deque
 from statistics import median
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -51,7 +51,7 @@ from defusedxml import ElementTree as SafeET
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-APP_VERSION = "8.0.6"
+APP_VERSION = "8.0.8"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -72,6 +72,7 @@ DEFAULT_LATE_DISCOVERY_GRACE_DAYS = 7
 DEFAULT_PAGE_SIZE = 15
 DEFAULT_INITIAL_HTML_CARDS = 200
 DEFAULT_STALLED_AFTER_HOURS = 3
+WEEKDAY_STALLED_AFTER_MINUTES = 90
 DATE_PATTERN_MIN_ITEMS = 8
 IMPOSSIBLE_CHANGE_MIN_BASELINE = 10
 IMPOSSIBLE_CHANGE_RATIO = 0.2
@@ -1532,8 +1533,10 @@ def listing_fields(anchor, target: str, base_url: str, source: dict) -> tuple[st
     return title, description, published, priority
 
 
-def create_session() -> requests.Session:
-    retry = Retry(
+def create_session(*, fast: bool = False) -> requests.Session:
+    # Den hyppige kørsel har allerede genforsøg på kildeniveau. Undgå at
+    # gange hvert forsøg op med skjulte HTTP-genforsøg og lange Retry-After-pauser.
+    retry = Retry(total=0, respect_retry_after_header=False, raise_on_status=False) if fast else Retry(
         total=2,
         connect=2,
         read=2,
@@ -1564,6 +1567,18 @@ def fetch(
     return response
 
 
+def html_soup(response: requests.Response) -> BeautifulSoup:
+    """Prøv UTF-8 ved HTML-svar uden HTTP-tegnsæt, som requests ellers læser som latin-1."""
+    content = getattr(response, "content", None)
+    content_type = getattr(response, "headers", {}).get("Content-Type", "")
+    if isinstance(content, bytes) and not re.search(r"\bcharset\s*=", content_type, re.I):
+        try:
+            return BeautifulSoup(content.decode("utf-8-sig"), "html.parser")
+        except UnicodeDecodeError:
+            pass
+    return BeautifulSoup(response.text, "html.parser")
+
+
 def append_error(status: SourceStatus, message: str) -> None:
     message = clean_text(message)
     if message and len(status.errors or []) < MAX_ERROR_MESSAGES_PER_SOURCE:
@@ -1571,7 +1586,7 @@ def append_error(status: SourceStatus, message: str) -> None:
         status.errors.append(message[:400])
 
 
-def is_rate_limit_error(exc: Exception) -> bool:
+def is_rate_limit_error(exc: Exception | str) -> bool:
     response = getattr(exc, "response", None)
     if getattr(response, "status_code", None) == 429:
         return True
@@ -1999,7 +2014,7 @@ def listpage_dynamic_listing_pages(
         return []
     if REQUEST_DELAY_SECONDS:
         time.sleep(REQUEST_DELAY_SECONDS)
-    page_soup = BeautifulSoup(response.text, "html.parser")
+    page_soup = html_soup(response)
     if not page_soup.find("a", href=True):
         append_error(status, "Den dynamiske ListPage-liste returnerede ingen links.")
         return []
@@ -2108,7 +2123,7 @@ def crawl_listing_pages(
             continue
 
         status.listing_pages += 1
-        soup = BeautifulSoup(response.text, "html.parser")
+        soup = html_soup(response)
         feed_urls.extend(discovered_feed_urls(soup, final_url))
 
         dynamic_budget = max(0, max_pages - status.listing_pages)
@@ -2475,7 +2490,7 @@ def item_from_candidate(
             response = fetch(session, source_fetch_url(candidate.url, source))
             status.article_fetches += 1
             final_url = normalize_url(response.url, keep_query=True) or candidate.url
-            article_soup = BeautifulSoup(response.text, "html.parser")
+            article_soup = html_soup(response)
             published = date_from_soup(article_soup, source) or published
             page_title = title_from_soup(article_soup, source)
             if page_title and not is_generic_item_title(page_title, source["name"]):
@@ -2748,7 +2763,7 @@ def collect_politi_news_items(
     start_url = normalize_url(str(start_urls[0]), keep_query=True)
     try:
         shell = fetch(session, start_url)
-        soup = BeautifulSoup(shell.text, "html.parser")
+        soup = html_soup(shell)
         component = soup.select_one('[ng-controller="newsListController"][ng-init]')
         init_value = str(component.get("ng-init", "")) if component else ""
         match = re.fullmatch(r"\s*init\((.*)\)\s*", init_value, flags=re.DOTALL)
@@ -2946,7 +2961,7 @@ def collect_next_index_items(
         try:
             shell = fetch(session, start_url)
             api_base_url = normalize_url(getattr(shell, "url", ""), keep_query=True) or start_url
-            soup = BeautifulSoup(shell.text, "html.parser")
+            soup = html_soup(shell)
             next_data_node = soup.find("script", id="__NEXT_DATA__")
             next_data = json.loads(next_data_node.string or next_data_node.get_text()) if next_data_node else {}
             page_id = next_index_page_id(next_data, api_base_url)
@@ -3095,7 +3110,7 @@ def collect_mst_news_items(
     start_url = normalize_url(str(start_urls[0]), keep_query=True)
     try:
         shell = fetch(session, start_url)
-        soup = BeautifulSoup(shell.text, "html.parser")
+        soup = html_soup(shell)
         next_data_node = soup.find("script", id="__NEXT_DATA__")
         next_data = json.loads(next_data_node.string or next_data_node.get_text()) if next_data_node else {}
         root_key = content_overview_root_key(next_data)
@@ -3242,7 +3257,7 @@ def collect_next_search_items(
     start_url = normalize_url(str(start_urls[0]), keep_query=True)
     try:
         shell = fetch(session, start_url)
-        soup = BeautifulSoup(shell.text, "html.parser")
+        soup = html_soup(shell)
         next_data_node = soup.find("script", id="__NEXT_DATA__")
         next_data = json.loads(next_data_node.string or next_data_node.get_text()) if next_data_node else {}
         page_id = nested_value(next_data, "props", "pageProps", "content", "page", "id")
@@ -4004,6 +4019,7 @@ def needs_partial_recovery(status: SourceStatus) -> bool:
         not status.retired_from and source_crawl_ok(status)
         and source_has_public_warning(status) and status.article_candidates > 0
         and status.errors and all(is_transient_source_error(error) for error in status.errors)
+        and not (status.fast_mode and any(is_rate_limit_error(error) for error in status.errors))
     )
 
 
@@ -4023,7 +4039,8 @@ def collect_fresh_items(
     fast: bool = False,
     full_audit: bool = False,
 ) -> tuple[list[Item], list[SourceStatus]]:
-    session = create_session()
+    session = create_session(fast=fast and not full_audit)
+    audit_session: requests.Session | None = None
     all_items: dict[str, Item] = {}
     statuses: list[SourceStatus] = []
     dns_recovery: list[tuple[int, dict, float]] = []
@@ -4045,13 +4062,16 @@ def collect_fresh_items(
         status = SourceStatus(source["name"], source.get("home_url", ""))
         source_full_audit = full_audit or bool(source.get("_full_audit_on_refresh"))
         source_fast = fast and not source_full_audit
+        if fast and not full_audit and source_full_audit and audit_session is None:
+            audit_session = create_session()
+        source_session = audit_session if audit_session is not None and source_full_audit else session
         status.fast_mode = source_fast
         previous = source_state.get(source["name"], {})
         first_errors: list[str] = []
         for attempt in range(1, max_attempts + 1):
             try:
                 items, status = collect_source(
-                    session, source, known_urls, previous,
+                    source_session, source, known_urls, previous,
                     fast=source_fast, full_audit=source_full_audit,
                 )
             except Exception as exc:
@@ -4073,6 +4093,9 @@ def collect_fresh_items(
             if source_crawl_ok(status) and not retry_empty:
                 if first_errors:
                     status.recovery_errors = [*(status.recovery_errors or []), *first_errors[:3]]
+                break
+            if source_fast and any(is_rate_limit_error(error) for error in status.errors or []):
+                # Vent til næste planlagte kørsel, hvis kilden beder os om at sænke farten.
                 break
             first_errors.extend(status.errors or [])
             if attempt < max_attempts:
@@ -4101,6 +4124,8 @@ def collect_fresh_items(
         )
 
     session.close()
+    if audit_session is not None:
+        audit_session.close()
     # Vent til de øvrige kilder er behandlet. En kort resolverfejl får dermed
     # tid til at forsvinde, i stedet for kun at få to tætliggende forsøg.
     # Samlet højst tre ekstra forsøg. Totale DNS-udfald prioriteres først.
@@ -4114,7 +4139,7 @@ def collect_fresh_items(
             time.sleep(remaining)
         print(f"{label} før udgivelse: {source['name']}", file=sys.stderr)
         started = time.monotonic()
-        recovery_session = create_session()
+        recovery_session = create_session(fast=old.fast_mode)
         try:
             items, recovered = collect_source(
                 recovery_session, source, known_urls | set(all_items), previous,
@@ -4354,6 +4379,24 @@ def archive_signature(items: Iterable[Item]) -> tuple[tuple[str, str, str, str, 
             for item in items
         )
     )
+
+
+def repair_archive_text(items: list[Item], path: Path) -> list[Item]:
+    """Ret kun den dokumenterede version af et felt; gemte ID'er og datoer følger med."""
+    if not path.is_file():
+        return items
+    repairs = json.loads(path.read_text(encoding="utf-8"))
+    result = []
+    for item in items:
+        fields = repairs.get(canonical_url(item.url), {})
+        changes = {}
+        for field in ("title", "description"):
+            if field in fields:
+                checksum, corrected = fields[field]
+                if hashlib.sha256(getattr(item, field).encode("utf-8")).hexdigest() == checksum:
+                    changes[field] = corrected
+        result.append(replace(item, **changes) if changes else item)
+    return result
 
 
 def save_archive(path: Path, items: list[Item]) -> None:
@@ -5338,10 +5381,27 @@ def build_html(
   const STALLED_AFTER_MISSED_RUNS = {stalled_after_missed_runs};
   const STALLED_GRACE_MS = {stalled_run_grace_minutes} * 60 * 1000;
   const STALLED_MIN_AGE_MS = {stalled_after_hours} * 60 * 60 * 1000;
+  const WEEKDAY_STALLED_MIN_AGE_MS = {weekday_stalled_after_minutes} * 60 * 1000;
   const SCHEDULED_HOURS_COPENHAGEN = new Set([0, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
   const COPENHAGEN_CLOCK = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Copenhagen', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    timeZone: 'Europe/Copenhagen', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
+
+  function copenhagenClock(timestamp) {
+    return Object.fromEntries(COPENHAGEN_CLOCK.formatToParts(new Date(timestamp)).map(part => [part.type, part.value]));
+  }
+
+  function freshnessLimit(now) {
+    const parts = copenhagenClock(now);
+    const weekday = parts.weekday !== 'Sat' && parts.weekday !== 'Sun';
+    const hour = Number(parts.hour);
+    return weekday && hour >= 7 && hour < 18
+      ? Math.min(WEEKDAY_STALLED_MIN_AGE_MS, STALLED_MIN_AGE_MS) : STALLED_MIN_AGE_MS;
+  }
+
+  function updateIsLate(stamp, now) {
+    return now - stamp >= freshnessLimit(now) && missedScheduledRuns(stamp, now) >= STALLED_AFTER_MISSED_RUNS;
+  }
 
   function missedScheduledRuns(stamp, now) {
     const cutoff = now - STALLED_GRACE_MS;
@@ -5353,7 +5413,7 @@ def build_html(
     if (candidate <= stamp) candidate += intervalMs;
     let missed = 0;
     for (; candidate <= cutoff; candidate += intervalMs) {
-      const parts = Object.fromEntries(COPENHAGEN_CLOCK.formatToParts(new Date(candidate)).map(part => [part.type, part.value]));
+      const parts = copenhagenClock(candidate);
       const hour = Number(parts.hour) % 24;
       const minute = Number(parts.minute);
       const daytime = hour >= 6 && hour <= 22;
@@ -5565,7 +5625,8 @@ def build_html(
     if (!updatedStatus) return;
     const stamp = Date.parse(updatedStatus.dataset.updated || '');
     if (!stamp) return;
-    const ageMs = Math.max(0, Date.now() - stamp);
+    const now = Date.now();
+    const ageMs = Math.max(0, now - stamp);
     const minutes = Math.floor(ageMs / 60000);
     let relative;
     if (minutes < 1) relative = 'Senest opdateret netop nu';
@@ -5578,13 +5639,14 @@ def build_html(
     }
     updatedStatus.textContent = relative;
     if (outageStatus) {
-      const stalled = ageMs >= STALLED_MIN_AGE_MS &&
-        missedScheduledRuns(stamp, Date.now()) >= STALLED_AFTER_MISSED_RUNS;
+      const stalled = updateIsLate(stamp, now);
       outageStatus.hidden = !stalled;
       if (stalled) {
         const hours = Math.floor(ageMs / (60 * 60 * 1000));
-        outageStatus.textContent = 'Ingen opdatering i ' + hours + '+ timer';
-        outageStatus.title = 'Siden er ikke opdateret i mindst tre timer, og mindst to planlagte opdateringer ser ikke ud til at være gennemført.';
+        outageStatus.textContent = 'Ingen opdatering i ' + (minutes < 180 ? minutes + ' min.' : hours + '+ timer');
+        outageStatus.title = 'Seneste opdatering: ' + new Intl.DateTimeFormat('da-DK', {
+          timeZone: 'Europe/Copenhagen', dateStyle: 'medium', timeStyle: 'short'
+        }).format(new Date(stamp)) + ' dansk tid.';
       }
     }
   }
@@ -5988,6 +6050,7 @@ def build_html(
         .replace('{stalled_after_missed_runs}', str(stalled_after_missed_runs))
         .replace('{stalled_run_grace_minutes}', str(stalled_run_grace_minutes))
         .replace('{stalled_after_hours}', str(stalled_after_hours))
+        .replace('{weekday_stalled_after_minutes}', str(WEEKDAY_STALLED_AFTER_MINUTES))
         .replace('{archive_total}', str(len(entries)))
         .replace('{archive_shards_json}', json.dumps(archive_shards, ensure_ascii=False, separators=(",", ":")))
         .replace('{site_name_json}', json.dumps(site_name, ensure_ascii=False))
@@ -6001,6 +6064,8 @@ def build_html(
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.0.8</strong><ul><li>Fejl i danske tegn i rubrikker og beskrivelser er rettet i begge arkiver. Officielle UTF-8-sider uden tegnsæt i HTTP-svaret læses korrekt.</li></ul>'
+        '<strong>v8.0.7</strong><ul><li>Opdateringsforsinkelser vises efter 90 minutter på hverdage kl. 07–18, når mindst to planlagte opdateringer er udeblevet.</li><li>Begge visninger hentes sideløbende. Hyppige kørsler undgår gentagne HTTP-ventetider, mens den dybe kontrol bevares.</li></ul>'
         '<strong>v8.0.6</strong><ul><li>Officielle nyheder sorteres ikke længere fra på grund af en kort webadresse. Arkiv- og listesider filtreres fortsat fra.</li></ul>'
         '<strong>v8.0.5</strong><ul><li>Delvise, midlertidige forbindelsesfejl med fungerende reserve får automatisk en senere genkontrol med en ny session.</li><li>Højst tre ekstra kildeforsøg pr. kørsel. Historik bevares, og vedvarende fejl samt manglende dækning vises fortsat.</li><li>Bemærkninger forklarer nu, når nyheder fortsat hentes, mens en indgang har forbindelsesproblemer.</li></ul>'
         '<strong>v8.0.4</strong><ul><li>Skatte- og Vækstministeriets nye dynamiske nyheds- og pressekataloger hentes via det officielle API.</li><li>Natur- og Dyrevelfærdsministeriets nye mndv.dk-domæne understøttes med bevaret historik og læsemarkeringer.</li><li>Spillemyndigheden får en verificeret reserve via myndighedernes fælles officielle søgeindeks. En utilgængelig nyhedsside vises fortsat som en konkret bemærkning.</li></ul>'
@@ -6467,6 +6532,9 @@ def main() -> int:
     previous_source_rows = previous_source_state.get("sources", {}) if isinstance(previous_source_state, dict) else {}
     archive_path = Path(args.archive)
     existing, archive_version = load_archive(archive_path, allowed_sources)
+    original_archive_signature = archive_signature(existing)
+    repairs_path = Path(__file__).with_name("article_text_repairs.json")
+    existing = repair_archive_text(existing, repairs_path)
     refresh_sources = {
         source["name"] for source in sources
         if int(source.get("refresh_before_schema", 0) or 0) > archive_version
@@ -6505,7 +6573,7 @@ def main() -> int:
     annotate_silence_warnings(statuses, merged)
 
     if (not archive_path.exists() or archive_version < ARCHIVE_SCHEMA_VERSION
-            or archive_signature(existing) != archive_signature(merged)):
+            or original_archive_signature != archive_signature(merged)):
         save_archive(archive_path, merged)
         print(f"Arkivet blev opdateret: {len(merged)} artikler.", file=sys.stderr)
     else:

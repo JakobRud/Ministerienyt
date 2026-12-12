@@ -1,4 +1,24 @@
-# Ministerienyt og Styrelsesnyt 8.0.6
+# Ministerienyt og Styrelsesnyt 8.0.8
+
+## Version 8.0.8 – danske tegn i rubrikker og beskrivelser
+
+Ved kontrollen 11. december 2026 fandtes rubrikker og manchetter med fejlkodede danske tegn i 15 offentlige arkivposter (4 på Ministerienyt og 11 på Styrelsesnyt). De blev sammenholdt med de 15 officielle artikelsider. Rettelserne i `article_text_repairs.json` gælder kun de berørte værdier. En korrekt eller allerede opdateret værdi overskrives ikke. Programmet gemmer de rettede tekster, mens artiklernes datoer, links og ID’er bevares.
+
+HTML-svar uden eksplicit HTTP-tegnsæt læses som UTF-8, når indholdet kan afkodes sikkert som UTF-8. Eksplicit angivne tegnsæt og reservevejen for øvrige svar bevares.
+
+Alle 159 regressionstests bestod. De 15 rettelser er kontrolleret i de lokalt byggede årsarkiver og ved at gemme og genindlæse data. Artikel-ID’er og datoer er bevaret.
+
+Versionen indeholder også de tidligere leverede driftsforbedringer fra 8.0.7. Den kan derfor installeres direkte fra 8.0.6.
+
+## Version 8.0.7 – hurtigere opdateringer og tidligere melding om forsinkelser
+
+- Mandag til fredag kl. 07.00–18.00 dansk tid vises en driftsbemærkning under “Kilder og dækning”, når data er mindst 90 minutter gamle, og mindst to planlagte opdateringer er udeblevet. Om aftenen, om natten og i weekender er grænsen fortsat mindst tre timer og to udeblevne opdateringer. Alderen måles for hver visning.
+- Ministerienyt og Styrelsesnyt hentes sideløbende i samme GitHub-job. Udgivelsen venter på begge resultater. En hyppig kørsel må bruge højst 40 minutter på selve genereringen, så en fastlåst kørsel hurtigere giver plads til den næste. Der er fortsat mere tid til dybe kontroller.
+- De hyppige kørsler undgår flere skjulte HTTP-forsøg pr. anmodning. Genforsøg på kildeniveau og reserveindgange er stadig i brug, men en aktiv begrænsning fra en kilde (HTTP 429) får næste planlagte kontrol til at prøve igen. Den dybe kørsel bruger fortsat sine normale HTTP-genforsøg. Allerede hentede artikler bevares, og vedvarende kildefejl vises stadig.
+
+Alle 157 regressionstests bestod. Begge visninger blev bygget lokalt med bevarede artikel-ID’er og datoer. Workflowets byggesteg er testet med to samtidige processer i alle tre tilstande samt med fejl i en af processerne.
+
+Tidsplan og ekstern udløser er uændret. 90 minutter er grænsen for synlig advarsel i arbejdstiden; GitHub og kildernes oppetid påvirker den faktiske udgivelsestid.
 
 ## Version 8.0.6 – korte artikeladresser
 
