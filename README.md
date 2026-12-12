@@ -1,4 +1,40 @@
-# Ministerienyt og Styrelsesnyt 8.0.8
+# Ministerienyt og Styrelsesnyt 8.1
+
+## Version 8.1 – uafhængig udgivelse og løbende opdateringer
+
+8.1 kan installeres direkte fra 8.0.8. Pakken indeholder også stabilitetsrettelserne fra 8.0.9. De to visninger har hver sin hentning og udgivelse. GitHub Pages modtager stadig en komplet side, som samler den nye visning med den anden visnings senest bevarede udgave. En langsom hentning holder derfor ikke den anden tilbage. Hvis en visning slet ikke kan nå nogen kilder, bevares den hidtidige side og dens tidsstempel.
+
+Begge visninger viser nu **10 nyheder ad gangen**. Knappen nederst viser de næste op til 10 nyheder, og arkiv og filtre fungerer fortsat på alle poster.
+
+| Dansk tid | Primære starter i cron-job.org | GitHubs reserver |
+| --- | --- | --- |
+| 06.00–17.59 | Minut 07 og 37 | Minut 17 og 47 |
+| 18.00–05.59 | Minut 07 | Minut 17 |
+
+Tiderne er starttidspunkter og gælder alle ugens dage. Udgivelsen sker, når den respektive hentning er færdig. Der er én aktiv kørsel pr. visning; en ventende reserve tjekker igen efter den igangværende udgivelse. Den springer et normalt gennemført tidsrum over. Efter et bredt kildeudfald kan et tidsrum højst få ét ekstra forsøg, og kun når de senest offentliggjorte data er mindst ti minutter gamle.
+
+Den dybe kontrol kl. 03.23 og den månedlige fulde kontrol kl. 04.23 kører særskilt. Nye arkivfund gemmes til en kommende almindelig kørsel; arkivkontrollen forskyder ikke visningens offentlige tidsstempel. Tekstrettelser, artikel-ID’er og de eksisterende arkiver bevares.
+
+Under “Kilder og dækning” vises advarslen for hver visning, så snart seneste udgivelse er over to timer gammel. Det kræver ikke et bestemt antal mislykkede kørsler. En samlet bemærkning om nedsat kildedækning kan vises på en nyligt opdateret visning. Når en gammel browserfane kan se en nyere udgivelse, foreslår den at genindlæse.
+
+GitHub gemmer det løbende arkiv, kildediagnostik og senest bevarede visninger på grenen `ministerienyt-state`. Ved første udgivelse bruges `main`-arkiverne fra 8.0.8 som udgangspunkt, med bevarede tidsstempler. Til løbende kontrol kan du hente de to offentlige `status.json`-filer med tidspunkt, kildedækning og runnerfamilie. GitHub-reserven fungerer også, mens du tilpasser den eksterne tidsplan.
+
+Alle 164 regressionstests bestod. En lokal test med de eksisterende arkiver kontrollerede, at en udgivelse bevarer den anden visning fil for fil, at totalt kildeudfald ikke erstatter den tidligere udgivelse, og at arkivfund kan gemmes uden at ændre siderne. Fire officielle kilder blev hentet i en separat liveprøve. GitHub Pages-udgivelsen skal bekræftes efter upload.
+
+Som driftstest efter upload anbefales to hverdage og én nat. Sammenlign faktisk udgivelsestid for begge visninger med planen, tjek eventuel køtid og vurder, om de kilder, der sidst fik timeout, kan hentes fra en anden runnerfamilie. Brug en uafhængig netforbindelse, hvis de samme myndighedsværter fortsat ikke kan nås fra GitHub.
+
+
+## Rettelser forberedt til 8.0.9, inkluderet i 8.1 – stabilitet ved samtidige kildeudfald
+
+Hentningen den 12. december 2026 kl. 21.33 dansk tid havde 10 offentlige bemærkninger på Ministerienyt og 19 på Styrelsesnyt. Status viste henholdsvis 9 og 20 teknisk utilgængelige kilder. Det skyldtes hovedsageligt forbindelsestimeouts før indholdet blev læst. Mange ramte domæner pegede på den samme webadresse i DNS; deres offentlige arkiver svarede fra en anden forbindelse. Det er ikke bekræftet, hvor forbindelsen fra GitHub blev standset.
+
+- I hyppige kørsler udløser en forbindelsestimeout højst én reel ventetid pr. vært i hvert henteforsøg. Kildegenforsøg og officielle reserver på andre værter bruges fortsat. Aften- og natplanen er uændret.
+- Hvis mindst fire og mindst 20 procent af kilderne i en visning ikke kunne hentes, gælder højst ti minutters friskhed for at springe en ekstra kontrol over mod normalt tyve. Ved et tilsvarende bredt forbindelsesudfald forsøger næste kørsel med den anden af GitHubs x64- og ARM-runnerfamilier. En fungerende runner beholdes; det er ikke en uafhængig internetforbindelse, og forbindelsen til de ramte myndigheder skal bekræftes efter udgivelse.
+- Forsknings-, Uddannelses- og Digitaliseringsministeriets verificerede Via Ritzau-arkiv bruges som reserve ved udfald på hjemmesiden. Det dækker pressemeddelelser, ikke nødvendigvis andre nyheder. En allerede registreret artikel beholder afsenderens egen adresse ved match.
+- Ved bredt udfald viser “Kilder og dækning”, hvor mange aktive kilder der ikke kunne hentes. Bemærkninger pr. kilde, tidligere artikler og tidspunktet for den seneste vellykkede hentning pr. kilde bevares.
+
+I en simulering med 11 af de berørte kilder faldt antallet af forbindelsesforsøg, der ramte et timeout, fra 78 til 24. Den officielle Via Ritzau-reserve blev hentet live som led i samme test og indeholdt aktuelle publikationer fra 9. og 10. december. Den aktuelle produktionsstatus blev brugt til at bekræfte valget af reserve-runner og friskhedskontrollen. Begge visninger er bygget lokalt med eksisterende arkiver. Alle 163 regressionstests bestod.
+
 
 ## Version 8.0.8 – danske tegn i rubrikker og beskrivelser
 

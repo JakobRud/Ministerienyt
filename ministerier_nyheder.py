@@ -28,6 +28,7 @@ import unicodedata
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -50,8 +51,9 @@ from dateutil import parser as date_parser
 from defusedxml import ElementTree as SafeET
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+from update_gate import ALTERNATE_RUNNER, PRIMARY_RUNNER, broad_failure
 
-APP_VERSION = "8.0.8"
+APP_VERSION = "8.1"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -69,10 +71,9 @@ DEFAULT_ALERT_AFTER_FAILURES = 3
 DEFAULT_HISTORICAL_SCAN_HOURS = 168
 DEFAULT_SITEMAP_SCAN_HOURS = 24
 DEFAULT_LATE_DISCOVERY_GRACE_DAYS = 7
-DEFAULT_PAGE_SIZE = 15
+DEFAULT_PAGE_SIZE = 10
 DEFAULT_INITIAL_HTML_CARDS = 200
-DEFAULT_STALLED_AFTER_HOURS = 3
-WEEKDAY_STALLED_AFTER_MINUTES = 90
+DEFAULT_STALLED_AFTER_HOURS = 2
 DATE_PATTERN_MIN_ITEMS = 8
 IMPOSSIBLE_CHANGE_MIN_BASELINE = 10
 IMPOSSIBLE_CHANGE_RATIO = 0.2
@@ -1533,6 +1534,27 @@ def listing_fields(anchor, target: str, base_url: str, source: dict) -> tuple[st
     return title, description, published, priority
 
 
+class ConnectionBudgetAdapter(HTTPAdapter):
+    """Efter én forbindelsestimeout bruges andre værter resten af forsøget."""
+
+    def __init__(self, **kwargs) -> None:
+        super().__init__(**kwargs)
+        self.unreachable_origins: set[tuple[str, str]] = set()
+
+    def send(self, request, **kwargs):
+        parsed = urlparse(request.url or "")
+        origin = (parsed.scheme, parsed.netloc.casefold())
+        if origin in self.unreachable_origins:
+            raise requests.exceptions.ConnectTimeout(
+                f"Connect timeout: {parsed.hostname} blev allerede forsøgt i denne kildehentning."
+            )
+        try:
+            return super().send(request, **kwargs)
+        except requests.exceptions.ConnectTimeout:
+            self.unreachable_origins.add(origin)
+            raise
+
+
 def create_session(*, fast: bool = False) -> requests.Session:
     # Den hyppige kørsel har allerede genforsøg på kildeniveau. Undgå at
     # gange hvert forsøg op med skjulte HTTP-genforsøg og lange Retry-After-pauser.
@@ -1545,7 +1567,8 @@ def create_session(*, fast: bool = False) -> requests.Session:
         allowed_methods=frozenset({"GET", "HEAD"}),
         raise_on_status=False,
     )
-    adapter = HTTPAdapter(max_retries=retry, pool_connections=10, pool_maxsize=10)
+    adapter_type = ConnectionBudgetAdapter if fast else HTTPAdapter
+    adapter = adapter_type(max_retries=retry, pool_connections=10, pool_maxsize=10)
     session = requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
@@ -2564,6 +2587,10 @@ def item_from_candidate(
 def better_item(existing: Item | None, new: Item) -> Item:
     if existing is None:
         return with_item_identity(new, first_seen_at=new.first_seen_at or datetime.now(timezone.utc))
+    if normalize_host(urlparse(new.url).netloc) == "via.ritzau.dk" and normalize_host(urlparse(existing.url).netloc) != "via.ritzau.dk":
+        # Reserven må tilføje en ny historie, men erstatter ikke en allerede
+        # matchet artikel eller dens dato og adresse hos afsenderen.
+        return existing
     title = existing.title
     if is_generic_item_title(title, existing.source) and not is_generic_item_title(new.title, new.source):
         title = new.title
@@ -3741,7 +3768,9 @@ def collect_source(
     verified_items, verified_ok = collect_verified_archive_items(source, known_urls, status)
     verified_candidate_count = status.article_candidates if verified_ok else 0
 
-    ritzau_items, ritzau_ok = collect_ritzau_items(session, source, known_urls, status)
+    ritzau_items, ritzau_ok = ([], False) if source.get("ritzau_on_failure") else collect_ritzau_items(
+        session, source, known_urls, status
+    )
     ritzau_candidate_count = (
         status.article_candidates - verified_candidate_count if ritzau_ok else 0
     )
@@ -3798,6 +3827,14 @@ def collect_source(
         candidates[key] = merge_candidate(candidates.get(key), candidate)
     for key, candidate in sitemap_candidates.items():
         candidates[key] = merge_candidate(candidates.get(key), candidate)
+    if source.get("ritzau_on_failure") and not candidates and (status.errors or not source_crawl_ok(status)):
+        ritzau_items, ritzau_ok = collect_ritzau_items(session, source, known_urls, status)
+        ritzau_candidate_count = status.article_candidates - verified_candidate_count
+        if ritzau_ok and ritzau_candidate_count:
+            status.public_site_warning = "Kildens webarkiv kunne ikke hentes. Officielle pressemeddelelser hentes via Via Ritzau; øvrige nyheder kan mangle."
+        elif ritzau_ok:
+            status.methods.remove("Via Ritzau API")
+            append_error(status, "Via Ritzau-reserven indeholdt ingen aktuelle kandidater.")
     status.article_candidates = (
         len(candidates) + verified_candidate_count + ritzau_candidate_count
     )
@@ -4069,6 +4106,10 @@ def collect_fresh_items(
         previous = source_state.get(source["name"], {})
         first_errors: list[str] = []
         for attempt in range(1, max_attempts + 1):
+            if source_fast and isinstance(source_session, requests.Session):
+                adapter = source_session.get_adapter("https://")
+                if isinstance(adapter, ConnectionBudgetAdapter):
+                    adapter.unreachable_origins.clear()
             try:
                 items, status = collect_source(
                     source_session, source, known_urls, previous,
@@ -4875,6 +4916,8 @@ def build_rss(
     feed_url: str,
     source_lookup: dict[str, dict],
     ui_config: dict | None = None,
+    *,
+    updated_at: datetime | None = None,
 ) -> bytes:
     ui_config = ui_config or {}
     site_name = clean_text(str(ui_config.get("site_name", "Ministerienyt"))) or "Ministerienyt"
@@ -4889,7 +4932,7 @@ def build_rss(
     ET.SubElement(channel, "link").text = site_url
     ET.SubElement(channel, "description").text = rss_description
     ET.SubElement(channel, "language").text = "da"
-    ET.SubElement(channel, "lastBuildDate").text = email.utils.format_datetime(datetime.now(timezone.utc))
+    ET.SubElement(channel, "lastBuildDate").text = email.utils.format_datetime(updated_at or datetime.now(timezone.utc))
     ET.SubElement(channel, "generator").text = f"{site_name} {APP_VERSION}"
     if feed_url:
         atom = "http://www.w3.org/2005/Atom"
@@ -5085,8 +5128,11 @@ def build_html(
     ui_config: dict | None = None,
     archive_shards: list[dict] | None = None,
     presentation_at: datetime | None = None,
+    updated_at: datetime | None = None,
 ) -> str:
     ui_config = ui_config or {}
+    active_count = sum(not status.retired_from for status in statuses)
+    failed_count = sum(not status.retired_from and not source_crawl_ok(status) for status in statuses)
     sources, statuses, source_lookup, source_aliases = source_presentation(sources, statuses, ui_config, presentation_at)
     site_name = clean_text(str(ui_config.get("site_name", "Ministerienyt"))) or "Ministerienyt"
     site_kind = clean_text(str(ui_config.get("site_kind", "ministries"))).casefold()
@@ -5124,8 +5170,6 @@ def build_html(
     page_size = max(5, min(100, int(ui_config.get("page_size", DEFAULT_PAGE_SIZE) or DEFAULT_PAGE_SIZE)))
     initial_html_cards = max(50, min(250, int(ui_config.get("initial_html_cards", DEFAULT_INITIAL_HTML_CARDS) or DEFAULT_INITIAL_HTML_CARDS)))
     late_discovery_grace_days = max(0, min(30, int(ui_config.get("late_discovery_grace_days", DEFAULT_LATE_DISCOVERY_GRACE_DAYS) or DEFAULT_LATE_DISCOVERY_GRACE_DAYS)))
-    stalled_after_missed_runs = max(1, min(4, int(ui_config.get("stalled_after_missed_runs", 2) or 2)))
-    stalled_run_grace_minutes = max(5, min(60, int(ui_config.get("stalled_run_grace_minutes", 20) or 20)))
     stalled_after_hours = max(1, min(24, int(ui_config.get("stalled_after_hours", DEFAULT_STALLED_AFTER_HOURS) or DEFAULT_STALLED_AFTER_HOURS)))
     footer_about = clean_text(str(ui_config.get("footer_about", f"{site_name} samler links til officielle kilder · Artikler åbner hos udgiveren.")))
     footer_about_mobile = clean_text(str(ui_config.get("footer_about_mobile", f"{site_name} · officielle kilder · artikler åbner hos udgiveren")))
@@ -5148,7 +5192,7 @@ def build_html(
                 counted_sources.add(extra_source)
             extra_type = infer_article_type(extra, source_lookup.get(extra.source)) or "Nyhed"
             content_types_by_source.setdefault(extra_source, set()).add(extra_type)
-    updated = datetime.now(timezone.utc)
+    updated = updated_at or datetime.now(timezone.utc)
     quality_warning_count = sum(1 for status in statuses if source_has_public_warning(status))
 
     entries = sorted(entries, key=lambda entry: entry.primary.published, reverse=True)
@@ -5210,6 +5254,8 @@ def build_html(
     if quality_warning_count:
         warning_word = "bemærkning" if quality_warning_count == 1 else "bemærkninger"
         source_warning_label = f" · {quality_warning_count} {warning_word}"
+    if broad_failure(failed_count, active_count):
+        source_warning_label += f" · {failed_count} af {active_count} kilder kunne ikke hentes"
 
     feed_href = esc(feed_url or "feed.xml")
     robots_meta = '<meta name="robots" content="noindex,nofollow,noarchive">' if noindex else ''
@@ -5378,50 +5424,10 @@ def build_html(
   const currentIds = cards.map(card => card.dataset.id).filter(Boolean);
   const lastVisitMs = Date.parse(lastVisit || '') || 0;
   const LATE_DISCOVERY_GRACE_MS = {late_discovery_grace_days} * 24 * 60 * 60 * 1000;
-  const STALLED_AFTER_MISSED_RUNS = {stalled_after_missed_runs};
-  const STALLED_GRACE_MS = {stalled_run_grace_minutes} * 60 * 1000;
   const STALLED_MIN_AGE_MS = {stalled_after_hours} * 60 * 60 * 1000;
-  const WEEKDAY_STALLED_MIN_AGE_MS = {weekday_stalled_after_minutes} * 60 * 1000;
-  const SCHEDULED_HOURS_COPENHAGEN = new Set([0, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
-  const COPENHAGEN_CLOCK = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Copenhagen', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  });
-
-  function copenhagenClock(timestamp) {
-    return Object.fromEntries(COPENHAGEN_CLOCK.formatToParts(new Date(timestamp)).map(part => [part.type, part.value]));
-  }
-
-  function freshnessLimit(now) {
-    const parts = copenhagenClock(now);
-    const weekday = parts.weekday !== 'Sat' && parts.weekday !== 'Sun';
-    const hour = Number(parts.hour);
-    return weekday && hour >= 7 && hour < 18
-      ? Math.min(WEEKDAY_STALLED_MIN_AGE_MS, STALLED_MIN_AGE_MS) : STALLED_MIN_AGE_MS;
-  }
 
   function updateIsLate(stamp, now) {
-    return now - stamp >= freshnessLimit(now) && missedScheduledRuns(stamp, now) >= STALLED_AFTER_MISSED_RUNS;
-  }
-
-  function missedScheduledRuns(stamp, now) {
-    const cutoff = now - STALLED_GRACE_MS;
-    if (cutoff <= stamp) return 0;
-    const hourMs = 60 * 60 * 1000;
-    const scanFrom = Math.max(stamp, cutoff - (48 * hourMs));
-    const intervalMs = 30 * 60 * 1000;
-    let candidate = Math.floor(scanFrom / intervalMs) * intervalMs + (17 * 60 * 1000);
-    if (candidate <= stamp) candidate += intervalMs;
-    let missed = 0;
-    for (; candidate <= cutoff; candidate += intervalMs) {
-      const parts = copenhagenClock(candidate);
-      const hour = Number(parts.hour) % 24;
-      const minute = Number(parts.minute);
-      const daytime = hour >= 6 && hour <= 22;
-      if (SCHEDULED_HOURS_COPENHAGEN.has(hour) &&
-          (minute === 17 || (daytime && minute === 47))) missed++;
-      if (missed >= STALLED_AFTER_MISSED_RUNS) return missed;
-    }
-    return missed;
+    return now - stamp > STALLED_MIN_AGE_MS;
   }
 
   function wasSeenBefore(card) {
@@ -5621,7 +5627,8 @@ def build_html(
     return new Intl.DateTimeFormat('da-DK', {dateStyle: 'medium', timeStyle: 'short'}).format(date);
   }
 
-  function updateFreshness() {
+  let latestOnlineStamp = 0;
+  async function updateFreshness() {
     if (!updatedStatus) return;
     const stamp = Date.parse(updatedStatus.dataset.updated || '');
     if (!stamp) return;
@@ -5638,17 +5645,34 @@ def build_html(
       relative = 'Senest opdateret for ' + days + (days === 1 ? ' dag siden' : ' dage siden');
     }
     updatedStatus.textContent = relative;
-    if (outageStatus) {
-      const stalled = updateIsLate(stamp, now);
-      outageStatus.hidden = !stalled;
-      if (stalled) {
-        const hours = Math.floor(ageMs / (60 * 60 * 1000));
-        outageStatus.textContent = 'Ingen opdatering i ' + (minutes < 180 ? minutes + ' min.' : hours + '+ timer');
-        outageStatus.title = 'Seneste opdatering: ' + new Intl.DateTimeFormat('da-DK', {
-          timeZone: 'Europe/Copenhagen', dateStyle: 'medium', timeStyle: 'short'
-        }).format(new Date(stamp)) + ' dansk tid.';
-      }
+    if (!outageStatus) return;
+    if (!updateIsLate(stamp, now)) {
+      outageStatus.hidden = true;
+      return;
     }
+    // Et åbent faneblad kan være gammelt, selv om serveren udgiver til tiden.
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch('status.json', {cache: 'no-store', signal: controller.signal});
+      if (response.ok) {
+        const online = Date.parse((await response.json()).updated_at || '');
+        if (online <= Date.now() + 300000) latestOnlineStamp = Math.max(latestOnlineStamp, online);
+      }
+    } catch (error) {
+      // Vis stadig den kendte alder, når netadgang eller status mangler.
+    } finally {
+      window.clearTimeout(timeout);
+    }
+    const newest = Math.max(stamp, latestOnlineStamp);
+    const age = Math.floor((Date.now() - newest) / 3600000);
+    outageStatus.hidden = false;
+    outageStatus.textContent = updateIsLate(newest, Date.now())
+      ? 'Ingen opdatering i ' + age + '+ timer'
+      : 'Nyere opdatering klar – genindlæs siden';
+    outageStatus.title = 'Seneste opdatering: ' + new Intl.DateTimeFormat('da-DK', {
+      timeZone: 'Europe/Copenhagen', dateStyle: 'medium', timeStyle: 'short'
+    }).format(new Date(newest)) + ' dansk tid.';
   }
 
   updateFreshness();
@@ -6047,10 +6071,7 @@ def build_html(
     script = (script
         .replace('{page_size}', str(page_size))
         .replace('{late_discovery_grace_days}', str(late_discovery_grace_days))
-        .replace('{stalled_after_missed_runs}', str(stalled_after_missed_runs))
-        .replace('{stalled_run_grace_minutes}', str(stalled_run_grace_minutes))
         .replace('{stalled_after_hours}', str(stalled_after_hours))
-        .replace('{weekday_stalled_after_minutes}', str(WEEKDAY_STALLED_AFTER_MINUTES))
         .replace('{archive_total}', str(len(entries)))
         .replace('{archive_shards_json}', json.dumps(archive_shards, ensure_ascii=False, separators=(",", ":")))
         .replace('{site_name_json}', json.dumps(site_name, ensure_ascii=False))
@@ -6064,6 +6085,8 @@ def build_html(
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.1</strong><ul><li>Visningerne udgives uafhængigt. En langsom kilde eller arkivkontrol holder ikke den anden visning tilbage.</li><li>Opdateringer startes hver halve time kl. 06–18 og hver time resten af døgnet. Ved over to timer uden opdatering vises en driftsbemærkning.</li><li>Begge visninger starter med 10 nyheder. Knappen til flere nyheder indlæser op til 10 ad gangen.</li></ul>'
+        '<strong>v8.0.9</strong><ul><li>Kortere køretid ved forbindelsesudfald: En utilgængelig vært sættes på pause resten af henteforsøget. Andre officielle indgange prøves fortsat.</li><li>Ved mange samtidige udfald bliver næste kørsel ikke sprunget over efter en delvis udgivelse. Dækningen vises tydeligt under Kilder og dækning.</li></ul>'
         '<strong>v8.0.8</strong><ul><li>Fejl i danske tegn i rubrikker og beskrivelser er rettet i begge arkiver. Officielle UTF-8-sider uden tegnsæt i HTTP-svaret læses korrekt.</li></ul>'
         '<strong>v8.0.7</strong><ul><li>Opdateringsforsinkelser vises efter 90 minutter på hverdage kl. 07–18, når mindst to planlagte opdateringer er udeblevet.</li><li>Begge visninger hentes sideløbende. Hyppige kørsler undgår gentagne HTTP-ventetider, mens den dybe kontrol bevares.</li></ul>'
         '<strong>v8.0.6</strong><ul><li>Officielle nyheder sorteres ikke længere fra på grund af en kort webadresse. Arkiv- og listesider filtreres fortsat fra.</li></ul>'
@@ -6157,6 +6180,9 @@ def health_payload(statuses: list[SourceStatus], items: list[Item], previous: di
         raw["last_checked_at"] = previous_row.get("last_checked_at") if status.retired_from else now
         raw["last_successful_at"] = now if crawl_ok else previous_row.get("last_successful_at")
         rows.append(raw)
+    runner = os.getenv("MINISTERIENYT_CRAWL_RUNNER", "")
+    active_count = sum(not row.get("retired_from") for row in rows)
+    failed_count = sum(not row.get("retired_from") and not row["crawl_ok"] for row in rows)
     return {
         "version": APP_VERSION,
         "updated_at": now,
@@ -6165,7 +6191,12 @@ def health_payload(statuses: list[SourceStatus], items: list[Item], previous: di
         "display_items_after_deduplication": display_count,
         "source_count": len(statuses),
         "healthy_sources": sum(1 for row in rows if row.get("ok")),
-        "active_source_count": sum(1 for row in rows if not row.get("retired_from")),
+        "active_source_count": active_count,
+        "unreachable_sources": failed_count,
+        "coverage_degraded": broad_failure(failed_count, active_count),
+        "crawl_runner": runner if runner in {PRIMARY_RUNNER, ALTERNATE_RUNNER} else "",
+        "crawl_slot": os.getenv("MINISTERIENYT_SLOT", ""),
+        "crawl_slot_retry": os.getenv("MINISTERIENYT_SLOT_RETRY", "") == "true",
         "retired_source_count": sum(1 for row in rows if row.get("retired_from")),
         "unusually_silent_sources": sum(1 for row in rows if row.get("silence_warning")),
         "sources": rows,
@@ -6384,16 +6415,21 @@ def generate_pwa_assets(site_dir: Path, ui_config: dict | None = None) -> None:
     (site_dir / "icon-192.png").write_bytes(pwa_icon_png(192))
     (site_dir / "icon-512.png").write_bytes(pwa_icon_png(512))
     service_worker = r'''const CACHE = '{namespace}-v{version}';
+const CACHE_PREFIX = '{namespace}-v';
+const ROOT = new URL(self.registration.scope).pathname;
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  if (event.request.mode === 'navigate') {
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(ROOT)) return;
+  const relative = url.pathname.slice(ROOT.length);
+  if (event.request.mode === 'navigate' && (relative === '' || relative === 'index.html')) {
     event.respondWith(fetch(event.request).then(response => {
       const copy = response.clone();
       caches.open(CACHE).then(cache => cache.put('./', copy));
@@ -6401,8 +6437,7 @@ self.addEventListener('fetch', event => {
     }).catch(() => caches.match('./')));
     return;
   }
-  const url = new URL(event.request.url);
-  if (url.origin === self.location.origin && /archive\/\d{4}\.json$/.test(url.pathname)) {
+  if (/^archive\/\d{4}\.json$/.test(relative)) {
     event.respondWith(fetch(event.request).then(response => {
       const copy = response.clone();
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
@@ -6410,7 +6445,7 @@ self.addEventListener('fetch', event => {
     }).catch(() => caches.match(event.request)));
     return;
   }
-  if (url.origin === self.location.origin && /(?:manifest\.webmanifest|icon-192\.png|icon-512\.png)$/.test(url.pathname)) {
+  if (/^(?:manifest\.webmanifest|icon-192\.png|icon-512\.png)$/.test(relative)) {
     event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
       const copy = response.clone();
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
@@ -6440,8 +6475,6 @@ def load_site_config(path: Path) -> dict:
         "goatcounter_code": "",
         "page_size": DEFAULT_PAGE_SIZE,
         "late_discovery_grace_days": DEFAULT_LATE_DISCOVERY_GRACE_DAYS,
-        "stalled_after_missed_runs": 2,
-        "stalled_run_grace_minutes": 20,
         "stalled_after_hours": DEFAULT_STALLED_AFTER_HOURS,
         "historical_scan_hours": DEFAULT_HISTORICAL_SCAN_HOURS,
         "sitemap_scan_hours": DEFAULT_SITEMAP_SCAN_HOURS,
@@ -6603,7 +6636,8 @@ def main() -> int:
 
     presentation_at = datetime.now(timezone.utc)
     _, _, display_lookup, _ = source_presentation(sources, statuses, config, presentation_at)
-    rss_output.write_bytes(build_rss(display_entries, args.site_url, args.feed_url, display_lookup, config))
+    data_updated_at = datetime.fromisoformat(health["updated_at"])
+    rss_output.write_bytes(build_rss(display_entries, args.site_url, args.feed_url, display_lookup, config, updated_at=data_updated_at))
     archive_shards = write_archive_shards(html_output.parent, display_entries, display_lookup)
     html_output.write_text(
         build_html(
@@ -6614,6 +6648,7 @@ def main() -> int:
             ui_config=config,
             archive_shards=archive_shards,
             presentation_at=presentation_at,
+            updated_at=data_updated_at,
         ),
         encoding="utf-8",
     )

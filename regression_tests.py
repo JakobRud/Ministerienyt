@@ -49,8 +49,57 @@ class ArticleTextEncodingTests(unittest.TestCase):
         self.assertEqual(current, m.replace(old, title="Nyheder fra Ørum"))
 
 
-class WeekdayFreshnessTests(unittest.TestCase):
-    def test_warning_respects_busy_hours_two_missed_runs_and_danish_time(self):
+class CoverageRecoveryTests(unittest.TestCase):
+    def test_pressroom_backup_does_not_replace_matched_official_archive_link(self):
+        published = datetime(2026, 12, 9, 8, tzinfo=timezone.utc)
+        item = m.with_item_identity(m.Item("Kilde", "Puljen giver tilskud til bredbånd i hele landet",
+                                         "https://example.dk/nyheder/tilskud", published))
+        backup = m.replace(item, url="https://via.ritzau.dk/pressemeddelelse/123/tilskud", published=published - m.timedelta(hours=1))
+        self.assertEqual(m.merge_archive([item], [backup]), [item])
+
+    def test_connection_timeout_stops_same_origin_but_not_official_backup(self):
+        from unittest.mock import patch
+        url = "https://offline.example.dk"
+        backup = "https://backup.example.dk/nyheder"
+        called = []
+
+        def network(adapter, request, **kwargs):
+            called.append(request.url)
+            if request.url.startswith(url):
+                raise m.requests.exceptions.ConnectTimeout("connect timeout", request=request)
+            answer = m.requests.Response()
+            answer.status_code = 200
+            answer._content = b"official backup"
+            answer.url = request.url
+            answer.request = request
+            return answer
+
+        with patch.object(m.HTTPAdapter, "send", network), m.create_session(fast=True) as session:
+            for path in ("/nyheder", "/robots.txt", "/sitemap.xml"):
+                with self.assertRaises(m.requests.exceptions.ConnectTimeout):
+                    session.get(url + path, timeout=1)
+            self.assertEqual(session.get(backup, timeout=1).content, b"official backup")
+            # Et andet forsøg skal afprøve forbindelsen på ny.
+            session.get_adapter(url).unreachable_origins.clear()
+            with self.assertRaises(m.requests.exceptions.ConnectTimeout):
+                session.get(url + "/nyheder", timeout=1)
+        self.assertEqual(called, [url + "/nyheder", backup, url + "/nyheder"])
+
+    def test_many_failed_sources_are_reported_without_hiding_source_rows(self):
+        sources = [{"name": f"Kilde {i}", "start_urls": [f"https://s{i}.example.dk/"]} for i in range(10)]
+        statuses = [m.SourceStatus(s["name"], s["start_urls"][0], listing_pages=int(i >= 4), public_warning=i < 4)
+                    for i, s in enumerate(sources)]
+        data = m.health_payload(statuses, [], {}, 0)
+        self.assertTrue(data["coverage_degraded"])
+        self.assertEqual(data["unreachable_sources"], 4)
+        html = m.build_html([], "feed.xml", sources, statuses)
+        soup = BeautifulSoup(html, "html.parser")
+        self.assertIn("4 af 10 kilder kunne ikke hentes", soup.select_one("#sources > summary").get_text())
+        self.assertEqual(len(soup.select("#sources tbody tr")), len(sources))
+
+
+class FreshnessTests(unittest.TestCase):
+    def test_warning_starts_just_after_two_hours_for_each_view(self):
         import shutil
         import subprocess
         node = shutil.which("node")
@@ -60,16 +109,14 @@ class WeekdayFreshnessTests(unittest.TestCase):
         html = m.build_html([], "feed.xml", [source], [m.SourceStatus("Kilde", source["home_url"])])
         script = next(s.get_text() for s in BeautifulSoup(html, "html.parser").select("script")
                       if "function updateIsLate(" in s.get_text())
-        freshness = script[script.index("  const STALLED_AFTER_MISSED_RUNS"):script.index("  function wasSeenBefore")]
+        freshness = script[script.index("  const STALLED_MIN_AGE_MS"):script.index("  function wasSeenBefore")]
         checks = [
-            ("2026-12-11T08:45:00Z", "2026-12-11T10:14:59Z", False),  # fredag, 89:59
-            ("2026-12-11T08:45:00Z", "2026-12-11T10:15:00Z", True),   # fredag, 90 min.
-            ("2026-12-12T08:45:00Z", "2026-12-12T10:15:00Z", False),  # weekend
-            ("2026-12-12T08:45:00Z", "2026-12-12T11:45:00Z", True),   # weekend, 3 timer
-            ("2026-12-11T14:46:00Z", "2026-12-11T17:00:00Z", False),  # fredag, kl. 18
-            ("2026-12-11T02:25:00Z", "2026-12-11T06:06:59Z", False),  # morgen, kun én kørsel efter nattens
-            ("2026-12-11T02:25:00Z", "2026-12-11T06:07:00Z", True),   # anden kørsel + 20 min.
-            ("2026-06-05T04:30:00Z", "2026-06-05T06:00:00Z", True),   # sommer, dansk kl. 08
+            ("2026-12-11T08:45:00Z", "2026-12-11T10:44:59Z", False),
+            ("2026-12-11T08:45:00Z", "2026-12-11T10:45:00Z", False),
+            ("2026-12-11T08:45:00Z", "2026-12-11T10:45:01Z", True),
+            ("2026-12-12T08:45:00Z", "2026-12-12T10:45:01Z", True),
+            ("2026-12-10T23:25:00Z", "2026-12-11T01:25:01Z", True),
+            ("2026-06-05T04:00:00Z", "2026-06-05T06:00:01Z", True),
         ]
         program = freshness + """
 const assert = require('node:assert/strict');
@@ -78,6 +125,28 @@ for (const [updated, now, expected] of CHECKS) {
 }
 """.replace("CHECKS", json.dumps(checks))
         subprocess.run([node, "-e", program], check=True)
+        view_logic = script[script.index("  let latestOnlineStamp"):script.index("  updateFreshness();")]
+        browser = freshness + """
+const assert = require('node:assert/strict');
+const updatedStatus = {dataset: {updated: '2026-12-11T08:45:00Z'}};
+const outageStatus = {};
+const window = {setTimeout, clearTimeout};
+Date.now = () => Date.parse('2026-12-11T11:00:00Z');
+let online = null;
+const fetch = async () => {
+  if (!online) throw Error('offline');
+  return {ok: true, json: async () => ({updated_at: online})};
+};
+""" + view_logic + """
+(async () => {
+  await updateFreshness();
+  assert.equal(outageStatus.textContent, 'Ingen opdatering i 2+ timer');
+  online = '2026-12-11T10:45:00Z';
+  await updateFreshness();
+  assert.equal(outageStatus.textContent, 'Nyere opdatering klar – genindlæs siden');
+})().catch(err => { console.error(err); process.exitCode = 1; });
+"""
+        subprocess.run([node, "-e", browser], check=True)
 
     def test_fast_http_leaves_retry_after_to_the_next_scheduled_pass(self):
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -682,50 +751,130 @@ class UpdateGateTests(unittest.TestCase):
     def stamp(self, minutes=5, version="8.0"):
         return {"version": version, "updated_at": (self.now - m.timedelta(minutes=minutes)).isoformat()}
 
-    def test_both_views_must_be_recent(self):
-        self.assertTrue(gate.both_views_fresh([self.stamp(), self.stamp(19)], self.now))
-        self.assertFalse(gate.both_views_fresh([self.stamp(), self.stamp(20)], self.now))
-        self.assertFalse(gate.both_views_fresh([self.stamp(60), self.stamp()], self.now))
+    def test_primary_slots_in_danish_time(self):
+        cases = {
+            "2026-12-12T04:36:00Z": "2026-12-12T04:07:00Z",  # kl. 05.36: én start i timen
+            "2026-12-12T05:07:00Z": "2026-12-12T05:07:00Z",  # kl. 06.07
+            "2026-12-12T05:37:00Z": "2026-12-12T05:37:00Z",  # kl. 06.37
+            "2026-12-12T17:03:00Z": "2026-12-12T16:37:00Z",  # kl. 18.03: sidste dagstart
+            "2026-12-12T17:47:00Z": "2026-12-12T17:07:00Z",  # kl. 18.47: kun timestart
+            "2026-06-12T04:38:00Z": "2026-06-12T04:37:00Z",  # kl. 06.38 i sommertid
+            "2026-10-25T01:07:00Z": "2026-10-25T01:07:00Z",  # anden forekomst af kl. 02
+        }
+        for now, expected in cases.items():
+            self.assertEqual(gate.update_slot(datetime.fromisoformat(now)), datetime.fromisoformat(expected))
+
+    def test_each_public_view_uses_its_own_slot_and_only_retries_degraded_once(self):
+        slot = gate.update_slot(self.now)
+        failures = [{"crawl_ok": False, "errors": ["ConnectTimeoutError"]}] * 5
+        healthy = [{"crawl_ok": True}] * 15
+        self.assertEqual(gate.schedule_decision(dict(self.stamp(), crawl_slot=slot.isoformat()), self.now, slot), (False, False))
+        self.assertEqual(gate.schedule_decision(dict(self.stamp(), crawl_slot=(slot-m.timedelta(hours=1)).isoformat()), self.now, slot), (True, False))
+        disrupted = dict(self.stamp(11), sources=failures + healthy, crawl_slot=slot.isoformat())
+        self.assertEqual(gate.schedule_decision(disrupted, self.now, slot), (True, True))
+        self.assertEqual(gate.schedule_decision(dict(disrupted, crawl_slot_retry=True), self.now, slot), (False, False))
+        self.assertEqual(gate.schedule_decision(dict(disrupted, updated_at=self.stamp(9)["updated_at"]), self.now, slot), (False, False))
+        self.assertEqual(gate.choose_runner([disrupted], self.now), gate.ALTERNATE_RUNNER)
+        arm = dict(disrupted, crawl_runner=gate.ALTERNATE_RUNNER)
+        self.assertEqual(gate.choose_runner([arm], self.now), gate.PRIMARY_RUNNER)
+        self.assertEqual(gate.choose_runner([dict(arm, sources=healthy)], self.now), gate.ALTERNATE_RUNNER)
+        self.assertEqual(gate.choose_runner([dict(disrupted, sources=[{"crawl_ok": False, "errors": ["404 Not Found"]}] * 5 + healthy)], self.now), gate.PRIMARY_RUNNER)
+        newer = dict(disrupted, updated_at=self.now.isoformat())
+        self.assertEqual(gate.latest_runner_status(self.stamp(), newer), [newer])
 
     def test_invalid_missing_or_future_status_never_blocks_update(self):
-        for bad in ({}, {"version": "8.0", "updated_at": "forkert"}, self.stamp(-10), {"version": "8.0", "updated_at": "2026-10-29T12:00:00"}):
-            self.assertFalse(gate.both_views_fresh([self.stamp(), bad], self.now))
-        self.assertFalse(gate.both_views_fresh([self.stamp()], self.now))
-        self.assertFalse(gate.both_views_fresh([self.stamp(version="7.5.6"), self.stamp()], self.now))
-
-    def test_deep_audit_and_manual_runs_bypass_freshness_skip(self):
-        self.assertEqual(gate.update_mode("schedule", gate.AUDIT_SCHEDULE, False), "full")
-        self.assertEqual(gate.update_mode("schedule", gate.DEEP_SCHEDULE, False), "deep")
-        self.assertEqual(gate.update_mode("workflow_dispatch", "", True), "full")
-        self.assertTrue(gate.should_check_freshness("workflow_dispatch", "fast", True))
-        self.assertTrue(gate.should_check_freshness("schedule", "fast", False))
-        self.assertFalse(gate.should_check_freshness("push", "fast", False))
-        self.assertFalse(gate.should_check_freshness("workflow_dispatch", "fast", False))
-        self.assertFalse(gate.should_check_freshness("schedule", "deep", True))
-        self.assertFalse(gate.should_check_freshness("workflow_dispatch", "full", True))
+        slot = gate.update_slot(self.now)
+        for bad in (None, {}, {"version": "8.0", "updated_at": "forkert"},
+                    dict(self.stamp(-10), crawl_slot=slot.isoformat())):
+            self.assertEqual(gate.schedule_decision(bad, self.now, slot), (True, False))
 
     def test_status_network_failure_still_runs_and_emits_workflow_outputs(self):
         import os
         from unittest.mock import patch
         with TemporaryDirectory() as tmp:
             output = Path(tmp) / "output"
-            with patch.dict(os.environ, {"UPDATE_EVENT": "workflow_dispatch", "ONLY_IF_STALE": "true", "FULL_AUDIT": "false", "GITHUB_OUTPUT": str(output), "PAGES_URL": "https://example.dk/"}), patch.object(gate, "read_public_status", side_effect=TimeoutError()):
+            env = {"VIEW": "agency", "MODE": "fast", "FORCE_UPDATE": "false",
+                   "GITHUB_OUTPUT": str(output), "PAGES_URL": "https://example.dk/"}
+            with patch.dict(os.environ, env), patch.object(gate, "read_public_status", side_effect=TimeoutError()), \
+                    patch.object(gate, "read_failed_attempt", return_value=None):
                 self.assertEqual(gate.main(), 0)
-            self.assertEqual(output.read_text(), "run=true\nmode=fast\n")
+            result = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(result["run"], "true")
+            self.assertEqual(result["runner"], gate.PRIMARY_RUNNER)
+            self.assertEqual(result["retry"], "false")
+            self.assertIsNotNone(datetime.fromisoformat(result["slot"]).tzinfo)
 
-    def test_environment_only_protects_publish_job(self):
+    def test_partially_uploaded_upgrade_keeps_previous_site_while_old_workflow_remains(self):
+        import os
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / "output"
+            with patch.dict(os.environ, {"UPDATE_EVENT": "push", "GITHUB_OUTPUT": str(output)}, clear=True):
+                self.assertEqual(gate.main(), 0)
+            self.assertEqual(output.read_text(), "run=false\nmode=fast\n")
+
+    def test_publish_is_serial_but_crawls_and_audits_are_not(self):
         try:
             import yaml
         except ImportError:
             self.skipTest("YAML-validering køres særskilt, når PyYAML er installeret.")
-        workflow = yaml.load(Path(".github/workflows/pages.yml").read_text(), Loader=yaml.BaseLoader)
+        parent = yaml.load(Path(".github/workflows/pages.yml").read_text(), Loader=yaml.BaseLoader)
+        workflow = yaml.load(Path(".github/workflows/pages-view.yml").read_text(), Loader=yaml.BaseLoader)
+        self.assertNotIn("needs", parent["jobs"]["minister"])
+        self.assertNotIn("needs", parent["jobs"]["agency"])
+        self.assertEqual(parent["jobs"]["minister"]["with"]["view"], "minister")
+        self.assertEqual(parent["jobs"]["agency"]["with"]["view"], "agency")
+        self.assertIn("inputs.view", workflow["concurrency"]["group"])
+        self.assertIn("'live' || 'audit'", workflow["concurrency"]["group"])
         jobs = workflow["jobs"]
-        self.assertNotIn("environment", jobs["build"])
-        self.assertIn("environment", jobs["deploy"])
-        self.assertEqual(jobs["deploy"]["needs"], "build")
-        self.assertEqual(jobs["build"]["concurrency"]["group"], "pages")
-        self.assertNotEqual(jobs["deploy"]["concurrency"]["group"], "pages")
-        self.assertEqual(jobs["deploy"]["timeout-minutes"], "10")
+        self.assertNotIn("environment", jobs["crawl"])
+        self.assertIn("environment", jobs["publish"])
+        self.assertEqual(jobs["publish"]["needs"], "crawl")
+        self.assertEqual(jobs["publish"]["concurrency"]["queue"], "max")
+        self.assertEqual(jobs["publish"]["concurrency"], jobs["store-audit"]["concurrency"])
+
+
+class IndependentPublicationTests(unittest.TestCase):
+    def test_partial_publication_keeps_sibling_and_total_failure_keeps_both(self):
+        import shutil
+        import pages_pipeline as pipe
+
+        def candidate(folder, timestamp, healthy):
+            public = folder / "public"
+            (public / "archive").mkdir(parents=True)
+            (folder / "data").mkdir()
+            for name in pipe.PUBLIC_FILES:
+                (public / name).write_text(folder.name, encoding="utf-8")
+            pipe.write_json(public / "status.json", {"updated_at": timestamp, "healthy_sources": healthy})
+            (public / "archive" / "2026.json").write_text("{}", encoding="utf-8")
+            (folder / "data" / "archive.json").write_text(folder.name, encoding="utf-8")
+
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            state = root / "state"
+            before = "2026-12-12T10:00:00+00:00"
+            after = "2026-12-12T10:30:00+00:00"
+            candidate(state / "minister", before, 22)
+            candidate(state / "agency", before, 79)
+            updated = root / "updated"
+            candidate(updated, after, 20)
+            self.assertTrue(pipe.receive_live(root, state, updated, root / "live", "minister", "https://example.dk/"))
+            self.assertEqual(pipe.validate_public(root / "live")["updated_at"], after)
+            self.assertEqual(pipe.validate_public(root / "live" / "styrelsesnyt")["updated_at"], before)
+            self.assertEqual((root / "live" / "styrelsesnyt" / "index.html").read_text(), "agency")
+
+            unavailable = root / "unavailable"
+            candidate(unavailable, after, 0)
+            self.assertFalse(pipe.receive_live(root, state, unavailable, root / "unused", "agency", "https://example.dk/"))
+            self.assertTrue((state / "agency" / "last_failure.json").is_file())
+            self.assertFalse((root / "unused").exists())
+            self.assertEqual(pipe.validate_public(state / "agency" / "public")["updated_at"], before)
+
+            older = root / "older"
+            shutil.copytree(updated, older)
+            pipe.write_json(older / "public" / "status.json", {"updated_at": before, "healthy_sources": 22})
+            with self.assertRaisesRegex(ValueError, "nyere resultat"):
+                pipe.receive_live(root, state, older, root / "stale", "minister", "https://example.dk/")
 
 
 class DateRegressionTests(unittest.TestCase):
@@ -2512,19 +2661,16 @@ class IdentityAndSafetyTests(unittest.TestCase):
         updated = m.update_source_state(previous, [status])
         self.assertEqual(updated["sources"]["Testministeriet"]["last_full_candidate_count"], 120)
 
-    def test_workflow_uses_danish_time_and_light_half_hourly_checks(self):
-        workflow = Path(".github/workflows/pages.yml").read_text(encoding="utf-8")
-        self.assertIn('cron: "17,47 6-22 * * *"', workflow)
-        self.assertIn('cron: "17 0 * * *"', workflow)
-        self.assertIn('cron: "17 3 * * *"', workflow)
-        self.assertGreaterEqual(workflow.count('timezone: "Europe/Copenhagen"'), 4)
-        self.assertIn('CRAWL_FLAG="--fast"', workflow)
-        self.assertIn('--sources agency_sources.json', workflow)
-        self.assertIn('--archive agency_archive.json', workflow)
-        self.assertIn('CRAWL_MODE: ${{ needs.check.outputs.mode }}', workflow)
-        self.assertIn("if: needs.check.outputs.run == 'true'", workflow)
-        self.assertIn('ref: main', workflow)
-        self.assertIn('--html-output site/styrelsesnyt/index.html', workflow)
+    def test_workflow_schedule_matches_danish_daytime_and_separate_audit(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("YAML-validering køres særskilt, når PyYAML er installeret.")
+        workflow = yaml.load(Path(".github/workflows/pages.yml").read_text(), Loader=yaml.BaseLoader)
+        schedule = workflow["on"]["schedule"]
+        self.assertEqual({row["cron"] for row in schedule},
+                         {"17 * * * *", "47 6-17 * * *", gate.DEEP_SCHEDULE, gate.AUDIT_SCHEDULE})
+        self.assertTrue(all(row["timezone"] == "Europe/Copenhagen" for row in schedule))
 
     def test_next_only_pagination_ignores_far_numeric_page_links(self):
         source = {
@@ -2737,10 +2883,7 @@ class IdentityAndSafetyTests(unittest.TestCase):
         self.assertIsNotNone(outage)
         self.assertTrue(outage.has_attr("hidden"))
         self.assertIsNone(soup.select_one("header #outage-status"))
-        self.assertIn("const STALLED_AFTER_MISSED_RUNS = 2", html)
-        self.assertIn("const STALLED_GRACE_MS = 20 * 60 * 1000", html)
-        self.assertIn("const STALLED_MIN_AGE_MS = 3 * 60 * 60 * 1000", html)
-        self.assertIn("SCHEDULED_HOURS_COPENHAGEN", html)
+        self.assertIn("const STALLED_MIN_AGE_MS = 2 * 60 * 60 * 1000", html)
         self.assertNotIn("Opdatering forsinket", html)
         self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], "https://example.dk/ministerienyt/")
         self.assertEqual(soup.select_one('meta[property="og:title"]')["content"], "Ministerienyt")

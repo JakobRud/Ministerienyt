@@ -7,10 +7,49 @@ import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
-DEEP_SCHEDULE = "17 3 * * *"
+DEEP_SCHEDULE = "23 3 * * *"
 AUDIT_SCHEDULE = "23 4 1 * *"
-FRESH_MINUTES = 20
+DEGRADED_FRESH_MINUTES = 10
+PRIMARY_RUNNER = "ubuntu-latest"
+ALTERNATE_RUNNER = "ubuntu-24.04-arm"
+VIEW_PATHS = {"minister": "", "agency": "styrelsesnyt/"}
+STATE_BRANCH = "ministerienyt-state"
+DANISH_TIME = ZoneInfo("Europe/Copenhagen")
+
+
+def broad_failure(failed: int, active: int) -> bool:
+    return failed >= 4 and failed * 5 >= active
+
+
+def affected_sources(payload: dict) -> tuple[int, list[dict]]:
+    rows = [r for r in payload.get("sources", []) if isinstance(r, dict) and not r.get("retired_from")]
+    return len(rows), [r for r in rows if r.get("crawl_ok", r.get("ok")) is False]
+
+
+def choose_runner(payloads: list[dict], now: datetime) -> str:
+    """Prøv den anden GitHub-familie efter et bredt forbindelsesudfald."""
+    recent = []
+    for payload in payloads:
+        try:
+            stamp = datetime.fromisoformat(str(payload["updated_at"]).replace("Z", "+00:00"))
+            if stamp.tzinfo and -timedelta(minutes=5) <= now - stamp <= timedelta(hours=6):
+                recent.append(payload)
+        except (ValueError, KeyError, TypeError):
+            continue
+    labels = {p.get("crawl_runner", PRIMARY_RUNNER) for p in recent}
+    last_runner = ALTERNATE_RUNNER if labels == {ALTERNATE_RUNNER} else PRIMARY_RUNNER
+    for p in recent:
+        active, failed = affected_sources(p)
+        network = sum(any(
+            marker in str(error).casefold()
+            for error in row.get("errors", []) or []
+            for marker in ("connecttimeout", "connect timeout", "nameresolutionerror", "failed to resolve")
+        ) for row in failed)
+        if broad_failure(network, active):
+            return PRIMARY_RUNNER if last_runner == ALTERNATE_RUNNER else ALTERNATE_RUNNER
+    return last_runner
 
 
 def update_mode(event: str, schedule: str, full_audit: bool) -> str:
@@ -21,63 +60,107 @@ def update_mode(event: str, schedule: str, full_audit: bool) -> str:
     return "fast"
 
 
-def both_views_fresh(payloads: list[dict], now: datetime, minutes: int = FRESH_MINUTES) -> bool:
-    if len(payloads) != 2:
-        return False
-    versions = set()
-    for payload in payloads:
+def update_slot(now: datetime) -> datetime:
+    """Seneste primære start (:07 hele døgnet og :37 kl. 06–17)."""
+    local = now.astimezone(DANISH_TIME)
+    if local.minute < 7:
+        # Gå tilbage i UTC, også når uret springer eller gentager en time.
+        local = (now - timedelta(minutes=local.minute + 1)).astimezone(DANISH_TIME)
+    minute = 37 if 6 <= local.hour < 18 and local.minute >= 37 else 7
+    return local.replace(minute=minute, second=0, microsecond=0).astimezone(timezone.utc)
+
+
+def schedule_decision(payload: dict | None, now: datetime, slot: datetime) -> tuple[bool, bool]:
+    """En normal opdatering pr. visning og tidsrum; højst ét ekstra dækningsforsøg."""
+    if not payload:
+        return True, False
+    try:
+        if datetime.fromisoformat(payload["crawl_slot"]) != slot:
+            return True, False
+        updated_at = datetime.fromisoformat(payload["updated_at"])
+        if updated_at.tzinfo is None or updated_at > now + timedelta(minutes=5):
+            return True, False
+    except (KeyError, ValueError, TypeError):
+        return True, False
+    active, failed = affected_sources(payload)
+    retry = (
+        broad_failure(len(failed), active) and not payload.get("crawl_slot_retry")
+        and now - updated_at >= timedelta(minutes=DEGRADED_FRESH_MINUTES)
+    )
+    return retry, retry
+
+
+def read_public_status(base_url: str, view: str, now: datetime) -> dict:
+    suffix = VIEW_PATHS[view] + "status.json"
+    request = Request(f"{base_url.rstrip('/')}/{suffix}?t={int(now.timestamp())}",
+                      headers={"User-Agent": "Ministerienyt-update-check/8.1", "Cache-Control": "no-cache"})
+    with urlopen(request, timeout=15) as response:
+        payload = json.load(response)
+    if not isinstance(payload, dict):
+        raise ValueError("Status var ikke et objekt")
+    return payload
+
+
+def read_failed_attempt(repository: str, view: str, now: datetime) -> dict | None:
+    if not repository:
+        return None
+    address = f"https://raw.githubusercontent.com/{repository}/{STATE_BRANCH}/{view}/last_failure.json"
+    try:
+        with urlopen(f"{address}?t={int(now.timestamp())}", timeout=5) as response:
+            failure = json.load(response)
+            return failure if isinstance(failure, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def latest_runner_status(published: dict | None, failure: dict | None) -> list[dict]:
+    candidates = []
+    for data in (published, failure):
+        if not data:
+            continue
         try:
-            stamp = datetime.fromisoformat(str(payload["updated_at"]).replace("Z", "+00:00"))
-            if stamp.tzinfo is None:
-                return False
-            age = now - stamp.astimezone(timezone.utc)
-            if age < -timedelta(minutes=5) or age >= timedelta(minutes=minutes):
-                return False
-            version = str(payload.get("version", ""))
-            if not version:
-                return False
-            versions.add(version)
-        except (KeyError, ValueError, TypeError):
-            return False
-    return len(versions) == 1
-
-
-def should_check_freshness(event: str, mode: str, only_if_stale: bool) -> bool:
-    # Upload, manuel kontrol og dybe kontroller skal aldrig springes over.
-    return mode == "fast" and (event == "schedule" or only_if_stale)
-
-
-def read_public_status(base_url: str) -> list[dict]:
-    payloads = []
-    for suffix in ("status.json", "styrelsesnyt/status.json"):
-        request = Request(base_url.rstrip("/") + "/" + suffix,
-                          headers={"User-Agent": "Ministerienyt-update-check/8.0", "Cache-Control": "no-cache"})
-        with urlopen(request, timeout=15) as response:
-            payload = json.load(response)
-        if not isinstance(payload, dict):
-            raise ValueError("Status var ikke et objekt")
-        payloads.append(payload)
-    return payloads
+            stamp = datetime.fromisoformat(data["updated_at"])
+            if stamp.tzinfo:
+                candidates.append((stamp, data))
+        except (ValueError, TypeError, KeyError):
+            continue
+    return [max(candidates, key=lambda x: x[0])[1]] if candidates else []
 
 
 def main() -> int:
-    event = os.environ.get("UPDATE_EVENT", "workflow_dispatch")
-    mode = update_mode(event, os.environ.get("UPDATE_SCHEDULE", ""), os.environ.get("FULL_AUDIT", "false") == "true")
-    only_if_stale = os.environ.get("ONLY_IF_STALE", "false") == "true"
-    run = True
-    reason = "Planlagt kontrol eller manuelt valgt opdatering."
-    if should_check_freshness(event, mode, only_if_stale):
-        try:
-            run = not both_views_fresh(read_public_status(os.environ["PAGES_URL"]), datetime.now(timezone.utc))
-            reason = "Opdatering nødvendig." if run else "Begge visninger er opdateret inden for 20 minutter; ekstra hentning springes over."
-        except Exception as exc:
-            # En statusfejl må ikke blokere genopretning af en gammel hjemmeside.
-            reason = "Status kunne ikke bekræftes; opdaterer. " + type(exc).__name__
-    output = f"run={'true' if run else 'false'}\nmode={mode}\n"
+    if "MODE" not in os.environ and "UPDATE_EVENT" in os.environ:
+        # Under manuel upload kan 8.0.8's workflow nå at indlæse denne fil,
+        # før pages.yml udskiftes. Bevar den eksisterende Pages-udgivelse.
+        output = "run=false\nmode=fast\n"
+        if os.environ.get("GITHUB_OUTPUT"):
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as file:
+                file.write(output)
+        print("Opdateringen venter på den nye workflowfil til version 8.1.")
+        return 0
+    mode = os.environ.get("MODE", "fast")
+    force = os.environ.get("FORCE_UPDATE", "false") == "true"
+    view = os.environ.get("VIEW", "minister")
+    now = datetime.now(timezone.utc)
+    slot = update_slot(now)
+    run, retry = True, False
+    payload = None
+    try:
+        payload = read_public_status(os.environ["PAGES_URL"], view, now)
+        if mode == "fast" and not force:
+            run, retry = schedule_decision(payload, now, slot)
+        print("Opdatering nødvendig." if run else "Visningen er allerede udgivet for dette tidsrum.")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        # Statusfejl må ikke blokere genopretning.
+        print("Status kunne ikke bekræftes; opdaterer. " + type(exc).__name__)
+    failure = read_failed_attempt(os.environ.get("GITHUB_REPOSITORY", ""), view, now) if run else None
+    runner = choose_runner(latest_runner_status(payload, failure), now)
+    output = (
+        f"run={'true' if run else 'false'}\nrunner={runner}\n"
+        f"slot={slot.isoformat()}\nretry={'true' if retry else 'false'}\n"
+    )
     if os.environ.get("GITHUB_OUTPUT"):
-        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
-            stream.write(output)
-    print(reason)
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as file:
+            file.write(output)
     print(output, end="")
     return 0
 
