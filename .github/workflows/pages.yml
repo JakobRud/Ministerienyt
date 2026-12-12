@@ -110,12 +110,14 @@ jobs:
         run: python regression_tests.py -v
 
       - name: Generer hjemmeside, arkiv og kvalitetsdata
+        # Et fastlåst friskhedstjek skal give plads til næste kørsel.
+        timeout-minutes: ${{ needs.check.outputs.mode == 'fast' && 40 || 85 }}
         env:
           PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           CRAWL_MODE: ${{ needs.check.outputs.mode }}
         run: |
           set -euo pipefail
-          mkdir -p site
+          mkdir -p site/styrelsesnyt
           CRAWL_FLAG=""
           case "$CRAWL_MODE" in
             full) CRAWL_FLAG="--full-audit" ;;
@@ -138,9 +140,9 @@ jobs:
             --config site_config.json \
             --site-url "$PAGES_URL" \
             --feed-url "${PAGES_URL}feed.xml" \
-            $CRAWL_FLAG
+            $CRAWL_FLAG &
+          minister_pid=$!
 
-          mkdir -p site/styrelsesnyt
           python ministerier_nyheder.py \
             --sources agency_sources.json \
             --archive agency_archive.json \
@@ -157,7 +159,18 @@ jobs:
             --config agency_site_config.json \
             --site-url "${PAGES_URL}styrelsesnyt/" \
             --feed-url "${PAGES_URL}styrelsesnyt/feed.xml" \
-            $CRAWL_FLAG
+            $CRAWL_FLAG &
+          agency_pid=$!
+
+          # Begge visninger skal være færdige før arkiver gemmes og siden udgives.
+          minister_result=0
+          agency_result=0
+          wait "$minister_pid" || minister_result=$?
+          wait "$agency_pid" || agency_result=$?
+          if (( minister_result != 0 || agency_result != 0 )); then
+            echo "Bygning mislykkedes: Ministerienyt=$minister_result, Styrelsesnyt=$agency_result"
+            exit 1
+          fi
 
       - name: Gem arkiv og intern kvalitetsstatus i repositoryet
         run: |
