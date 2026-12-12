@@ -1,4 +1,4 @@
-const CACHE = 'ministerienyt-v8.1';
+const CACHE = 'ministerienyt-v8.1.1';
 const CACHE_PREFIX = 'ministerienyt-v';
 const ROOT = new URL(self.registration.scope).pathname;
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
