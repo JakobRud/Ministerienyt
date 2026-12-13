@@ -1,6 +1,80 @@
 {
-  "generated_at": "2026-12-12T23:43:49.975602+00:00",
+  "generated_at": "2026-12-13T00:14:13.201150+00:00",
   "threshold": 3,
-  "active_alerts": 0,
-  "alerts": []
+  "active_alerts": 8,
+  "alerts": [
+    {
+      "source": "Statsministeriet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/: HTTPSConnectionPool(host='stm.dk', port=443): Max retries exceeded with url: /presse/pressemeddelelser/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='stm.dk', port=443) at 0xff354ddeaf90>, 'Connection to stm.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Økonomi- og Indenrigsministeriet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://oem.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='oem.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='oem.dk', port=443) at 0xff354ddeb920>, 'Connection to oem.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Finansministeriet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://fm.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='fm.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fm.dk', port=443) at 0xff354ddd1b20>, 'Connection to fm.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Udlændinge- og Integrationsministeriet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://uim.dk/nyhedsarkiv: HTTPSConnectionPool(host='uim.dk', port=443): Max retries exceeded with url: /nyhedsarkiv (Caused by ConnectTimeoutError(<HTTPSConnection(host='uim.dk', port=443) at 0xff354db98b30>, 'Connection to uim.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Undervisningsministeriet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://uvm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='uvm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='uvm.dk', port=443) at 0xff354d919be0>, 'Connection to uvm.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Beskæftigelses- og Ligestillingsministeriet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0xff354da148c0>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate: Connect timeout: bm.dk blev allerede forsøgt i denne kildehentning."
+      ]
+    },
+    {
+      "source": "Ministeriet for Samfundssikkerhed og Beredskab",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: HTTPSConnectionPool(host='mssb.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='mssb.dk', port=443) at 0xff354d538e00>, 'Connection to mssb.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Regeringen.dk",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://regeringen.dk/aktuelt/nyheder/: HTTPSConnectionPool(host='regeringen.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='regeringen.dk', port=443) at 0xff354d664590>, 'Connection to regeringen.dk timed out. (connect timeout=12)'))"
+      ]
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "version": "8.1.1",
-  "updated_at": "2026-12-12T23:43:48.267383+00:00",
+  "updated_at": "2026-12-13T00:14:11.838039+00:00",
   "archive_start": "2026-01-01",
   "total_archive_items": 1190,
   "display_items_after_deduplication": 1158,
@@ -9,8 +9,8 @@
   "active_source_count": 22,
   "unreachable_sources": 8,
   "coverage_degraded": true,
-  "crawl_runner": "ubuntu-latest",
-  "crawl_slot": "2026-12-12T23:37:00+00:00",
+  "crawl_runner": "ubuntu-24.04-arm",
+  "crawl_slot": "2026-12-13T00:07:00+00:00",
   "crawl_slot_retry": false,
   "retired_source_count": 0,
   "unusually_silent_sources": 0,
@@ -41,9 +41,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.177,
+      "crawl_seconds": 29.118,
       "last_published_at": "2026-12-09T00:00:00+00:00",
-      "days_since_last_publication": 3,
+      "days_since_last_publication": 4,
       "median_publication_gap_days": 4.0,
       "silence_threshold_days": 12,
       "silence_warning": false,
@@ -53,7 +53,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/: HTTPSConnectionPool(host='stm.dk', port=443): Max retries exceeded with url: /presse/pressemeddelelser/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='stm.dk', port=443) at 0x727cc32a98b0>, 'Connection to stm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/: HTTPSConnectionPool(host='stm.dk', port=443): Max retries exceeded with url: /presse/pressemeddelelser/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='stm.dk', port=443) at 0xff354ddeaf90>, 'Connection to stm.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -61,7 +61,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     },
     {
@@ -90,9 +90,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.17,
+      "crawl_seconds": 29.38,
       "last_published_at": "2026-12-08T00:00:00+00:00",
-      "days_since_last_publication": 4,
+      "days_since_last_publication": 5,
       "median_publication_gap_days": 12.5,
       "silence_threshold_days": null,
       "silence_warning": false,
@@ -102,7 +102,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://oem.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='oem.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='oem.dk', port=443) at 0x727cc32cc380>, 'Connection to oem.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://oem.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='oem.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='oem.dk', port=443) at 0xff354ddeb920>, 'Connection to oem.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -110,7 +110,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     },
     {
@@ -137,9 +137,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 12.766,
+      "crawl_seconds": 13.25,
       "last_published_at": "2026-12-10T10:12:36.339000+00:00",
-      "days_since_last_publication": 2,
+      "days_since_last_publication": 3,
       "median_publication_gap_days": 3.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -157,8 +157,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Erhvervsministeriet",
@@ -184,9 +184,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.992,
+      "crawl_seconds": 7.797,
       "last_published_at": "2026-12-11T00:00:00+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 4.0,
       "silence_threshold_days": 12,
       "silence_warning": false,
@@ -205,8 +205,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Finansministeriet",
@@ -234,9 +234,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.155,
+      "crawl_seconds": 29.142,
       "last_published_at": "2026-12-11T00:00:00+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 7.0,
       "silence_threshold_days": 21,
       "silence_warning": false,
@@ -246,7 +246,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://fm.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='fm.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fm.dk', port=443) at 0x727cc328e8d0>, 'Connection to fm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://fm.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='fm.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fm.dk', port=443) at 0xff354ddd1b20>, 'Connection to fm.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -254,7 +254,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     },
     {
@@ -281,9 +281,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.606,
+      "crawl_seconds": 3.948,
       "last_published_at": "2026-12-09T10:30:00+00:00",
-      "days_since_last_publication": 3,
+      "days_since_last_publication": 4,
       "median_publication_gap_days": 2.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -301,8 +301,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
@@ -330,9 +330,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 50.999,
+      "crawl_seconds": 50.821,
       "last_published_at": "2026-12-10T00:00:00+00:00",
-      "days_since_last_publication": 2,
+      "days_since_last_publication": 3,
       "median_publication_gap_days": 5.0,
       "silence_threshold_days": 15,
       "silence_warning": false,
@@ -344,9 +344,9 @@
         "Via Ritzau API"
       ],
       "errors": [
-        "Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0x727cc2ecc5f0>, 'Connection to fudm.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0xff354d994d70>, 'Connection to fudm.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://fudm.dk/aktuelt/pressemeddelelser: Connect timeout: fudm.dk blev allerede forsøgt i denne kildehentning.",
-        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0x727cc28a38c0>, 'Connection to fudm.dk timed out. (connect timeout=12)'))"
+        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0xff354d3ccfe0>, 'Connection to fudm.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -354,8 +354,8 @@
       "recovery_outcome": "unresolved",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Klima-, Energi- og Forsyningsministeriet",
@@ -381,9 +381,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.312,
+      "crawl_seconds": 8.022,
       "last_published_at": "2026-12-09T00:00:00+00:00",
-      "days_since_last_publication": 3,
+      "days_since_last_publication": 4,
       "median_publication_gap_days": 3.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -403,8 +403,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "By-, Land- og Transportministeriet",
@@ -430,9 +430,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 9.535,
+      "crawl_seconds": 5.735,
       "last_published_at": "2026-12-10T19:00:00+00:00",
-      "days_since_last_publication": 2,
+      "days_since_last_publication": 3,
       "median_publication_gap_days": 2.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -450,8 +450,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Udlændinge- og Integrationsministeriet",
@@ -479,9 +479,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.068,
+      "crawl_seconds": 29.128,
       "last_published_at": "2026-12-03T00:00:00+00:00",
-      "days_since_last_publication": 9,
+      "days_since_last_publication": 10,
       "median_publication_gap_days": 4.5,
       "silence_threshold_days": 14,
       "silence_warning": false,
@@ -491,7 +491,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://uim.dk/nyhedsarkiv: HTTPSConnectionPool(host='uim.dk', port=443): Max retries exceeded with url: /nyhedsarkiv (Caused by ConnectTimeoutError(<HTTPSConnection(host='uim.dk', port=443) at 0x727cc2c14140>, 'Connection to uim.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://uim.dk/nyhedsarkiv: HTTPSConnectionPool(host='uim.dk', port=443): Max retries exceeded with url: /nyhedsarkiv (Caused by ConnectTimeoutError(<HTTPSConnection(host='uim.dk', port=443) at 0xff354db98b30>, 'Connection to uim.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -499,7 +499,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     },
     {
@@ -528,9 +528,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.249,
+      "crawl_seconds": 29.395,
       "last_published_at": "2026-12-10T00:00:00+00:00",
-      "days_since_last_publication": 2,
+      "days_since_last_publication": 3,
       "median_publication_gap_days": 1.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -540,7 +540,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://uvm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='uvm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='uvm.dk', port=443) at 0x727cc2de8710>, 'Connection to uvm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://uvm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='uvm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='uvm.dk', port=443) at 0xff354d919be0>, 'Connection to uvm.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -548,7 +548,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     },
     {
@@ -577,9 +577,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.096,
+      "crawl_seconds": 29.141,
       "last_published_at": "2026-12-11T00:00:00+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -589,7 +589,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0x727cc2de9610>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0xff354da148c0>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate: Connect timeout: bm.dk blev allerede forsøgt i denne kildehentning."
       ],
       "recovery_errors": null,
@@ -598,7 +598,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     },
     {
@@ -625,9 +625,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.38,
+      "crawl_seconds": 3.041,
       "last_published_at": "2026-12-10T00:00:00+00:00",
-      "days_since_last_publication": 2,
+      "days_since_last_publication": 3,
       "median_publication_gap_days": 6.0,
       "silence_threshold_days": 18,
       "silence_warning": false,
@@ -645,8 +645,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Skatte- og Vækstministeriet",
@@ -672,9 +672,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.274,
+      "crawl_seconds": 3.156,
       "last_published_at": "2026-12-11T00:00:00+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 2.5,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -692,8 +692,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Sundheds- og Kirkeministeriet",
@@ -719,9 +719,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.583,
+      "crawl_seconds": 10.381,
       "last_published_at": "2026-12-11T00:00:00+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -741,8 +741,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Ministeriet for Natur og Dyrevelfærd",
@@ -768,9 +768,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.705,
+      "crawl_seconds": 3.658,
       "last_published_at": "2026-12-04T05:00:00+00:00",
-      "days_since_last_publication": 8,
+      "days_since_last_publication": 9,
       "median_publication_gap_days": 3.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -789,8 +789,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Kulturministeriet",
@@ -816,9 +816,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 8.82,
+      "crawl_seconds": 8.756,
       "last_published_at": "2026-12-11T00:00:00+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 2.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -836,8 +836,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Ministeriet for Samfundssikkerhed og Beredskab",
@@ -865,9 +865,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.335,
+      "crawl_seconds": 29.385,
       "last_published_at": "2026-12-11T00:00:00+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 2.5,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -877,7 +877,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: HTTPSConnectionPool(host='mssb.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='mssb.dk', port=443) at 0x727cc28a1700>, 'Connection to mssb.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: HTTPSConnectionPool(host='mssb.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='mssb.dk', port=443) at 0xff354d538e00>, 'Connection to mssb.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -885,7 +885,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     },
     {
@@ -912,9 +912,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.868,
+      "crawl_seconds": 3.536,
       "last_published_at": "2026-12-11T07:45:56+00:00",
-      "days_since_last_publication": 1,
+      "days_since_last_publication": 2,
       "median_publication_gap_days": 2.5,
       "silence_threshold_days": 10,
       "silence_warning": false,
@@ -933,8 +933,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Socialministeriet",
@@ -962,9 +962,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 13.097,
+      "crawl_seconds": 13.331,
       "last_published_at": "2026-12-10T16:58:00.714000+00:00",
-      "days_since_last_publication": 2,
+      "days_since_last_publication": 3,
       "median_publication_gap_days": 5.0,
       "silence_threshold_days": 15,
       "silence_warning": false,
@@ -976,7 +976,7 @@
         "Via Ritzau API"
       ],
       "errors": [
-        "Liste kunne ikke hentes: https://www.sm.dk/nyheder: HTTPSConnectionPool(host='www.sm.dk', port=443): Max retries exceeded with url: /nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sm.dk', port=443) at 0x727cc2a3d1c0>, 'Connection to www.sm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.sm.dk/nyheder: HTTPSConnectionPool(host='www.sm.dk', port=443): Max retries exceeded with url: /nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sm.dk', port=443) at 0xff354d74ab40>, 'Connection to www.sm.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -984,8 +984,8 @@
       "recovery_outcome": "",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Miljøministeriet",
@@ -1013,23 +1013,23 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 27.09,
+      "crawl_seconds": 28.151,
       "last_published_at": "2026-12-10T13:39:49.115000+00:00",
-      "days_since_last_publication": 2,
-      "median_publication_gap_days": 3.0,
+      "days_since_last_publication": 3,
+      "median_publication_gap_days": 2.5,
       "silence_threshold_days": 10,
       "silence_warning": false,
       "expected_candidate_count": 103.8,
       "candidate_volume_ratio": 0.52,
-      "expected_articles_30_days": 9.3,
+      "expected_articles_30_days": 9.0,
       "quality_flags": [],
       "methods": [
         "Via Ritzau API"
       ],
       "errors": [
-        "Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x727cc28a3890>, 'Connection to mim.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0xff354d3cf860>, 'Connection to mim.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://mim.dk/nyheder: Connect timeout: mim.dk blev allerede forsøgt i denne kildehentning.",
-        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x727cc2b582f0>, 'Connection to mim.dk timed out. (connect timeout=12)'))"
+        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0xff354d58f110>, 'Connection to mim.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -1037,8 +1037,8 @@
       "recovery_outcome": "unresolved",
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
-      "last_successful_at": "2026-12-12T23:43:48.267383+00:00"
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
+      "last_successful_at": "2026-12-13T00:14:11.838039+00:00"
     },
     {
       "name": "Regeringen.dk",
@@ -1066,9 +1066,9 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.071,
+      "crawl_seconds": 29.187,
       "last_published_at": "2026-10-09T00:00:00+00:00",
-      "days_since_last_publication": 64,
+      "days_since_last_publication": 65,
       "median_publication_gap_days": null,
       "silence_threshold_days": null,
       "silence_warning": false,
@@ -1078,7 +1078,7 @@
       "quality_flags": [],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://regeringen.dk/aktuelt/nyheder/: HTTPSConnectionPool(host='regeringen.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='regeringen.dk', port=443) at 0x727cc2b9c410>, 'Connection to regeringen.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://regeringen.dk/aktuelt/nyheder/: HTTPSConnectionPool(host='regeringen.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='regeringen.dk', port=443) at 0xff354d664590>, 'Connection to regeringen.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -1086,7 +1086,7 @@
       "recovery_outcome": "",
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-12T23:43:48.267383+00:00",
+      "last_checked_at": "2026-12-13T00:14:11.838039+00:00",
       "last_successful_at": "2026-12-12T22:39:15.314564+00:00"
     }
   ]
