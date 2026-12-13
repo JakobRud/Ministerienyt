@@ -1,8 +1,8 @@
 {
   "version": "8.1.1",
-  "generated_at": "2026-12-13T00:14:13.199102+00:00",
+  "generated_at": "2026-12-13T00:43:45.841057+00:00",
   "note": "Intern kvalitetsrapport fra seneste crawl. Filen publiceres ikke via GitHub Pages.",
-  "runtime_seconds": 401.42,
+  "runtime_seconds": 382.722,
   "archive_items": 1190,
   "display_items_after_deduplication": 1158,
   "duplicates_merged": 32,
@@ -34,7 +34,7 @@
       "expected_candidate_count": 53.0,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.118,
+      "crawl_seconds": 29.104,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -63,7 +63,7 @@
       "archive_items": 54,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/: HTTPSConnectionPool(host='stm.dk', port=443): Max retries exceeded with url: /presse/pressemeddelelser/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='stm.dk', port=443) at 0xff354ddeaf90>, 'Connection to stm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/: HTTPSConnectionPool(host='stm.dk', port=443): Max retries exceeded with url: /presse/pressemeddelelser/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='stm.dk', port=443) at 0x7be88bea7440>, 'Connection to stm.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Statsministeren besøger de danske styrker i Letland",
@@ -88,7 +88,7 @@
       "expected_candidate_count": 86.9,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.38,
+      "crawl_seconds": 29.236,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -125,7 +125,7 @@
       "archive_items": 22,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://oem.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='oem.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='oem.dk', port=443) at 0xff354ddeb920>, 'Connection to oem.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://oem.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='oem.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='oem.dk', port=443) at 0x7be88becc350>, 'Connection to oem.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Kommunernes skatter for 2027",
@@ -148,7 +148,7 @@
       "expected_candidate_count": 80.7,
       "candidate_volume_ratio": 1.041,
       "candidate_volume_warning": false,
-      "crawl_seconds": 13.25,
+      "crawl_seconds": 12.907,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 84,
@@ -200,7 +200,7 @@
       "expected_candidate_count": 44.7,
       "candidate_volume_ratio": 0.671,
       "candidate_volume_warning": false,
-      "crawl_seconds": 7.797,
+      "crawl_seconds": 2.896,
       "listing_pages": 4,
       "sitemap_files": 0,
       "article_candidates": 30,
@@ -255,7 +255,7 @@
       "expected_candidate_count": 327.1,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.142,
+      "crawl_seconds": 29.171,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -284,7 +284,7 @@
       "archive_items": 35,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://fm.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='fm.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fm.dk', port=443) at 0xff354ddd1b20>, 'Connection to fm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://fm.dk/nyheder/nyhedsarkiv/: HTTPSConnectionPool(host='fm.dk', port=443): Max retries exceeded with url: /nyheder/nyhedsarkiv/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fm.dk', port=443) at 0x7be88bd35f10>, 'Connection to fm.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Statens finansieringsbehov i 2026 og 2027",
@@ -307,7 +307,7 @@
       "expected_candidate_count": 826.6,
       "candidate_volume_ratio": 0.042,
       "candidate_volume_warning": false,
-      "crawl_seconds": 3.948,
+      "crawl_seconds": 4.454,
       "listing_pages": 4,
       "sitemap_files": 0,
       "article_candidates": 35,
@@ -365,7 +365,7 @@
       "expected_candidate_count": 450.6,
       "candidate_volume_ratio": 0.064,
       "candidate_volume_warning": false,
-      "crawl_seconds": 50.821,
+      "crawl_seconds": 50.856,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 29,
@@ -411,9 +411,9 @@
         "Via Ritzau API"
       ],
       "errors": [
-        "Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0xff354d994d70>, 'Connection to fudm.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0x7be88bac9070>, 'Connection to fudm.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://fudm.dk/aktuelt/pressemeddelelser: Connect timeout: fudm.dk blev allerede forsøgt i denne kildehentning.",
-        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0xff354d3ccfe0>, 'Connection to fudm.dk timed out. (connect timeout=12)'))"
+        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='fudm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='fudm.dk', port=443) at 0x7be88b72d4c0>, 'Connection to fudm.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Invitation: H.M. Dronning Mary og Christina Egelund uddeler millionhæder til forskning i iskernens hemmelighed og ny kræftbehandling",
@@ -436,7 +436,7 @@
       "expected_candidate_count": 53.5,
       "candidate_volume_ratio": 0.561,
       "candidate_volume_warning": false,
-      "crawl_seconds": 8.022,
+      "crawl_seconds": 3.762,
       "listing_pages": 4,
       "sitemap_files": 0,
       "article_candidates": 30,
@@ -494,7 +494,7 @@
       "expected_candidate_count": 34.4,
       "candidate_volume_ratio": 1.628,
       "candidate_volume_warning": false,
-      "crawl_seconds": 5.735,
+      "crawl_seconds": 4.467,
       "listing_pages": 1,
       "sitemap_files": 1,
       "article_candidates": 56,
@@ -548,7 +548,7 @@
       "expected_candidate_count": 686.2,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.128,
+      "crawl_seconds": 29.146,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -585,7 +585,7 @@
       "archive_items": 53,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://uim.dk/nyhedsarkiv: HTTPSConnectionPool(host='uim.dk', port=443): Max retries exceeded with url: /nyhedsarkiv (Caused by ConnectTimeoutError(<HTTPSConnection(host='uim.dk', port=443) at 0xff354db98b30>, 'Connection to uim.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://uim.dk/nyhedsarkiv: HTTPSConnectionPool(host='uim.dk', port=443): Max retries exceeded with url: /nyhedsarkiv (Caused by ConnectTimeoutError(<HTTPSConnection(host='uim.dk', port=443) at 0x7be88b819be0>, 'Connection to uim.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Bødskov vil stramme EU’s visumregler: Russere skal ikke holde ferie i Europa, mens deres landsmænd slår ihjel i Ukraine",
@@ -610,7 +610,7 @@
       "expected_candidate_count": 110.9,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.395,
+      "crawl_seconds": 29.374,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -639,7 +639,7 @@
       "archive_items": 105,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://uvm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='uvm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='uvm.dk', port=443) at 0xff354d919be0>, 'Connection to uvm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://uvm.dk/aktuelt/nyheder: HTTPSConnectionPool(host='uvm.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='uvm.dk', port=443) at 0x7be88b81bd70>, 'Connection to uvm.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Sådan bliver Danmarks nye gymnasieuddannelse epx",
@@ -664,7 +664,7 @@
       "expected_candidate_count": 10.0,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.141,
+      "crawl_seconds": 29.158,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -693,7 +693,7 @@
       "archive_items": 48,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0xff354da148c0>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0x7be88b9e49e0>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate: Connect timeout: bm.dk blev allerede forsøgt i denne kildehentning."
       ],
       "latest_article": {
@@ -717,7 +717,7 @@
       "expected_candidate_count": 55.6,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 3.041,
+      "crawl_seconds": 2.485,
       "listing_pages": 1,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -773,7 +773,7 @@
       "expected_candidate_count": 725.3,
       "candidate_volume_ratio": 0.276,
       "candidate_volume_warning": false,
-      "crawl_seconds": 3.156,
+      "crawl_seconds": 2.422,
       "listing_pages": 2,
       "sitemap_files": 0,
       "article_candidates": 200,
@@ -833,7 +833,7 @@
       "expected_candidate_count": 89.8,
       "candidate_volume_ratio": 0.334,
       "candidate_volume_warning": false,
-      "crawl_seconds": 10.381,
+      "crawl_seconds": 5.594,
       "listing_pages": 5,
       "sitemap_files": 0,
       "article_candidates": 30,
@@ -906,7 +906,7 @@
       "expected_candidate_count": 52.9,
       "candidate_volume_ratio": 0.284,
       "candidate_volume_warning": false,
-      "crawl_seconds": 3.658,
+      "crawl_seconds": 1.912,
       "listing_pages": 2,
       "sitemap_files": 0,
       "article_candidates": 15,
@@ -967,7 +967,7 @@
       "expected_candidate_count": 50.0,
       "candidate_volume_ratio": 0.6,
       "candidate_volume_warning": false,
-      "crawl_seconds": 8.756,
+      "crawl_seconds": 8.581,
       "listing_pages": 4,
       "sitemap_files": 0,
       "article_candidates": 30,
@@ -1021,7 +1021,7 @@
       "expected_candidate_count": 41.8,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.385,
+      "crawl_seconds": 29.267,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -1065,7 +1065,7 @@
       "archive_items": 46,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: HTTPSConnectionPool(host='mssb.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='mssb.dk', port=443) at 0xff354d538e00>, 'Connection to mssb.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: HTTPSConnectionPool(host='mssb.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='mssb.dk', port=443) at 0x7be88b22ea80>, 'Connection to mssb.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Lisbeth Bech-Nielsen: Tiden kalder på styrket nordisk samarbejde",
@@ -1088,7 +1088,7 @@
       "expected_candidate_count": 66.5,
       "candidate_volume_ratio": 0.301,
       "candidate_volume_warning": false,
-      "crawl_seconds": 3.536,
+      "crawl_seconds": 2.808,
       "listing_pages": 4,
       "sitemap_files": 0,
       "article_candidates": 20,
@@ -1143,7 +1143,7 @@
       "expected_candidate_count": 29.6,
       "candidate_volume_ratio": 1.182,
       "candidate_volume_warning": false,
-      "crawl_seconds": 13.331,
+      "crawl_seconds": 13.255,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 35,
@@ -1182,7 +1182,7 @@
         "Via Ritzau API"
       ],
       "errors": [
-        "Liste kunne ikke hentes: https://www.sm.dk/nyheder: HTTPSConnectionPool(host='www.sm.dk', port=443): Max retries exceeded with url: /nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sm.dk', port=443) at 0xff354d74ab40>, 'Connection to www.sm.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.sm.dk/nyheder: HTTPSConnectionPool(host='www.sm.dk', port=443): Max retries exceeded with url: /nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sm.dk', port=443) at 0x7be88b534950>, 'Connection to www.sm.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Ny aftale skal give lettere adgang til hjælpemidler",
@@ -1207,7 +1207,7 @@
       "expected_candidate_count": 103.8,
       "candidate_volume_ratio": 0.52,
       "candidate_volume_warning": false,
-      "crawl_seconds": 28.151,
+      "crawl_seconds": 27.824,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 54,
@@ -1238,9 +1238,9 @@
         "Via Ritzau API"
       ],
       "errors": [
-        "Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0xff354d3cf860>, 'Connection to mim.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7be88b535010>, 'Connection to mim.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://mim.dk/nyheder: Connect timeout: mim.dk blev allerede forsøgt i denne kildehentning.",
-        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0xff354d58f110>, 'Connection to mim.dk timed out. (connect timeout=12)'))"
+        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7be88b5f6990>, 'Connection to mim.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Færre fisk i havet: Nu skal 70 mio. kroner hjælpe fiskere med at trække sig fra erhvervet",
@@ -1265,7 +1265,7 @@
       "expected_candidate_count": 20.8,
       "candidate_volume_ratio": 0.0,
       "candidate_volume_warning": false,
-      "crawl_seconds": 29.187,
+      "crawl_seconds": 29.064,
       "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
@@ -1294,7 +1294,7 @@
       "archive_items": 21,
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://regeringen.dk/aktuelt/nyheder/: HTTPSConnectionPool(host='regeringen.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='regeringen.dk', port=443) at 0xff354d664590>, 'Connection to regeringen.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://regeringen.dk/aktuelt/nyheder/: HTTPSConnectionPool(host='regeringen.dk', port=443): Max retries exceeded with url: /aktuelt/nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='regeringen.dk', port=443) at 0x7be88b6044a0>, 'Connection to regeringen.dk timed out. (connect timeout=12)'))"
       ],
       "latest_article": {
         "title": "Finanslovforslag med fokus på tryghed og sikkerhed, løft af velfærden og grøn omstilling",
