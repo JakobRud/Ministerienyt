@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-14T10:47:22.079036+00:00",
+  "generated_at": "2026-12-14T11:12:33.856971+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 496,
+  "total_rejected": 495,
   "summary_by_reason": {
     "before_archive_start": 479,
-    "missing_safe_publication_date": 4,
-    "source_filter_mismatch": 13
+    "missing_safe_publication_date": 2,
+    "source_filter_mismatch": 14
   },
   "rejected": [
     {
@@ -4733,30 +4733,12 @@
       "detail": ""
     },
     {
-      "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "Ny ordning gør det muligt at ansætte udenlandsk arbejdskraft til en lavere beløbsgrænse",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Overenskomstordning-lancering",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
-      "detail": ""
-    },
-    {
       "source": "Tilsynet med Efterretningstjenesterne",
       "title": "Job hos TET",
       "url": "https://tet.dk/job/",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
-      "detail": ""
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Ny ordning gør det muligt at ansætte udenlandsk arbejdskraft til en lavere beløbsgrænse",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Overenskomstordning-lancering",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
       "detail": ""
     },
     {
@@ -4878,6 +4860,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "Ny ordning gør det muligt at ansætte udenlandsk arbejdskraft til en lavere beløbsgrænse",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Overenskomstordning-lancering",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2026-12-14T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
