@@ -51,9 +51,9 @@ from dateutil import parser as date_parser
 from defusedxml import ElementTree as SafeET
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from update_gate import ALTERNATE_RUNNER, PRIMARY_RUNNER, broad_failure
+from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "8.1.1"
+APP_VERSION = "8.2"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -308,6 +308,9 @@ class SourceStatus:
     sitemap_scan_performed: bool = False
     self_test: str = "unknown"
     public_warning: bool | None = None
+    issue_since: str = ""
+    issue_slots: int = 0
+    last_good: str = ""
     self_test_notes: list[str] | None = None
     date_pattern_warning: str = ""
     redirects: list[str] | None = None
@@ -1522,6 +1525,18 @@ def listing_description(node, target: str, base_url: str, title: str) -> str:
 
 
 def listing_fields(anchor, target: str, base_url: str, source: dict) -> tuple[str, str, datetime | None, int]:
+    if normalize_host(urlparse(target).netloc) == "dst.dk" and re.fullmatch(r"/nyt/\d+/?", urlparse(target).path):
+        # Perioden i rubrik og manchet er ofte IKKE udgivelsesdatoen.
+        # Brug udelukkende den tilhørende udgivelsesrækkes datofelt.
+        row = anchor.find_parent(class_="release-row")
+        field = row.select_one(".rel-type-date") if row else None
+        match = re.fullmatch(r"Nyt fra Danmarks Statistik\s*/\s*(\d{1,2}\.\d{1,2}\.20\d{2})",
+                             clean_text(field.get_text(" ", strip=True))) if field else None
+        published = parse_date(match.group(1)) if match else None
+        if published:
+            lead = row.select_one(".flash-text")
+            return (clean_text(anchor.get_text(" ", strip=True)),
+                    clean_text(lead.get_text(" ", strip=True)) if lead else "", published, 3)
     node = listing_context_node(anchor, target, base_url, source)
     title = heading_title_in_node(node, target, base_url)
     priority = 3 if title else 1
@@ -2169,6 +2184,7 @@ def crawl_listing_pages(
 
         for listing_soup, follow_pagination, method in listing_soups:
             page_dates: list[datetime] = []
+            undated_dst = False
             configured_selectors = source.get("article_link_selectors", [])
             if isinstance(configured_selectors, str):
                 configured_selectors = [configured_selectors]
@@ -2194,6 +2210,8 @@ def crawl_listing_pages(
                     title, context, published, title_priority = listing_fields(
                         anchor, target, final_url, source
                     )
+                    if source.get("name") == "Danmarks Statistik" and not published:
+                        undated_dst = True
                     if source.get("require_listing_date") and not published:
                         continue
                     candidate = Candidate(
@@ -2218,6 +2236,7 @@ def crawl_listing_pages(
                 follow_pagination
                 and source.get("stop_pagination_before_archive_start")
                 and page_dates
+                and not undated_dst
                 and max(page_dates) < ARCHIVE_START
             ):
                 archive_cutoff_reached = True
@@ -3831,7 +3850,7 @@ def collect_source(
         ritzau_items, ritzau_ok = collect_ritzau_items(session, source, known_urls, status)
         ritzau_candidate_count = status.article_candidates - verified_candidate_count
         if ritzau_ok and ritzau_candidate_count:
-            status.public_site_warning = "Kildens webarkiv kunne ikke hentes. Officielle pressemeddelelser hentes via Via Ritzau; øvrige nyheder kan mangle."
+            status.public_site_warning = "Kildens webarkiv kunne ikke hentes. Officielle pressemeddelelser hentes via Ritzau; øvrige nyheder kan mangle."
         elif ritzau_ok:
             status.methods.remove("Via Ritzau API")
             append_error(status, "Via Ritzau-reserven indeholdt ingen aktuelle kandidater.")
@@ -3962,8 +3981,8 @@ def evaluate_source_public_warning(status: SourceStatus, previous_state: dict | 
     previous_failures = int(previous_state.get("consecutive_failures", 0) or 0)
     if status.self_test == "fail" and not source_crawl_ok(status) and previous_failures == 0:
         # En enkelt timeout er normalt et kortvarigt netværksproblem. Arkivet
-        # bevares, og fejlen står fortsat i health/diagnostics. Hvis næste
-        # kørsel også fejler, bliver bemærkningen synlig.
+        # bevares, og fejlen står fortsat i health/diagnostics. Den endelige
+        # vurdering af varighed sker efter genforsøg i publication_policy.
         status.public_warning = False
         return
 
@@ -3994,7 +4013,7 @@ def evaluate_source_public_warning(status: SourceStatus, previous_state: dict | 
         if not repeated_empty_result:
             # Et enkelt tomt, men teknisk gyldigt API-svar kan være en kortvarig
             # backendfejl. Det bliver i diagnostikken og bliver først offentligt,
-            # hvis samme afvigelse gentager sig i næste kørsel.
+            # hvis den fortsætter længe nok på tværs af opdateringer.
             status.public_warning = False
 
 
@@ -4061,11 +4080,66 @@ def needs_partial_recovery(status: SourceStatus) -> bool:
 
 
 def public_source_notes(status: SourceStatus) -> list[str]:
+    if not source_crawl_ok(status):
+        return ["Opdateringen er forsinket. Tidligere nyheder er bevaret."]
+    if status.public_site_warning:
+        return [status.public_site_warning]
+    if status.unexpected_redirects:
+        return ["Kilden har ændret adresse. Kontrollér artiklerne hos udgiveren."]
     partial_note = "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
     if needs_partial_recovery(status) and status.self_test_notes == [partial_note]:
         checked = "Automatisk genkontrol er udført; næste opdatering prøver igen." if status.recovery_outcome else "Siden prøver automatisk igen."
         return ["En af kildens indgange har forbindelsesproblemer. Nyheder hentes fortsat, og arkivet bevares. " + checked]
-    return [*(status.self_test_notes or []), *(status.errors or [])]
+    if status.self_test_notes and not status.errors:
+        return list(status.self_test_notes)
+    if not status.article_candidates:
+        return ["Kilden svarer, men der kunne ikke findes artikler. Arkivet er bevaret."]
+    return ["Nogle nyheder kan mangle. Vi prøver automatisk igen."]
+
+
+def connection_timeout(status: SourceStatus) -> bool:
+    return not source_crawl_ok(status) and any(
+        "connecttimeout" in msg.casefold() or "connect timeout" in msg.casefold()
+        for msg in status.errors or []
+    )
+
+
+def publication_policy(statuses: list[SourceStatus], previous: dict,
+                       now: datetime, slot: str) -> None:
+    """Efter alle genforsøg: én hændelse pr. tidsrum, teknik i diagnostikken."""
+    for row in statuses:
+        old = previous.get(row.name, {})
+        row.last_good = old.get("last_success_at") or ""
+        if row.retired_from:
+            continue
+        failed = not source_crawl_ok(row)
+        issue = failed or row.unexpected_redirects or row.public_site_warning or source_has_public_warning(row) or (
+            row.self_test == "warn" and not row.article_candidates
+        )
+        if not issue:
+            row.issue_since, row.issue_slots = "", 0
+            continue
+        # En reserve med normal dækning tæller ikke som en fejl.
+        same_slot = bool(slot and slot == old.get("issue_slot"))
+        row.issue_slots = int(old.get("issue_slots") or 0) + (0 if same_slot else 1)
+        row.issue_since = old.get("issue_since") or now.isoformat()
+        try:
+            since = datetime.fromisoformat(row.issue_since)
+            elapsed = now - since
+        except (ValueError, TypeError):
+            row.issue_since, elapsed = now.isoformat(), timedelta()
+        # Ved opgradering: bevar tidligere dokumenterede, langvarige udfald.
+        if failed and not old.get("issue_since") and int(old.get("consecutive_failures") or 0) >= 3 and row.last_good:
+            try:
+                last_good = datetime.fromisoformat(row.last_good)
+                if now - last_good >= timedelta(hours=2):
+                    row.issue_since = row.last_good
+                    row.issue_slots = max(row.issue_slots, 4)
+                    elapsed = now - last_good
+            except (TypeError, ValueError):
+                pass
+        serious = bool(row.unexpected_redirects)
+        row.public_warning = serious or (row.issue_slots >= 3 and elapsed >= timedelta(hours=2))
 
 
 def collect_fresh_items(
@@ -4086,6 +4160,7 @@ def collect_fresh_items(
     max_attempts = cfg_int("source_retry_attempts", DEFAULT_SOURCE_RETRY_ATTEMPTS, 1, 4)
     wait_seconds = cfg_int("source_retry_wait_seconds", DEFAULT_SOURCE_RETRY_WAIT_SECONDS, 0, 30)
 
+    timed_out_hosts: set[str] = set()
     for index, source in enumerate(sources, start=1):
         if source_is_retired(source):
             statuses.append(SourceStatus(
@@ -4138,6 +4213,14 @@ def collect_fresh_items(
             if source_fast and any(is_rate_limit_error(error) for error in status.errors or []):
                 # Vent til næste planlagte kørsel, hvis kilden beder os om at sænke farten.
                 break
+            if source_fast and connection_timeout(status):
+                host = urlparse(source.get("home_url") or status.home_url or "").hostname
+                if host:
+                    timed_out_hosts.add(host)
+                if len(timed_out_hosts) >= 3:
+                    # Fortsæt med alle kilder. Undgå ventetid på identiske
+                    # genforsøg fra samme net ved et samtidigt udfald.
+                    break
             first_errors.extend(status.errors or [])
             if attempt < max_attempts:
                 print(f"  -> {'tomt resultat' if retry_empty else 'teknisk fejl'}; prøver igen ({attempt + 1}/{max_attempts}) ...", file=sys.stderr)
@@ -4773,6 +4856,9 @@ def update_source_state(previous_payload: dict, statuses: list[SourceStatus]) ->
         row = dict(old) if isinstance(old, dict) else {}
         row.update({
             "consecutive_failures": consecutive,
+            "issue_since": status.issue_since,
+            "issue_slots": status.issue_slots,
+            "issue_slot": os.getenv("MINISTERIENYT_SLOT", "") if status.issue_since else "",
             "last_attempt_at": now,
             "last_self_test": status.self_test,
             "last_candidate_count": status.article_candidates,
@@ -4952,8 +5038,8 @@ def build_rss(
         article_type = infer_article_type(item, source_lookup.get(item.source))
         if article_type:
             ET.SubElement(node, "category").text = article_type
-        source_node = ET.SubElement(node, "source", {"url": item.url})
-        source_node.text = source_name
+        # RSS-kilde kræver selve originalfeedets URL. Kilden står allerede
+        # i titel og kategori; det offentlige artikellink hører kun til i link.
         description = item.description
         if entry.also:
             extras = ", ".join(presented_source_name(other, source_lookup) for other in entry.also)
@@ -5087,7 +5173,7 @@ def render_display_card(payload: dict) -> str:
   <div class="meta"><span class="source-name">{esc(str(payload.get('source', '')))}</span>{type_html}<time datetime="{esc(str(payload.get('published', '')))}">{esc(str(payload.get('date', '')))}</time><span class="new-badge">Ny siden sidst</span></div>
   <h2><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h2>
   {f'<p>{esc(description)}</p>' if description else ''}
-  <div class="card-footer"><div class="card-actions"><a class="more" href="{esc(url)}" target="_blank" rel="noopener noreferrer">Læs hos kilden &nearr;</a><button class="copy-link" type="button" data-copy-url="{esc(url)}" aria-label="Kopiér link til {esc(title)}">Kopiér link</button></div>{also_html}</div>
+  <div class="card-footer"><div class="card-actions"><a class="more" href="{esc(url)}" target="_blank" rel="noopener noreferrer">Læs hos kilden</a><button class="copy-link" type="button" data-copy-url="{esc(url)}" aria-label="Kopiér link til {esc(title)}">Kopiér link</button></div>{also_html}</div>
 </article>'''
 
 
@@ -5193,7 +5279,27 @@ def build_html(
             extra_type = infer_article_type(extra, source_lookup.get(extra.source)) or "Nyhed"
             content_types_by_source.setdefault(extra_source, set()).add(extra_type)
     updated = updated_at or datetime.now(timezone.utc)
-    quality_warning_count = sum(1 for status in statuses if source_has_public_warning(status))
+    broad = broad_failure(failed_count, active_count)
+    # En reserve på samme netværksudfald hører under fællesbeskeden.
+    partial_network = {
+        row.name for row in statuses if broad and source_crawl_ok(row) and row.issue_since
+        and not row.unexpected_redirects and row.errors
+        and any("connecttimeout" in e.casefold() or "connect timeout" in e.casefold() for e in row.errors)
+    }
+    quality_warning_count = sum(1 for status in statuses if source_has_public_warning(status)
+                                and (not broad or source_crawl_ok(status)) and status.name not in partial_network)
+    incident_html = ""
+    if broad:
+        reserve_text = ""
+        if partial_network:
+            reserve_text = ("Én anden kilde er delvist hentet. " if len(partial_network) == 1
+                            else f"Yderligere {len(partial_network)} kilder er delvist hentet. ")
+        incident_html = (
+            '<p class="coverage-notice"><strong>Delvis dækning.</strong> '
+            f'{failed_count} af {active_count} kilder kunne ikke hentes. '
+            f'{reserve_text}Nyheder fra disse kilder kan være forsinkede. Arkivet er bevaret, '
+            'og kilderne prøves igen automatisk.</p>'
+        )
 
     entries = sorted(entries, key=lambda entry: entry.primary.published, reverse=True)
     archive_shards = archive_shards or []
@@ -5225,8 +5331,21 @@ def build_html(
         quality_warning = bool(status and source_has_public_warning(status))
         if status and status.retired_from:
             state = '<span>Arkiv</span>'
+        elif not crawl_ok and (broad or not quality_warning):
+            label = "Afventer" if broad or not status or not status.last_good else "Gemt"
+            if status and status.last_good:
+                try:
+                    label += " · " + datetime.fromisoformat(status.last_good).astimezone(
+                        ZoneInfo("Europe/Copenhagen")).strftime("%d.%m. %H:%M")
+                except ValueError:
+                    pass
+            state = f'<span class="source-pending">{esc(label)}</span>'
+            quality_warning = False
+        elif name in partial_network:
+            state = '<span class="source-pending">Delvist hentet</span>'
+            quality_warning = False
         elif quality_warning and not crawl_ok:
-            state = '<span class="source-warn">Tjek</span>'
+            state = '<span class="source-warn">Forsinket</span>'
         elif quality_warning:
             state = '<span class="source-warn">Bemærkning</span>'
         else:
@@ -5239,7 +5358,7 @@ def build_html(
         notes = list(dict.fromkeys(clean_text(note) for note in notes if clean_text(note)))
         note_html = f'<span class="source-note">{esc(" ".join(notes))}</span>' if notes else '<span class="source-note-empty" aria-hidden="true">–</span>'
         parent_cell = (
-            f'<td>{esc(clean_text(str(source.get("responsible_ministry", ""))))}</td>'
+            f'<td data-label="Tilhørsforhold">{esc(clean_text(str(source.get("responsible_ministry", ""))))}</td>'
             if agency_mode else ""
         )
         observed_types = content_types_by_source.get(name, set())
@@ -5247,15 +5366,19 @@ def build_html(
             observed_types = {clean_text(str(source.get("default_article_type", "Nyhed"))) or "Nyhed"}
         content_profile = ", ".join(sorted(observed_types, key=str.casefold))
         source_rows.append(
-            f'''<tr><td><a href="{esc(source.get('home_url', source['start_urls'][0]))}" target="_blank" rel="noopener noreferrer">{esc(name)}</a></td>{parent_cell}<td>{esc(content_profile)}</td><td>{raw_counts.get(name, 0)}</td><td>{state}</td><td>{esc(methods)}</td><td>{note_html}</td></tr>'''
+            f'''<tr><td><a href="{esc(source.get('home_url', source['start_urls'][0]))}" target="_blank" rel="noopener noreferrer">{esc(name)}</a></td>{parent_cell}<td data-label="Indhold">{esc(content_profile)}</td><td data-label="Artikler">{raw_counts.get(name, 0)}</td><td data-label="Status">{state}</td><td data-label="Fundet via">{esc(methods)}</td><td data-label="Bemærkning">{note_html}</td></tr>'''
         )
 
     source_warning_label = ""
     if quality_warning_count:
         warning_word = "bemærkning" if quality_warning_count == 1 else "bemærkninger"
         source_warning_label = f" · {quality_warning_count} {warning_word}"
-    if broad_failure(failed_count, active_count):
-        source_warning_label += f" · {failed_count} af {active_count} kilder kunne ikke hentes"
+    if broad:
+        source_warning_label = f" · Delvis dækning: {failed_count} af {active_count} kilder kunne ikke hentes" + source_warning_label
+    if len(ministries) != active_count and not any(s.retired_from for s in statuses):
+        source_count_label = f"{active_count} kilder i {len(ministries)} grupper"
+    else:
+        source_count_label = f"{len(ministries)} kilder"
 
     feed_href = esc(feed_url or "feed.xml")
     robots_meta = '<meta name="robots" content="noindex,nofollow,noarchive">' if noindex else ''
@@ -5327,7 +5450,7 @@ def build_html(
 </script>'''
 
     style = r'''
-:root{--ink:#18222c;--muted:#5d6974;--line:#dce2e7;--bg:#f4f6f7;--paper:#fff;--brand:#7d1b2a;--brand2:#5f1420;--new:#fff7e6;--ok:#236c3b;--warn:#865900;--max:1120px}*{box-sizing:border-box}[hidden]{display:none!important}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button{font:inherit}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0867c8;outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.top{background:var(--brand2);color:#fff}.wrap{width:min(calc(100% - 32px),var(--max));margin:auto}.top .wrap{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.01em}.top-actions{display:flex;align-items:center;gap:12px}.rss{color:#fff;text-decoration:none}.rss:hover{text-decoration:underline}.install-app{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:750;cursor:pointer}.hero{background:var(--paper);border-bottom:1px solid var(--line)}.hero .wrap{padding:14px 0 12px}h1{font-size:clamp(1.85rem,4vw,2.8rem);line-height:1.04;letter-spacing:-.035em;margin:0;max-width:900px}.run-status{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;color:var(--muted);font-size:.82rem}.controls{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.9fr) auto;gap:9px;margin-top:13px;align-items:end}input,select{width:100%;min-height:42px;border:1px solid #aeb8c2;border-radius:7px;background:#fff;color:var(--ink);padding:7px 10px;font:inherit}.quick-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.filter-button,.favorites-menu>summary,.period-button{min-height:42px;border:1px solid #aeb8c2;border-radius:7px;background:#fff;color:var(--ink);padding:8px 11px;font:700 .88rem/1.1 system-ui;cursor:pointer;display:inline-flex;align-items:center}.filter-button[aria-pressed="true"],.period-button[aria-pressed="true"]{background:var(--brand2);color:#fff;border-color:var(--brand2)}.period-row{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.period-row .period-button{min-height:34px;padding:5px 9px;font-size:.8rem}.favorites-menu{position:relative}.favorites-menu>summary{list-style:none}.favorites-menu>summary::-webkit-details-marker{display:none}.favorites-panel{position:absolute;z-index:20;right:0;top:48px;width:min(520px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:13px}.favorites-help{margin:0 0 9px!important;color:var(--muted)}.mine-filter{margin-bottom:10px}.favorites-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;max-height:300px;overflow:auto}.favorite-option{display:flex;gap:7px;align-items:flex-start;font-size:.88rem}.favorite-option input{width:auto;min-height:auto;margin-top:3px}.topics-form{display:grid;grid-template-columns:1fr auto;gap:7px}.topics-form .filter-button{white-space:nowrap}.topics-actions{display:flex;gap:7px;align-items:center;margin-top:9px}.topics-preview{margin-top:9px;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}.favorites-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}.text-button{border:0;background:none;color:var(--brand2);font-weight:750;cursor:pointer;padding:3px}main.wrap{padding:20px 0 46px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:10px}.head h2{font-size:1.14rem;margin:0}#count{margin:0;color:var(--muted)}.head-left{display:grid;gap:3px}.new-summary{border:0;background:none;padding:0;color:var(--brand2);font:750 .86rem/1.35 system-ui;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.new-summary:disabled{color:var(--muted);cursor:default;text-decoration:none}.list{display:grid;gap:9px}.card{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:16px 18px}.card.is-new{border-left:5px solid var(--brand);padding-left:14px;background:var(--new);box-shadow:0 2px 8px rgba(95,20,32,.07)}.card:hover{border-color:#c3cbd2}.meta{display:flex;gap:5px 10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.81rem}.source-name{color:var(--brand2);font-weight:800}.type-badge{display:inline-flex;background:#edf0f2;color:#46525d;border-radius:999px;padding:1px 7px;font-size:.7rem;font-weight:800}.new-badge{display:none;background:#f0d9dd;color:var(--brand2);border-radius:999px;padding:2px 7px;font-size:.7rem;line-height:1.4;text-transform:uppercase;letter-spacing:.04em;font-weight:850}.card.is-new .new-badge{display:inline-flex}.card h2{font-size:clamp(1.07rem,2.3vw,1.36rem);line-height:1.23;letter-spacing:-.01em;margin:5px 0 7px;font-weight:500}.card.is-new h2{font-weight:800}.card h2 a{text-decoration:none;font-weight:inherit}.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.card p{color:#414d57;margin:0 0 8px;max-width:900px;line-height:1.4}.card-footer{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}.more{display:inline-flex;color:var(--brand2);font-size:.84rem;font-weight:800;text-decoration:none}.more:hover{text-decoration:underline}.copy-link{border:0;background:none;padding:0;color:var(--muted);font-size:.8rem;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.copy-link.copied{color:var(--ok);text-decoration:none}.also-published{font-size:.78rem;color:var(--muted)}.also-published a{font-weight:750}.load-more{display:block;margin:18px auto 0;border:1px solid #aeb8c2;background:#fff;border-radius:8px;padding:9px 15px;font-weight:800;color:var(--ink);cursor:pointer}.empty{display:none;background:#fff;border:1px dashed #b8c1c8;border-radius:9px;padding:26px;text-align:center;color:var(--muted)}.sources{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}.sources>summary{font-weight:800;cursor:pointer}.source-count{color:var(--muted);font-weight:500}.sources-content{padding-top:8px;color:var(--muted);font-size:.88rem}.sources-content p{margin:0 0 10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);font-size:.82rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}th{background:#f0f3f5}.source-note{display:block;min-width:240px;max-width:430px;color:#5d4a22}.source-note-empty{color:#a2abb3}.source-ok{color:var(--ok);font-weight:800}.source-warn{color:var(--warn);font-weight:800}footer{background:#fff;border-top:1px solid var(--line)}footer .wrap{padding:12px 0 16px;color:var(--muted);font-size:.82rem}footer p{margin:2px 0}.footer-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.footer-sep{color:#a2abb3}.visit-counter{white-space:nowrap}.changelog{display:inline-block;position:relative;margin-left:3px}.changelog>summary{display:inline;cursor:pointer;font-size:.76rem;color:#7a858f;list-style:none;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.changelog>summary::-webkit-details-marker{display:none}.changelog-panel{margin-top:9px;border:1px solid var(--line);background:#f8f9fa;border-radius:8px;padding:11px 13px;max-width:720px;color:var(--ink);font-size:.8rem}.changelog-panel h3{margin:0 0 7px;font-size:.9rem}.changelog-panel ul{margin:5px 0 8px;padding-left:20px}.changelog-panel li{margin:2px 0}.mobile-dock{display:none}
+:root{--ink:#18222c;--muted:#5d6974;--line:#dce2e7;--bg:#f4f6f7;--paper:#fff;--brand:#7d1b2a;--brand2:#5f1420;--new:#fff7e6;--ok:#236c3b;--warn:#865900;--max:1120px}*{box-sizing:border-box}[hidden]{display:none!important}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button{font:inherit}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0867c8;outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.top{background:var(--brand2);color:#fff}.wrap{width:min(calc(100% - 32px),var(--max));margin:auto}.top .wrap{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.01em}.top-actions{display:flex;align-items:center;gap:12px}.rss{color:#fff;text-decoration:none}.rss:hover{text-decoration:underline}.install-app{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:750;cursor:pointer}.hero{background:var(--paper);border-bottom:1px solid var(--line)}.hero .wrap{padding:14px 0 12px}h1{font-size:clamp(1.85rem,4vw,2.8rem);line-height:1.04;letter-spacing:-.035em;margin:0;max-width:900px}.run-status{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;color:var(--muted);font-size:.82rem}.controls{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.9fr) auto;gap:9px;margin-top:13px;align-items:end}input,select{width:100%;min-height:42px;border:1px solid #aeb8c2;border-radius:7px;background:#fff;color:var(--ink);padding:7px 10px;font:inherit}.quick-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.filter-button,.favorites-menu>summary,.period-button{min-height:42px;border:1px solid #aeb8c2;border-radius:7px;background:#fff;color:var(--ink);padding:8px 11px;font:700 .88rem/1.1 system-ui;cursor:pointer;display:inline-flex;align-items:center}.filter-button[aria-pressed="true"],.period-button[aria-pressed="true"]{background:var(--brand2);color:#fff;border-color:var(--brand2)}.period-row{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.period-row .period-button{min-height:34px;padding:5px 9px;font-size:.8rem}.favorites-menu{position:relative}.favorites-menu>summary{list-style:none}.favorites-menu>summary::-webkit-details-marker{display:none}.favorites-panel{position:absolute;z-index:20;right:0;top:48px;width:min(520px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:13px}.favorites-help{margin:0 0 9px!important;color:var(--muted)}.mine-filter{margin-bottom:10px}.favorites-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;max-height:300px;overflow:auto}.favorite-option{display:flex;gap:7px;align-items:flex-start;font-size:.88rem}.favorite-option input{width:auto;min-height:auto;margin-top:3px}.topics-form{display:grid;grid-template-columns:1fr auto;gap:7px}.topics-form .filter-button{white-space:nowrap}.topics-actions{display:flex;gap:7px;align-items:center;margin-top:9px}.topics-preview{margin-top:9px;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}.favorites-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}.text-button{border:0;background:none;color:var(--brand2);font-weight:750;cursor:pointer;padding:3px}main.wrap{padding:20px 0 46px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:10px}.head h2{font-size:1.14rem;margin:0}#count{margin:0;color:var(--muted)}.head-left{display:grid;gap:3px}.new-summary{border:0;background:none;padding:0;color:var(--brand2);font:750 .86rem/1.35 system-ui;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.new-summary:disabled{color:var(--muted);cursor:default;text-decoration:none}.list{display:grid;gap:9px}.card{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:16px 18px}.card.is-new{border-left:5px solid var(--brand);padding-left:14px;background:var(--new);box-shadow:0 2px 8px rgba(95,20,32,.07)}.card:hover{border-color:#c3cbd2}.meta{display:flex;gap:5px 10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.81rem}.source-name{color:var(--brand2);font-weight:800}.type-badge{display:inline-flex;background:#edf0f2;color:#46525d;border-radius:999px;padding:1px 7px;font-size:.7rem;font-weight:800}.new-badge{display:none;background:#f0d9dd;color:var(--brand2);border-radius:999px;padding:2px 7px;font-size:.7rem;line-height:1.4;text-transform:uppercase;letter-spacing:.04em;font-weight:850}.card.is-new .new-badge{display:inline-flex}.card h2{font-size:clamp(1.07rem,2.3vw,1.36rem);line-height:1.23;letter-spacing:-.01em;margin:5px 0 7px;font-weight:500}.card.is-new h2{font-weight:800}.card h2 a{text-decoration:none;font-weight:inherit}.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.card p{color:#414d57;margin:0 0 8px;max-width:900px;line-height:1.4}.card-footer{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}.more{display:inline-flex;color:var(--brand2);font-size:.84rem;font-weight:800;text-decoration:none}.more:hover{text-decoration:underline}.copy-link{border:0;background:none;padding:0;color:var(--muted);font-size:.8rem;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.copy-link.copied{color:var(--ok);text-decoration:none}.also-published{font-size:.78rem;color:var(--muted)}.also-published a{font-weight:750}.load-more{display:block;margin:18px auto 0;border:1px solid #aeb8c2;background:#fff;border-radius:8px;padding:9px 15px;font-weight:800;color:var(--ink);cursor:pointer}.empty{display:none;background:#fff;border:1px dashed #b8c1c8;border-radius:9px;padding:26px;text-align:center;color:var(--muted)}.sources{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}.sources>summary{font-weight:800;cursor:pointer}.source-count{color:var(--muted);font-weight:500}.sources-content{padding-top:8px;color:var(--muted);font-size:.88rem}.sources-content p{margin:0 0 10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);font-size:.82rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}th{background:#f0f3f5}.source-note{display:block;min-width:240px;max-width:430px;color:#5d4a22}.source-note-empty{color:#a2abb3}.source-ok{color:var(--ok);font-weight:800}.source-warn{color:var(--warn);font-weight:800}footer{background:#fff;border-top:1px solid var(--line)}footer .wrap{padding:12px 0 16px;color:var(--muted);font-size:.82rem}footer p{margin:2px 0}.footer-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.footer-sep{color:#a2abb3}.visit-counter{white-space:nowrap}.changelog{display:inline-block;position:relative;margin-left:3px}.changelog>summary{display:inline;cursor:pointer;font-size:.76rem;color:#55616e;list-style:none;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.changelog>summary::-webkit-details-marker{display:none}.changelog-panel{margin-top:9px;border:1px solid var(--line);background:#f8f9fa;border-radius:8px;padding:11px 13px;max-width:720px;color:var(--ink);font-size:.8rem}.changelog-panel h3{margin:0 0 7px;font-size:.9rem}.changelog-panel ul{margin:5px 0 8px;padding-left:20px}.changelog-panel li{margin:2px 0}.mobile-dock{display:none}
 @media(max-width:900px){.controls{grid-template-columns:1fr 1fr}.quick-actions{grid-column:1/-1}}
 @media(max-width:650px){body{padding-bottom:68px}.wrap{width:min(calc(100% - 22px),var(--max))}.top .wrap{min-height:44px}.top-actions{gap:8px}.rss{font-size:.84rem}.install-app{font-size:.72rem;padding:4px 7px}.controls{grid-template-columns:1fr}.quick-actions{grid-column:auto;gap:6px}.quick-actions .filter-button,.quick-actions .favorites-menu>summary{min-height:38px;padding:7px 9px;font-size:.8rem}.period-row{gap:5px}.period-row .period-button{flex:1;justify-content:center}.hero .wrap{padding:12px 0 11px}.card{padding:13px 14px;border-radius:8px}.card.is-new{padding-left:10px}.card h2{font-size:1.08rem;margin-top:4px}.card p{font-size:.91rem;line-height:1.35}.meta{font-size:.75rem}.card-footer{gap:7px 13px}.head{align-items:start;flex-direction:column;gap:3px}.favorites-grid{grid-template-columns:1fr}.favorites-panel{position:fixed;left:10px;right:10px;bottom:64px;top:auto;width:auto;max-height:70vh;overflow:auto}.mobile-dock{position:fixed;display:grid;grid-template-columns:repeat(3,1fr);left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:max(6px,env(safe-area-inset-bottom)) 8px 7px;box-shadow:0 -3px 14px rgba(0,0,0,.08)}.mobile-dock button{border:0;background:none;color:#4c5964;padding:5px 3px;font-size:.74rem;font-weight:750;cursor:pointer}.mobile-dock button.active{color:var(--brand2);font-weight:900}.mobile-dock button span{display:block;font-size:1rem;line-height:1.05;margin-bottom:1px}.table-wrap{margin-inline:-4px}th,td{padding:7px 8px}}
 
@@ -5349,6 +5472,44 @@ def build_html(
 .footer-link-button{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.about-label-short{display:none}.about-contact-dialog{width:min(680px,calc(100vw - 28px));max-height:min(82vh,720px);border:1px solid var(--line);border-radius:12px;padding:0;background:#fff;color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.22)}.about-contact-dialog::backdrop{background:rgba(24,34,44,.48)}.about-contact-content{padding:22px 24px}.about-contact-content h2{margin:0 0 13px;font-size:1.35rem;letter-spacing:-.015em}.about-contact-content h3{margin:18px 0 5px;font-size:1rem}.about-contact-content p{margin:0 0 10px;color:#414d57}.about-contact-content a{color:var(--brand2);font-weight:750}.about-contact-actions{display:flex;justify-content:flex-end;margin-top:18px}.about-contact-close{border:1px solid #aeb8c2;border-radius:7px;background:#fff;color:var(--ink);padding:7px 13px;font-weight:750;cursor:pointer}.footer-meta>.footer-link-button{flex:0 0 auto}@media(max-width:650px){.about-label-long{display:none}.about-label-short{display:inline}.about-contact-content{padding:18px}.about-contact-dialog{max-height:78vh}.footer-link-button{font-size:.7rem}}
 
 '''
+    style += r"""
+.source-pending{color:#495762;font-size:.81rem}.coverage-notice{margin:8px 0;padding:10px 12px;color:#664600;border-left:3px solid #986300;background:#fffaea;border-radius:4px;line-height:1.5;font-size:.92rem}
+#find-favorite{width:100%;margin:7px 0}
+#reset-view,#retry-archive,.copy-link,.more{min-height:32px}
+.card-actions .more{display:inline-flex;align-items:center;gap:6px}
+.card-actions .more::after{content:"";width:.44em;height:.44em;border-top:2px solid currentColor;border-right:2px solid currentColor;background:linear-gradient(135deg,transparent 39%,currentColor 40% 59%,transparent 60%)}
+.outage-status.available{color:#225d3c}#reload-view{margin-left:6px}.head-tools{flex-wrap:wrap}
+:focus-visible{outline:3px solid #1268b3;outline-offset:3px}.brand-link:focus-visible,.top a:focus-visible{outline-color:white;outline-offset:-3px}
+.controls>*{min-width:0}.favorites-panel,.topics-preview,.card,.sources td{overflow-wrap:anywhere}
+.footer-row.footer-meta{flex-wrap:wrap!important;white-space:normal!important}
+.footer-row.footer-about{white-space:normal!important}
+@media(min-width:651px) and (max-width:1070px){
+.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-actions{grid-column:1/-1;position:relative}.favorites-menu{position:static}.favorites-panel{left:0;right:auto;top:calc(100% + 6px);max-width:100%}}
+@media(max-width:850px){
+.sources table,.sources tbody,.sources tr,.sources td{display:block;width:100%;min-width:0}
+.sources thead{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+.sources tr{border-bottom:1px solid var(--line);padding:10px 4px}
+.sources td{padding:3px 4px;border:0;text-align:left;white-space:normal}
+.sources td:not(:first-child)::before{content:attr(data-label) ": ";font-weight:650;color:#475667}
+.sources td:first-child{font-weight:700}
+}
+@media(max-width:650px){
+.top .wrap{flex-wrap:wrap}.brand-link{min-height:42px}
+.head-tools{gap:4px 12px}
+.period-row>span{display:none}.period-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.period-row .period-button{padding:5px 1px;min-height:40px;font-size:clamp(.72rem,3.3vw,.83rem)}
+.quick-actions{display:grid;grid-template-columns:2fr 3fr;gap:6px}
+.quick-actions>button,.quick-actions summary{width:100%;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.quick-actions .favorites-menu{min-width:0}.hero .wrap{padding-top:7px}.head{gap:4px}
+main.wrap{padding-top:10px}
+.quick-actions .filter-button,.quick-actions .favorites-menu>summary,.period-button,.mobile-dock button{min-height:42px}
+input[type=search],input[type=text],select{font-size:16px}
+.mobile-dock{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.favorites-panel{bottom:calc(68px + env(safe-area-inset-bottom));max-height:calc(90vh - 70px)}
+}
+"""
     script = r'''
 (() => {
   const search = document.getElementById('search');
@@ -5547,7 +5708,7 @@ def build_html(
     footer.className = 'card-footer';
     const actions = document.createElement('div');
     actions.className = 'card-actions';
-    actions.appendChild(makeLink(record.url, 'Læs hos kilden ↗', 'more'));
+    actions.appendChild(makeLink(record.url, 'Læs hos kilden', 'more'));
     const copy = document.createElement('button');
     copy.className = 'copy-link';
     copy.type = 'button';
@@ -5582,16 +5743,42 @@ def build_html(
   }
   sortRecords();
 
+  const archiveNotice = document.getElementById('archive-notice');
+  const retryArchive = document.getElementById('retry-archive');
+  const resetView = document.getElementById('reset-view');
+  const oldestInline = Math.min(...records.map(r => Date.parse(r.published)));
+  let savedArchive = false;
+  function showArchiveNotice(message) {
+    archiveNotice.querySelector('span').textContent = message;
+    archiveNotice.hidden = false;
+  }
+
   async function ensureFullArchive() {
     if (fullArchiveLoaded) return true;
     if (archiveLoadPromise) return archiveLoadPromise;
     archiveLoadPromise = (async () => {
+      savedArchive = false;
+      retryArchive.disabled = true;
       count.textContent = 'Henter hele arkivet…';
       try {
         const payloads = await Promise.all(ARCHIVE_SHARDS.map(async shard => {
-          const response = await fetch(shard.url, {cache: 'no-cache'});
-          if (!response.ok) throw new Error('Arkiv ' + shard.year + ' kunne ikke hentes');
-          return response.json();
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 18000);
+          try {
+            const response = await fetch(shard.url, {cache: 'no-cache', signal: controller.signal});
+            if (!response.ok) throw new Error('Arkiv ' + shard.year + ' kunne ikke hentes');
+            const data = await response.json();
+            const validLink = url => /^https?:\/\//i.test(url);
+            if (!data || data.year !== shard.year || !Array.isArray(data.items) ||
+                !data.items.length || data.items.length !== data.count ||
+                new Set(data.items.map(r => r.id)).size !== data.count ||
+                !data.items.every(r => r.id && r.title && r.sources && r.search && validLink(r.url) && Number.isFinite(Date.parse(r.published)) &&
+                  (!r.also || r.also.every(other => validLink(other.url))))) throw new Error('Ugyldigt arkiv');
+            if (response.headers.get('X-Saved-Archive') || data.count < shard.count) savedArchive = true;
+            return data;
+          } finally {
+            clearTimeout(timer);
+          }
         }));
         const known = new Map(records.map(record => [record.id, record]));
         let addedNew = 0;
@@ -5607,13 +5794,16 @@ def build_html(
         newCount += addedNew;
         sortRecords();
         fullArchiveLoaded = true;
+        archiveNotice.hidden = true;
+        if (savedArchive) showArchiveNotice('Der vises en gemt udgave af arkivet. Nyere artikler kan mangle.');
         updateNewSummary();
         return true;
       } catch (error) {
         console.warn(error);
-        count.textContent = 'Arkivet kunne ikke hentes – prøv igen';
+        showArchiveNotice('Hele arkivet kunne ikke hentes. Der søges kun i de ' + records.length + ' indlæste artikler.');
         return false;
       } finally {
+        retryArchive.disabled = false;
         archiveLoadPromise = null;
       }
     })();
@@ -5628,6 +5818,7 @@ def build_html(
   }
 
   let latestOnlineStamp = 0;
+  let lastCheck = 0;
   async function updateFreshness() {
     if (!updatedStatus) return;
     const stamp = Date.parse(updatedStatus.dataset.updated || '');
@@ -5646,18 +5837,28 @@ def build_html(
     }
     updatedStatus.textContent = relative;
     if (!outageStatus) return;
-    if (!updateIsLate(stamp, now)) {
-      outageStatus.hidden = true;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      outageStatus.hidden = false;
+      outageStatus.textContent = 'Offline – viser gemte nyheder';
       return;
     }
+    const late = updateIsLate(stamp, now);
+    if (typeof document !== 'undefined' && document.hidden) return;
+    if (!late && latestOnlineStamp <= stamp) outageStatus.hidden = true;
+    if (minutes < 30 || (!late && now - lastCheck < 300000)) return;
+    lastCheck = now;
     // Et åbent faneblad kan være gammelt, selv om serveren udgiver til tiden.
     const controller = new AbortController();
+    let verified = false;
     const timeout = window.setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch('status.json', {cache: 'no-store', signal: controller.signal});
       if (response.ok) {
         const online = Date.parse((await response.json()).updated_at || '');
-        if (online <= Date.now() + 300000) latestOnlineStamp = Math.max(latestOnlineStamp, online);
+        if (online > 0 && online <= Date.now() + 300000) {
+          latestOnlineStamp = Math.max(latestOnlineStamp, online);
+          verified = true;
+        }
       }
     } catch (error) {
       // Vis stadig den kendte alder, når netadgang eller status mangler.
@@ -5666,17 +5867,24 @@ def build_html(
     }
     const newest = Math.max(stamp, latestOnlineStamp);
     const age = Math.floor((Date.now() - newest) / 3600000);
+    if (!late && newest <= stamp) return;
+    if (typeof document !== 'undefined') outageStatus.classList.toggle('available', newest > stamp && !updateIsLate(newest, Date.now()));
     outageStatus.hidden = false;
-    outageStatus.textContent = updateIsLate(newest, Date.now())
+    outageStatus.textContent = !verified && late ? 'Seneste opdatering kunne ikke bekræftes' : updateIsLate(newest, Date.now())
       ? 'Ingen opdatering i ' + age + '+ timer'
       : 'Nyere opdatering klar – genindlæs siden';
+    if (typeof document !== 'undefined') document.getElementById('reload-view').hidden = !verified || newest <= stamp;
     outageStatus.title = 'Seneste opdatering: ' + new Intl.DateTimeFormat('da-DK', {
       timeZone: 'Europe/Copenhagen', dateStyle: 'medium', timeStyle: 'short'
     }).format(new Date(newest)) + ' dansk tid.';
   }
 
   updateFreshness();
+  window.addEventListener('offline', updateFreshness);
+  window.addEventListener('online', () => { lastCheck = 0; updateFreshness(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFreshness(); });
   window.setInterval(updateFreshness, 60000);
+  document.getElementById('reload-view').addEventListener('click', () => location.reload());
 
   function updateNewSummary() {
     newSummary.disabled = true;
@@ -5751,12 +5959,13 @@ def build_html(
     return (record.sources || '').split('|').filter(Boolean);
   }
 
+  const dayFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
   function copenhagenDateKey(value) {
     const date = value instanceof Date ? value : new Date(value);
     if (Number.isNaN(date.getTime())) return '';
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).formatToParts(date).map(part => [part.type, part.value]));
+    const parts = Object.fromEntries(dayFormat.formatToParts(date).map(part => [part.type, part.value]));
     return parts.year + '-' + parts.month + '-' + parts.day;
   }
 
@@ -5770,7 +5979,12 @@ def build_html(
       mineOnly.getAttribute('aria-pressed') === 'true' ||
       topicsOnly.getAttribute('aria-pressed') === 'true' || periodDays || selectedYear
     );
-    if (!fullArchiveLoaded && (filterRequested || visibleLimit > records.length)) {
+    const inlineCoversPeriod = periodDays && Number.isFinite(oldestInline) && (periodDays === 'today'
+      ? copenhagenDateKey(oldestInline) < copenhagenDateKey(new Date())
+      : oldestInline < Date.now() - Number(periodDays) * 86400000);
+    const needsArchive = !inlineCoversPeriod && (filterRequested || visibleLimit > records.length);
+    if (!needsArchive && !savedArchive) archiveNotice.hidden = true;
+    if (!fullArchiveLoaded && needsArchive) {
       await ensureFullArchive();
       if (thisRun !== filterRun) return;
     }
@@ -5797,6 +6011,8 @@ def build_html(
       if (match) matching.push(record);
     }
     const hasFilters = Boolean(query || selected || onlyNew || onlyMine || onlyTopics || periodDays || selectedYear);
+    resetView.hidden = !hasFilters;
+    const partial = needsArchive && !fullArchiveLoaded;
     const totalMatching = (!hasFilters && !fullArchiveLoaded) ? ARCHIVE_TOTAL : matching.length;
     const shown = Math.min(visibleLimit, matching.length);
     const fragment = document.createDocumentFragment();
@@ -5807,8 +6023,9 @@ def build_html(
     else if (remaining > 0) count.textContent = 'Viser ' + shown + ' af ' + totalMatching + (hasFilters ? ' resultater' : ' artikler');
     else if (hasFilters) count.textContent = totalMatching === 1 ? '1 resultat' : totalMatching + ' resultater';
     else count.textContent = totalMatching === 1 ? '1 artikel' : totalMatching + ' artikler';
-    empty.style.display = totalMatching ? 'none' : 'block';
-    loadMore.hidden = remaining === 0;
+    if (partial) count.textContent = shown + ' vist · ufuldstændigt arkiv';
+    empty.style.display = totalMatching || partial ? 'none' : 'block';
+    loadMore.hidden = remaining === 0 || (partial && shown >= records.length);
     if (remaining > 0) {
       const next = Math.min(PAGE_SIZE, remaining);
       loadMore.textContent = remaining <= PAGE_SIZE ? 'Vis de sidste ' + remaining + ' nyheder' : 'Vis ' + next + ' flere nyheder';
@@ -5829,7 +6046,7 @@ def build_html(
     }
     periodDays ? url.searchParams.set('periode', periodDays) : url.searchParams.delete('periode');
     selectedYear ? url.searchParams.set('aar', selectedYear) : url.searchParams.delete('aar');
-    history.replaceState(null, '', url);
+    try { history.replaceState(null, '', url); } catch (error) { /* Nogle browsere begrænser hurtige URL-skift. */ }
     syncPeriods();
     syncYears();
     syncTopicsUI();
@@ -5886,6 +6103,21 @@ def build_html(
   syncPeriods();
   syncYears();
 
+  retryArchive.addEventListener('click', () => {
+    if (savedArchive) { location.reload(); return; }
+    applyFilters(false);
+  });
+  resetView.addEventListener('click', () => {
+    search.value = sourceSelect.value = periodDays = selectedYear = '';
+    for (const button of [newOnly, mineOnly, topicsOnly]) button.setAttribute('aria-pressed', 'false');
+    syncPeriods(); syncYears(); syncFavoritesUI(); syncTopicsUI();
+    applyFilters(true);
+    search.focus();
+  });
+  const findFavorite = document.getElementById('find-favorite');
+  findFavorite.addEventListener('input', () => {
+    for (const box of favoriteBoxes) box.closest('label').hidden = !norm(box.dataset.label).includes(norm(findFavorite.value));
+  });
   search.addEventListener('input', () => applyFilters(true));
   sourceSelect.addEventListener('change', () => {
     mineOnly.setAttribute('aria-pressed', 'false');
@@ -5946,8 +6178,10 @@ def build_html(
 
   async function copyText(value) {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(value);
-      return true;
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch (error) { /* Afvist udklipsholder: prøv traditionel kopiering. */ }
     }
     const area = document.createElement('textarea');
     area.value = value;
@@ -5959,6 +6193,7 @@ def build_html(
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (error) {}
     area.remove();
+    if (!ok) window.prompt('Kopiér linket her:', value);
     return ok;
   }
 
@@ -5978,7 +6213,9 @@ def build_html(
 
   if (shareView) shareView.addEventListener('click', async () => {
     const original = 'Del visning';
-    const url = location.href;
+    const shareURL = new URL(location.href);
+    shareURL.searchParams.delete('nye');
+    const url = shareURL.href;
     try {
       if (navigator.share && window.matchMedia('(max-width: 650px)').matches) {
         await navigator.share({title: SITE_NAME, url});
@@ -6014,8 +6251,13 @@ def build_html(
       return;
     }
     if (event.key === 'Escape') {
-      if (favoritesMenu.open) favoritesMenu.open = false;
-      if (topicsMenu.open) topicsMenu.open = false;
+      if (document.querySelector('dialog[open]')) return;
+      if (favoritesMenu.open || topicsMenu.open) {
+        const menu = favoritesMenu.open ? favoritesMenu : topicsMenu;
+        menu.open = false;
+        menu.querySelector('summary').focus();
+        return;
+      }
       if (search.value) {
         search.value = '';
         applyFilters(true);
@@ -6085,6 +6327,7 @@ def build_html(
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.2</strong><ul><li>Ved større udfald samles beskeden, og næste hentning kan skifte driftsmiljø. Kortvarige problemer gemmes internt.</li><li>Sikker arkivsøgning, hurtigere periodevalg, tydeligere offlinebeskeder og bedre betjening på telefon og tablet.</li></ul>'
         '<strong>v8.1.1</strong><ul><li>Begge visninger opdateres hvert 30. minut døgnet rundt. GitHubs reserve springer allerede gennemførte tidsrum over.</li></ul>'
         '<strong>v8.1</strong><ul><li>Visningerne udgives uafhængigt. En langsom kilde eller arkivkontrol holder ikke den anden visning tilbage.</li><li>Opdateringer startes hver halve time kl. 06–18 og hver time resten af døgnet. Ved over to timer uden opdatering vises en driftsbemærkning.</li><li>Begge visninger starter med 10 nyheder. Knappen til flere nyheder indlæser op til 10 ad gangen.</li></ul>'
         '<strong>v8.0.9</strong><ul><li>Kortere køretid ved forbindelsesudfald: En utilgængelig vært sættes på pause resten af henteforsøget. Andre officielle indgange prøves fortsat.</li><li>Ved mange samtidige udfald bliver næste kørsel ikke sprunget over efter en delvis udgivelse. Dækningen vises tydeligt under Kilder og dækning.</li></ul>'
@@ -6141,10 +6384,10 @@ def build_html(
     )
     return f'''<!doctype html>
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{robots_meta}<meta name="description" content="{esc(page_description)}">{social_meta}<meta name="theme-color" content="#5f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>{esc(site_name)}</title><link rel="alternate" type="application/rss+xml" title="{esc(site_name)} RSS" href="{feed_href}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<style>{style}</style></head><body>
+<style>{style}</style><noscript><style>.controls,.period-row,.year-row,.mobile-dock,.copy-link,#new-summary,#about-contact-open{{display:none!important}}</style></noscript></head><body>
 <div class="top"><div class="wrap">{brand_navigation}<div class="top-actions"><button id="install-app" class="install-app" type="button" hidden>Installér app</button></div></div></div>
-<header class="hero"><div class="wrap"><h1>{esc(page_heading)}</h1><div class="run-status"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Senest opdateret netop nu</span></div><div class="controls" role="search"><div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg fx klima, økonomi eller sundhed" aria-label="Søg i nyheder" autocomplete="off"></div><div><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div><div class="quick-actions"><button id="new-only" class="filter-button" type="button" aria-pressed="false">Kun nye</button><details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details><button id="share-view" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button></div></div><div class="period-row" role="group" aria-label="Tidsperiode"><span>Periode:</span><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div><div class="year-row" role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div></div></header>
-<main class="wrap"><div class="head"><div class="head-left"><h2>Nyhedsarkiv</h2><button id="new-summary" class="new-summary" type="button" disabled aria-live="polite"></button></div><div class="head-tools"><p id="count">{len(entries)} artikler</p></div></div><section class="list" id="list">{''.join(cards)}</section><button id="load-more" class="load-more" type="button" hidden>Vis flere nyheder</button><div class="empty" id="empty">Ingen nyheder matcher dit filter.</div><details class="sources" id="sources"><summary>Kilder og dækning <span class="source-count">({len(ministries)} kilder{esc(source_warning_label)})</span><span id="outage-status" class="outage-status" aria-live="polite" hidden></span></summary><div class="sources-content"><p>{esc(dedup_explanation)} Kolonnen “Indhold” viser de artikeltyper, der findes i arkivet. “OK” betyder, at crawleren teknisk kunne hente kilden. “Bemærkning” angiver en delvis fejl eller usikker dækning, og “Tjek” angiver, at kilden ikke kunne hentes. “Arkiv” er en ophørt kilde, hvis artikler bevares. Forklaringen står i sidste kolonne.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th>{source_table_parent_header}<th>Indhold</th><th>Artikler</th><th>Status</th><th>Fundet via</th><th>Bemærkning</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div></div></details></main>
+<header class="hero"><div class="wrap"><h1>{esc(page_heading)}</h1><div class="run-status"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Opdateret {esc(fmt_datetime_da(updated))}</span><span id="outage-status" class="outage-status" aria-live="polite" hidden></span><button type="button" class="text-button" id="reload-view" hidden>Genindlæs</button></div><div class="controls" role="search"><div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg fx klima, økonomi eller sundhed" aria-label="Søg i nyheder" autocomplete="off"></div><div><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div><div class="quick-actions"><button id="new-only" class="filter-button" type="button" aria-pressed="false">Kun nye</button><details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><input type="search" id="find-favorite" aria-label="Søg blandt kilder" placeholder="Søg blandt kilder"><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details><button id="share-view" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button></div></div><div class="period-row" role="group" aria-label="Tidsperiode"><span>Periode:</span><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div><div class="year-row" {'hidden' if len(available_years) < 2 else ''} role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div></div></header>
+<main class="wrap"><noscript><p>JavaScript er slået fra. Du kan læse de indlæste nyheder og åbne <a href="{feed_href}">hele RSS-feedet</a>.</p></noscript><div class="head"><div class="head-left"><h2>Nyhedsarkiv</h2><button id="new-summary" class="new-summary" type="button" disabled aria-live="polite"></button></div><div class="head-tools"><button type="button" class="text-button" id="reset-view" hidden>Nulstil filtre</button><p id="count" aria-live="polite" aria-atomic="true">{len(entries)} artikler</p></div></div><div class="coverage-notice" id="archive-notice" role="status" hidden><span></span> <button type="button" id="retry-archive" class="text-button">Prøv igen</button></div><section class="list" id="list">{''.join(cards)}</section><button id="load-more" class="load-more" type="button" hidden>Vis flere nyheder</button><div class="empty" id="empty">Ingen nyheder matcher dit filter.</div><details class="sources" id="sources"><summary>Kilder og dækning <span class="source-count">({esc(source_count_label)}{esc(source_warning_label)})</span></summary><div class="sources-content">{incident_html}<p>{esc(dedup_explanation)} Kolonnen “Indhold” viser de artikeltyper, der findes i arkivet. “OK” betyder, at kilden kunne hentes. “Gemt” og “Afventer” viser seneste vellykkede hentning, hvis tidspunktet kendes. “Forsinket” og “Bemærkning” angiver vedvarende eller væsentlige problemer. “Arkiv” er en ophørt kilde.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th>{source_table_parent_header}<th>Indhold</th><th>Artikler</th><th>Status</th><th>Fundet via</th><th>Bemærkning</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div></div></details></main>
 <footer><div class="wrap"><div class="footer-row footer-about"><span class="footer-about-long">{esc(footer_about)}</span><span class="footer-about-short">{esc(footer_about_mobile)}</span></div><div class="footer-row footer-meta"><a href="{feed_href}">RSS-feed</a><span class="footer-sep" aria-hidden="true">·</span>{about_contact_button}<span class="footer-sep" aria-hidden="true">·</span>{changelog_html}{visit_counter_html}</div></div></footer>
 {about_contact_dialog}
 <button id="back-to-top" class="back-to-top" type="button" aria-label="Til toppen" title="Til toppen" hidden>↑</button>
@@ -6195,7 +6438,7 @@ def health_payload(statuses: list[SourceStatus], items: list[Item], previous: di
         "active_source_count": active_count,
         "unreachable_sources": failed_count,
         "coverage_degraded": broad_failure(failed_count, active_count),
-        "crawl_runner": runner if runner in {PRIMARY_RUNNER, ALTERNATE_RUNNER} else "",
+        "crawl_runner": runner if runner in RUNNERS else "",
         "crawl_slot": os.getenv("MINISTERIENYT_SLOT", ""),
         "crawl_slot_retry": os.getenv("MINISTERIENYT_SLOT_RETRY", "") == "true",
         "retired_source_count": sum(1 for row in rows if row.get("retired_from")),
@@ -6425,25 +6668,52 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
+async function networkFirst(request, key, year) {
+  let response;
+  try {
+    response = await fetch(request);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (year) {
+      const data = await response.clone().json();
+      if (data.year !== year || !Array.isArray(data.items) || !data.items.length ||
+          data.items.length !== data.count || new Set(data.items.map(r => r.id)).size !== data.count ||
+          !data.items.every(r => r.id && r.title && r.sources && r.search && Number.isFinite(Date.parse(r.published)) &&
+            /^https?:\/\//i.test(r.url) && (!r.also || r.also.every(other => /^https?:\/\//i.test(other.url))))) {
+        throw new Error('Ugyldigt arkiv');
+      }
+    } else {
+      const text = await response.clone().text();
+      if (!text.includes('id="updated-status"') || !text.includes('</html>')) throw new Error('Ugyldig side');
+    }
+    try {
+      const cache = await caches.open(CACHE);
+      await cache.put(key, response.clone());
+    } catch (error) { /* Lagerplads må ikke blokere en gyldig visning. */ }
+    return response;
+  } catch (error) {
+    const saved = await caches.match(key, {cacheName: CACHE});
+    if (saved && year) {
+      const headers = new Headers(saved.headers);
+      headers.set('X-Saved-Archive', '1');
+      return new Response(saved.body, {headers});
+    }
+    if (saved) return saved;
+    if (response && !response.ok) return response;
+    return Response.error();
+  }
+}
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(ROOT)) return;
   const relative = url.pathname.slice(ROOT.length);
   if (event.request.mode === 'navigate' && (relative === '' || relative === 'index.html')) {
-    event.respondWith(fetch(event.request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put('./', copy));
-      return response;
-    }).catch(() => caches.match('./')));
+    event.respondWith(networkFirst(event.request, './', 0));
     return;
   }
-  if (/^archive\/\d{4}\.json$/.test(relative)) {
-    event.respondWith(fetch(event.request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put(event.request, copy));
-      return response;
-    }).catch(() => caches.match(event.request)));
+  const archive = relative.match(/^archive\/(\d{4})\.json$/);
+  if (archive) {
+    event.respondWith(networkFirst(event.request, event.request, Number(archive[1])));
     return;
   }
   if (/^(?:manifest\.webmanifest|icon-192\.png|icon-512\.png)$/.test(relative)) {
@@ -6627,6 +6897,8 @@ def main() -> int:
     for output in (rss_output, html_output, health_output, diagnostics_output, diagnostics_html_output, alerts_output, source_audit_output, source_state_path):
         output.parent.mkdir(parents=True, exist_ok=True)
 
+    publication_policy(statuses, previous_source_rows, datetime.now(timezone.utc),
+                       os.getenv("MINISTERIENYT_SLOT", ""))
     previous_health = load_previous_health(health_output)
     health = health_payload(statuses, merged, previous_health, len(display_entries))
     health_output.write_text(json.dumps(health, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

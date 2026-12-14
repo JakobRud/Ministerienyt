@@ -14,6 +14,8 @@ AUDIT_SCHEDULE = "23 4 1 * *"
 DEGRADED_FRESH_MINUTES = 10
 PRIMARY_RUNNER = "ubuntu-latest"
 ALTERNATE_RUNNER = "ubuntu-24.04-arm"
+INDEPENDENT_RUNNER = "macos-15"
+RUNNERS = (PRIMARY_RUNNER, ALTERNATE_RUNNER, INDEPENDENT_RUNNER)
 VIEW_PATHS = {"minister": "", "agency": "styrelsesnyt/"}
 STATE_BRANCH = "ministerienyt-state"
 DANISH_TIME = ZoneInfo("Europe/Copenhagen")
@@ -39,7 +41,12 @@ def choose_runner(payloads: list[dict], now: datetime) -> str:
         except (ValueError, KeyError, TypeError):
             continue
     labels = {p.get("crawl_runner", PRIMARY_RUNNER) for p in recent}
-    last_runner = ALTERNATE_RUNNER if labels == {ALTERNATE_RUNNER} else PRIMARY_RUNNER
+    last_runner = next((name for name in RUNNERS if labels == {name}), PRIMARY_RUNNER)
+    # En forsinket reserve må ikke vælges på ubestemt tid.
+    if recent and all(
+        now - datetime.fromisoformat(p["updated_at"]) > timedelta(minutes=65) for p in recent
+    ):
+        return ALTERNATE_RUNNER
     for p in recent:
         active, failed = affected_sources(p)
         network = sum(any(
@@ -48,7 +55,9 @@ def choose_runner(payloads: list[dict], now: datetime) -> str:
             for marker in ("connecttimeout", "connect timeout", "nameresolutionerror", "failed to resolve")
         ) for row in failed)
         if broad_failure(network, active):
-            return PRIMARY_RUNNER if last_runner == ALTERNATE_RUNNER else ALTERNATE_RUNNER
+            # De to Linux-miljøer har vist de samme samtidige forbindelsesfejl.
+            # Skift kun ved bredt netudfald, aldrig på grund af fx en 404.
+            return ALTERNATE_RUNNER if last_runner == INDEPENDENT_RUNNER else INDEPENDENT_RUNNER
     return last_runner
 
 
@@ -93,7 +102,7 @@ def schedule_decision(payload: dict | None, now: datetime, slot: datetime) -> tu
 def read_public_status(base_url: str, view: str, now: datetime) -> dict:
     suffix = VIEW_PATHS[view] + "status.json"
     request = Request(f"{base_url.rstrip('/')}/{suffix}?t={int(now.timestamp())}",
-                      headers={"User-Agent": "Ministerienyt-update-check/8.1", "Cache-Control": "no-cache"})
+                      headers={"User-Agent": "Ministerienyt-update-check/8.2", "Cache-Control": "no-cache"})
     with urlopen(request, timeout=15) as response:
         payload = json.load(response)
     if not isinstance(payload, dict):

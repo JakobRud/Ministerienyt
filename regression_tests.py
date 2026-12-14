@@ -96,6 +96,9 @@ class CoverageRecoveryTests(unittest.TestCase):
         soup = BeautifulSoup(html, "html.parser")
         self.assertIn("4 af 10 kilder kunne ikke hentes", soup.select_one("#sources > summary").get_text())
         self.assertEqual(len(soup.select("#sources tbody tr")), len(sources))
+        self.assertEqual(len(soup.select(".coverage-notice:not([hidden])")), 1)
+        self.assertEqual(len(soup.select(".source-pending")), 4)
+        self.assertFalse(soup.select(".source-warn"))
 
 
 class FreshnessTests(unittest.TestCase):
@@ -139,6 +142,9 @@ const fetch = async () => {
 };
 """ + view_logic + """
 (async () => {
+  await updateFreshness();
+  assert.equal(outageStatus.textContent, 'Seneste opdatering kunne ikke bekræftes');
+  online = '2026-12-11T08:45:00Z';
   await updateFreshness();
   assert.equal(outageStatus.textContent, 'Ingen opdatering i 2+ timer');
   online = '2026-12-11T10:45:00Z';
@@ -778,9 +784,13 @@ class UpdateGateTests(unittest.TestCase):
         self.assertEqual(gate.schedule_decision(disrupted, self.now, slot), (True, True))
         self.assertEqual(gate.schedule_decision(dict(disrupted, crawl_slot_retry=True), self.now, slot), (False, False))
         self.assertEqual(gate.schedule_decision(dict(disrupted, updated_at=self.stamp(9)["updated_at"]), self.now, slot), (False, False))
-        self.assertEqual(gate.choose_runner([disrupted], self.now), gate.ALTERNATE_RUNNER)
+        self.assertEqual(gate.choose_runner([disrupted], self.now), gate.INDEPENDENT_RUNNER)
         arm = dict(disrupted, crawl_runner=gate.ALTERNATE_RUNNER)
-        self.assertEqual(gate.choose_runner([arm], self.now), gate.PRIMARY_RUNNER)
+        self.assertEqual(gate.choose_runner([arm], self.now), gate.INDEPENDENT_RUNNER)
+        reserve = dict(arm, crawl_runner=gate.INDEPENDENT_RUNNER)
+        self.assertEqual(gate.choose_runner([reserve], self.now), gate.ALTERNATE_RUNNER)
+        self.assertEqual(gate.choose_runner([dict(reserve, sources=healthy)], self.now), gate.INDEPENDENT_RUNNER)
+        self.assertEqual(gate.choose_runner([dict(arm, **self.stamp(75))], self.now), gate.ALTERNATE_RUNNER)
         self.assertEqual(gate.choose_runner([dict(arm, sources=healthy)], self.now), gate.ALTERNATE_RUNNER)
         self.assertEqual(gate.choose_runner([dict(disrupted, sources=[{"crawl_ok": False, "errors": ["404 Not Found"]}] * 5 + healthy)], self.now), gate.PRIMARY_RUNNER)
         newer = dict(disrupted, updated_at=self.now.isoformat())
@@ -2883,10 +2893,10 @@ class IdentityAndSafetyTests(unittest.TestCase):
         self.assertEqual(soup.select_one(".brand-nav a[href='styrelsesnyt/']").get_text(strip=True), "Styrelsesnyt")
         self.assertIn("Unikke besøg seneste 30 dage", rows[1].get_text(" ", strip=True))
         self.assertIn("dage:&nbsp;<span id=\"visit-counter\"", html)
-        outage = soup.select_one("#sources > summary #outage-status")
+        outage = soup.select_one("header #outage-status")
         self.assertIsNotNone(outage)
         self.assertTrue(outage.has_attr("hidden"))
-        self.assertIsNone(soup.select_one("header #outage-status"))
+        self.assertIsNone(soup.select_one("#sources > summary #outage-status"))
         self.assertIn("const STALLED_MIN_AGE_MS = 2 * 60 * 60 * 1000", html)
         self.assertNotIn("Opdatering forsinket", html)
         self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], "https://example.dk/ministerienyt/")
@@ -3107,7 +3117,9 @@ class AuthorityTransitionTests(unittest.TestCase):
             self.assertEqual({p["id"] for p in shard["items"]}, {old.article_id, new.article_id})
             self.assertTrue(all(p["sources"] == self.group.casefold() for p in shard["items"]))
         rss = m.ET.fromstring(m.build_rss(entries, "https://example.dk/", "feed.xml", lookup, self.config))
-        self.assertEqual([node.findtext("source") for node in rss.findall("channel/item")], ["DMI", self.group])
+        self.assertEqual([node.findtext("category") for node in rss.findall("channel/item")], ["DMI", self.group])
+        self.assertEqual([node.findtext("link") for node in rss.findall("channel/item")], [old.url, new.url])
+        self.assertFalse(rss.findall("channel/item/source"))
 
     def test_combined_source_count_filters_and_component_warning(self):
         old = self.item("DMI", "2026-11-15", "old")
@@ -3148,6 +3160,120 @@ class AuthorityTransitionTests(unittest.TestCase):
         self.assertLess(date, m.ARCHIVE_START)
         soup.select_one("time")["datetime"] = "2026-10-01"
         self.assertEqual(m.date_from_soup(soup, source).date().isoformat(), "2026-10-01")
+
+
+class PublicationPolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 14, 8, tzinfo=timezone.utc)
+
+    def test_dst_does_not_confuse_reference_period_and_publication_date(self):
+        dst = next(x for x in m.load_sources_config(Path("agency_sources.json")) if x["name"] == "Danmarks Statistik")
+        soup = BeautifulSoup("""
+          <div class="release-row"><div class="rel-type-date">Nyt fra Danmarks Statistik / 8.1.2026</div>
+            <a href="/nyt/51517">Ledigheden steg i november 2025</a>
+            <div class="flash-text">Tallene gælder 1. november 2025.</div></div>
+          <div class="release-row"><div class="rel-type-date">Nyt fra Danmarks Statistik / 8.12.2025</div>
+            <a href="/nyt/12345">Prognose for 2026</a></div>""", "html.parser")
+        dates = [m.listing_fields(a, "https://www.dst.dk" + a["href"], dst["start_urls"][0], dst)[2] for a in soup.select("a")]
+        self.assertEqual([d.date().isoformat() for d in dates], ["2026-01-08", "2025-12-08"])
+
+    def test_socialministeriet_current_and_previous_article_paths(self):
+        source = next(s for s in m.load_sources_config(Path("sources.json")) if s["name"] == "Socialministeriet")
+        for path in ["2026/november/bred-aftale-om-sociale-indsatser/", "nyhedsarkiv/2026/maj/bred-aftale-om-sociale-indsatser/"]:
+            self.assertTrue(m.looks_like_article("https://sm.dk/nyheder/" + path, source))
+        self.assertFalse(m.looks_like_article("https://sm.dk/nyheder/2026/", source))
+
+    def test_common_outage_groups_only_related_partial_failures(self):
+        sources = [dict(name=str(i), start_urls=[f"https://s{i}.dk/"]) for i in range(10)]
+        rows = [m.SourceStatus(s["name"], s["start_urls"][0], listing_pages=int(i >= 4), public_warning=i < 6)
+                for i, s in enumerate(sources)]
+        rows[4].issue_since = rows[5].issue_since = self.now.isoformat()
+        rows[4].errors = ["ConnectTimeoutError"]
+        rows[5].unexpected_redirects = ["other.dk"]
+        page = BeautifulSoup(m.build_html([], "feed.xml", sources, rows), "html.parser")
+        self.assertIn("Én anden kilde", page.select_one("#sources .coverage-notice").get_text())
+        self.assertEqual(len(page.select(".source-warn")), 1)
+        self.assertIn("ændret adresse", page.select_one(".source-note").get_text())
+
+    def test_partial_archive_loss_cannot_replace_live_files(self):
+        from unittest.mock import patch
+        import pages_pipeline as pipe
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "minister/public").mkdir(parents=True)
+            older = dict(updated_at=self.now.isoformat(), total_archive_items=1000, healthy_sources=22)
+            newer = dict(older, total_archive_items=200)
+            with patch.object(pipe, "validate_public", side_effect=[newer, older]):
+                with self.assertRaisesRegex(ValueError, "10 %"):
+                    pipe.receive_live(root, root, root / "incoming", root / "site", "minister", "https://example.dk/")
+            self.assertFalse((root / "site").exists())
+
+    def test_notice_requires_time_and_distinct_slots_then_clears(self):
+        from unittest.mock import patch
+        import os
+        state = {}
+        for minutes, slot, ok, count, warn in [
+            (0, "A", False, 1, False), (10, "A", False, 1, False),
+            (30, "B", False, 2, False), (60, "C", False, 3, False),
+            (119, "D", False, 4, False), (120, "E", False, 5, True),
+            (130, "E", True, 0, False), (150, "F", False, 1, False)
+        ]:
+            row = m.SourceStatus("A", "https://a.dk", listing_pages=int(ok), self_test="pass" if ok else "fail")
+            m.publication_policy([row], state.get("sources", {}), self.now + m.timedelta(minutes=minutes), slot)
+            self.assertEqual((row.issue_slots, m.source_has_public_warning(row)), (count, warn))
+            with patch.dict(os.environ, {"MINISTERIENYT_SLOT": slot}):
+                state = m.update_source_state(state, [row])
+
+    def test_partial_coverage_and_real_fallback_are_distinguished(self):
+        old = {"A": {"issue_slots": 2, "issue_since": (self.now - m.timedelta(hours=3)).isoformat()}}
+        for warning in (False, True):
+            row = m.SourceStatus("A", "https://a.dk", listing_pages=1, article_candidates=12,
+                                 self_test="warn", public_warning=warning, errors=["503 unavailable"])
+            m.publication_policy([row], old, self.now, "C")
+            self.assertEqual(row.public_warning, warning)
+            self.assertNotIn("503", " ".join(m.public_source_notes(row)))
+            self.assertEqual(row.issue_slots, 3 if warning else 0)
+
+    def test_existing_outage_and_unexpected_redirect_are_not_hidden(self):
+        old = {"A": {"consecutive_failures": 5, "last_success_at": (self.now - m.timedelta(hours=3)).isoformat()}}
+        fail = m.SourceStatus("A", "https://a.dk", self_test="fail")
+        redirect = m.SourceStatus("B", "https://b.dk", listing_pages=1, unexpected_redirects=["other.dk"])
+        m.publication_policy([fail, redirect], old, self.now, "A")
+        self.assertTrue(fail.public_warning and redirect.public_warning)
+
+    def test_network_budget_visits_every_host(self):
+        from unittest.mock import patch
+        hosts = [dict(name=str(i), home_url=f"https://s{i}.dk/") for i in range(6)]
+        counts = m.Counter()
+        def visit(session, source, *args, **kw):
+            name = source["name"]
+            counts[name] += 1
+            return [], m.SourceStatus(name, source["home_url"], errors=["ConnectTimeoutError"])
+        with patch.object(m, "collect_source", visit), patch.object(m.time, "sleep"):
+            _, rows = m.collect_fresh_items(hosts, set(), fast=True)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual([counts[s["name"]] for s in hosts], [2, 2, 1, 1, 1, 1])
+
+    def test_invalid_archive_or_wrong_rss_cannot_be_published(self):
+        import pages_pipeline as pipe
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "archive").mkdir()
+            stamp = self.now.isoformat()
+            for name in pipe.PUBLIC_FILES:
+                (root / name).write_text("ok", encoding="utf-8")
+            (root / "index.html").write_text(f'data-updated="{stamp}"')
+            pipe.write_json(root / "status.json", {"updated_at": stamp, "display_items_after_deduplication": 1})
+            feed = root / "feed.xml"
+            feed.write_text("<rss><channel><item><link>https://a.dk</link></item></channel></rss>")
+            path = root / "archive/2026.json"
+            row = {"id": "a", "title": "Test", "url": "https://a.dk"}
+            for rows in ([], [row, row], [dict(row, id="")], [dict(row, url="https://b.dk")]):
+                pipe.write_json(path, {"count": len(rows), "items": rows, "year": 2026})
+                with self.assertRaises(ValueError):
+                    pipe.validate_public(root)
+            pipe.write_json(path, {"count": 1, "items": [row], "year": 2026})
+            self.assertEqual(pipe.validate_public(root)["updated_at"], stamp)
 
 
 if __name__ == "__main__":

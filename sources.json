@@ -336,19 +336,20 @@
   },
   {
     "name": "Socialministeriet",
-    "home_url": "https://www.sm.dk/",
+    "home_url": "https://sm.dk/",
     "start_urls": [
-      "https://www.sm.dk/nyheder"
+      "https://sm.dk/nyheder/"
     ],
     "article_prefixes": [
+      "/nyheder/2026/",
       "/nyheder/nyhedsarkiv/"
     ],
     "default_article_type": "Nyhed",
-    "rss_urls": [
-      "https://www.sm.dk/handlers/DynamicRss.ashx?id=d66aadb0-8d96-4027-9a8f-7a3176ad49f9"
-    ],
     "historical_start_urls": [
-      "https://www.sm.dk/nyheder/nyhedsarkiv/2026"
+      "https://sm.dk/nyheder/2026/"
+    ],
+    "sitemap_urls": [
+      "https://sm.dk/sitemap.xml"
     ],
     "ritzau_pressroom_id": 13560921,
     "ritzau_supplemental": true,

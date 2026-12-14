@@ -144,6 +144,27 @@ def validate_public(public: Path) -> dict:
     updated = datetime.fromisoformat(status["updated_at"])
     if updated.tzinfo is None or not any((public / "archive").glob("20[0-9][0-9].json")):
         raise ValueError("Visningen mangler tidsstempel eller årsarkiv.")
+    # Ældre, gemte visninger kan mangle optællingen. Alle nye har den.
+    if "display_items_after_deduplication" in status:
+        expected = status["display_items_after_deduplication"]
+        ids, urls = set(), []
+        for path in sorted((public / "archive").glob("20[0-9][0-9].json"), reverse=True):
+            part = read_json(path)
+            rows = part.get("items")
+            if (part.get("year") != int(path.stem) or not isinstance(rows, list) or not rows
+                    or len(rows) != part.get("count")):
+                raise ValueError(f"Ufuldstændigt årsarkiv: {path.name}")
+            for item in rows:
+                key = item.get("id")
+                if not key or key in ids or not item.get("title") or not item.get("url"):
+                    raise ValueError(f"Manglende artikeldata eller gentaget ID i {path.name}")
+                ids.add(key)
+                urls.append(item["url"])
+        feed = news.SafeET.parse(public / "feed.xml")
+        if len(urls) != expected or urls != [r.findtext("link") for r in feed.findall("./channel/item")]:
+            raise ValueError("Uoverensstemmelse mellem årsarkiv, status og RSS.")
+        if f'data-updated="{updated.isoformat()}"' not in (public / "index.html").read_text(encoding="utf-8"):
+            raise ValueError("Uoverensstemmelse mellem sidens og statusfilens tidsstempel.")
     return status
 
 
@@ -194,6 +215,8 @@ def receive_live(repo: Path, state: Path, result: Path, site: Path, view: str, b
         previous = validate_public(target / "public")
         current_stamp = datetime.fromisoformat(candidate["updated_at"])
         previous_stamp = datetime.fromisoformat(previous["updated_at"])
+        if candidate.get("total_archive_items", 0) < previous.get("total_archive_items", 0) * 0.9:
+            raise ValueError(f"{view}: arkivet er faldet mere end 10 %. Bevarer den seneste udgave.")
         if previous_stamp > current_stamp:
             raise ValueError(f"{view}: et nyere resultat er allerede gemt.")
     sibling = next(name for name in VIEW_PATHS if name != view)
