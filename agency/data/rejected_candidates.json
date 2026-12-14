@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-14T11:12:33.856971+00:00",
+  "generated_at": "2026-12-14T11:41:51.155292+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 495,
+  "total_rejected": 494,
   "summary_by_reason": {
     "before_archive_start": 479,
     "missing_safe_publication_date": 2,
-    "source_filter_mismatch": 14
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4860,16 +4860,6 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Ny ordning gør det muligt at ansætte udenlandsk arbejdskraft til en lavere beløbsgrænse",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Overenskomstordning-lancering",
-      "reason": "source_filter_mismatch",
-      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
-      "discovered_by": "Ny i Danmark API",
-      "detail": "",
-      "detected_date": "2026-12-14T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
