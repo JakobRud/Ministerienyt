@@ -796,6 +796,31 @@ class UpdateGateTests(unittest.TestCase):
         newer = dict(disrupted, updated_at=self.now.isoformat())
         self.assertEqual(gate.latest_runner_status(self.stamp(), newer), [newer])
 
+    def test_missing_slot_stops_reselecting_busy_reserve_before_65_minutes(self):
+        slot = gate.update_slot(self.now)
+        now = slot + m.timedelta(minutes=1)
+        for label in (gate.INDEPENDENT_RUNNER, gate.ALTERNATE_RUNNER):
+            previous = slot - m.timedelta(minutes=30)
+            status = dict(crawl_runner=label, crawl_slot=previous.isoformat(),
+                          updated_at=(previous + m.timedelta(minutes=9)).isoformat())
+            self.assertEqual(gate.choose_runner([status], now), label)
+            # Mellemste job fik ingen maskine. Sidste resultat er kun 52 minutter gammelt.
+            fallback = gate.choose_runner([status], now + m.timedelta(minutes=30))
+            self.assertIn(fallback, (gate.PRIMARY_RUNNER, gate.ALTERNATE_RUNNER))
+            self.assertNotEqual(fallback, label)
+            for bad in (None, "ugyldig", "2026-10-29T10:37:00"):
+                self.assertEqual(gate.choose_runner([dict(status, crawl_slot=bad)], now), label)
+
+    def test_reserve_leaves_repeated_dns_failure_but_not_one_off_or_http_failure(self):
+        for count, error, expected in ((1, "NameResolutionError", gate.INDEPENDENT_RUNNER),
+                                       (2, "Failed to resolve pet.dk", gate.ALTERNATE_RUNNER),
+                                       (3, "HTTP 404", gate.INDEPENDENT_RUNNER)):
+            row = dict(crawl_ok=False, errors=[error], issue_slots=count)
+            status = dict(self.stamp(), crawl_runner=gate.INDEPENDENT_RUNNER, sources=[row])
+            self.assertEqual(gate.choose_runner([status], self.now), expected)
+            self.assertEqual(gate.choose_runner([dict(status, crawl_runner=gate.PRIMARY_RUNNER)], self.now),
+                             gate.PRIMARY_RUNNER)
+
     def test_invalid_missing_or_future_status_never_blocks_update(self):
         slot = gate.update_slot(self.now)
         for bad in (None, {}, {"version": "8.0", "updated_at": "forkert"},

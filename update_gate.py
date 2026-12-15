@@ -14,7 +14,7 @@ AUDIT_SCHEDULE = "23 4 1 * *"
 DEGRADED_FRESH_MINUTES = 10
 PRIMARY_RUNNER = "ubuntu-latest"
 ALTERNATE_RUNNER = "ubuntu-24.04-arm"
-INDEPENDENT_RUNNER = "macos-15"
+INDEPENDENT_RUNNER = "macos-15-intel"
 RUNNERS = (PRIMARY_RUNNER, ALTERNATE_RUNNER, INDEPENDENT_RUNNER)
 VIEW_PATHS = {"minister": "", "agency": "styrelsesnyt/"}
 STATE_BRANCH = "ministerienyt-state"
@@ -42,13 +42,31 @@ def choose_runner(payloads: list[dict], now: datetime) -> str:
             continue
     labels = {p.get("crawl_runner", PRIMARY_RUNNER) for p in recent}
     last_runner = next((name for name in RUNNERS if labels == {name}), PRIMARY_RUNNER)
-    # En forsinket reserve må ikke vælges på ubestemt tid.
+    # Overspring en optaget reserve allerede efter ét helt manglende tidsrum.
+    # Et job uden tildelt maskine kan ikke selv gemme en fejlstatus.
+    if len(recent) == 1:
+        try:
+            last_slot = datetime.fromisoformat(recent[0]["crawl_slot"])
+            if last_slot.tzinfo and update_slot(now) - last_slot >= timedelta(hours=1):
+                return PRIMARY_RUNNER if last_runner == ALTERNATE_RUNNER else ALTERNATE_RUNNER
+        except (KeyError, ValueError, TypeError):
+            pass
+    # Sikkerhedsnet for status uden et gyldigt tidsrum.
     if recent and all(
         now - datetime.fromisoformat(p["updated_at"]) > timedelta(minutes=65) for p in recent
     ):
         return ALTERNATE_RUNNER
     for p in recent:
         active, failed = affected_sources(p)
+        # På reserven kan selv én kilde have et vedvarende DNS-problem.
+        # Tæl særskilte tidsrum, ikke gentagne hentninger i samme tidsrum.
+        if last_runner == INDEPENDENT_RUNNER and any(
+            isinstance(row.get("issue_slots"), int) and row["issue_slots"] >= 2
+            and any(marker in str(error).casefold() for error in row.get("errors", []) or []
+                    for marker in ("nameresolutionerror", "failed to resolve"))
+            for row in failed
+        ):
+            return ALTERNATE_RUNNER
         network = sum(any(
             marker in str(error).casefold()
             for error in row.get("errors", []) or []
@@ -102,7 +120,7 @@ def schedule_decision(payload: dict | None, now: datetime, slot: datetime) -> tu
 def read_public_status(base_url: str, view: str, now: datetime) -> dict:
     suffix = VIEW_PATHS[view] + "status.json"
     request = Request(f"{base_url.rstrip('/')}/{suffix}?t={int(now.timestamp())}",
-                      headers={"User-Agent": "Ministerienyt-update-check/8.2", "Cache-Control": "no-cache"})
+                      headers={"User-Agent": "Ministerienyt-update-check/8.2.1", "Cache-Control": "no-cache"})
     with urlopen(request, timeout=15) as response:
         payload = json.load(response)
     if not isinstance(payload, dict):

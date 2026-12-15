@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "8.2"
+APP_VERSION = "8.2.1"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -6327,6 +6327,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.2.1</strong><ul><li>Ved en udeblevet opdatering eller gentagne DNS-fejl på reserven skifter vi hurtigere driftsmiljø. Udgivelsen giver GitHub tid til at registrere de nye filer.</li></ul>'
         '<strong>v8.2</strong><ul><li>Ved større udfald samles beskeden, og næste hentning kan skifte driftsmiljø. Kortvarige problemer gemmes internt.</li><li>Sikker arkivsøgning, hurtigere periodevalg, tydeligere offlinebeskeder og bedre betjening på telefon og tablet.</li></ul>'
         '<strong>v8.1.1</strong><ul><li>Begge visninger opdateres hvert 30. minut døgnet rundt. GitHubs reserve springer allerede gennemførte tidsrum over.</li></ul>'
         '<strong>v8.1</strong><ul><li>Visningerne udgives uafhængigt. En langsom kilde eller arkivkontrol holder ikke den anden visning tilbage.</li><li>Opdateringer startes hver halve time kl. 06–18 og hver time resten af døgnet. Ved over to timer uden opdatering vises en driftsbemærkning.</li><li>Begge visninger starter med 10 nyheder. Knappen til flere nyheder indlæser op til 10 ad gangen.</li></ul>'
