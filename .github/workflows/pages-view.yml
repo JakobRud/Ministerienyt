@@ -113,6 +113,11 @@ jobs:
         with:
           name: github-pages-${{ inputs.view }}-${{ github.run_attempt }}
           path: site
+      # deploy-pages@v5 slår selv navnet op én gang, også lige efter upload.
+      # Giv GitHub tid til at registrere filen (actions/deploy-pages#451).
+      - name: Afvent registrering af Pages-pakken
+        if: steps.result.outputs.publishable == 'true'
+        run: sleep 30
       - id: deployment
         if: steps.result.outputs.publishable == 'true'
         uses: actions/deploy-pages@v5
