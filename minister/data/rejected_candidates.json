@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T09:14:19.612215+00:00",
+  "generated_at": "2026-12-15T10:39:01.946616+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 865,
+  "total_rejected": 866,
   "summary_by_reason": {
-    "before_archive_start": 865
+    "before_archive_start": 866
   },
   "rejected": [
     {
@@ -728,6 +728,16 @@
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "HTML",
       "detail": ""
+    },
+    {
+      "source": "Justitsministeriet",
+      "title": "Fire politidirektører til politiets topledelse",
+      "url": "https://www.justitsministeriet.dk/pressemeddelelse/fire-politidirektoerer-til-politiets-topledelse/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2015-07-07T09:30:37+00:00"
     },
     {
       "source": "Justitsministeriet",
