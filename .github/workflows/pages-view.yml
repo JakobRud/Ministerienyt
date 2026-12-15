@@ -52,6 +52,7 @@ jobs:
     timeout-minutes: ${{ inputs.mode == 'fast' && 40 || 90 }}
     outputs:
       artifact: ${{ steps.bundle.outputs.name }}
+      recovery_runner: ${{ steps.collect.outputs.recovery_runner }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -63,6 +64,7 @@ jobs:
         if: inputs.force && inputs.mode == 'fast'
         run: python regression_tests.py -q
       - name: Hent og test visningen
+        id: collect
         env:
           MINISTERIENYT_CRAWL_RUNNER: ${{ needs.check.outputs.runner }}
           MINISTERIENYT_SLOT: ${{ needs.check.outputs.slot }}
@@ -78,9 +80,49 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  recover:
+    needs: [check, crawl]
+    if: inputs.mode == 'fast' && needs.crawl.outputs.recovery_runner != ''
+    runs-on: ${{ needs.crawl.outputs.recovery_runner || 'ubuntu-latest' }}
+    permissions:
+      contents: read
+    timeout-minutes: 8
+    continue-on-error: true
+    outputs:
+      artifact: ${{ steps.ready.outputs.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v6
+        with:
+          name: ${{ needs.crawl.outputs.artifact }}
+          path: ${{ runner.temp }}/minister-candidate
+      - name: Hent kun de berørte kilder fra en anden maskine
+        id: retry
+        timeout-minutes: 6
+        env:
+          MINISTERIENYT_CRAWL_RUNNER: ${{ needs.crawl.outputs.recovery_runner }}
+          MINISTERIENYT_SLOT: ${{ needs.check.outputs.slot }}
+        run: python pages_pipeline.py recover --state "$RUNNER_TEMP/minister-state" --result "$RUNNER_TEMP/minister-candidate"
+      - uses: actions/upload-artifact@v5
+        if: steps.retry.outputs.improved == 'true'
+        with:
+          name: recovered-${{ inputs.view }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/minister-candidate
+          if-no-files-found: error
+          retention-days: 1
+      - id: ready
+        if: steps.retry.outputs.improved == 'true'
+        run: echo "name=recovered-$VIEW-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
   publish:
-    needs: crawl
-    if: inputs.mode == 'fast'
+    needs: [crawl, recover]
+    # En sprunget eller mislykket reserve må ikke blokere første gyldige visning.
+    if: "!cancelled() && inputs.mode == 'fast' && needs.crawl.result == 'success'"
     permissions:
       contents: write
       pages: write
@@ -103,7 +145,7 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v6
         with:
-          name: ${{ needs.crawl.outputs.artifact }}
+          name: ${{ needs.recover.result == 'success' && needs.recover.outputs.artifact || needs.crawl.outputs.artifact }}
           path: ${{ runner.temp }}/minister-candidate
       - name: Kombinér ny og senest bevaret visning
         id: result
