@@ -1,12 +1,11 @@
 {
-  "generated_at": "2026-12-14T23:47:31.909688+00:00",
+  "generated_at": "2026-12-15T00:11:50.943422+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 497,
+  "total_rejected": 495,
   "summary_by_reason": {
     "before_archive_start": 479,
-    "future_publication_date": 1,
-    "missing_safe_publication_date": 4,
-    "source_filter_mismatch": 13
+    "missing_safe_publication_date": 2,
+    "source_filter_mismatch": 14
   },
   "rejected": [
     {
@@ -4725,31 +4724,12 @@
       "detail": ""
     },
     {
-      "source": "Styrelsen for Grøn Arealomlægning og Vandmiljø",
-      "title": "Nu kan du søge om tilskud til minivådområder",
-      "url": "https://www.sgav.dk/alle-nyheder/nyheder/2026/dec/nu-kan-du-soege-om-tilskud-til-minivaadomraader",
-      "reason": "future_publication_date",
-      "reason_da": "Publiceringsdato ligger i fremtiden",
-      "discovered_by": "Sitemap",
-      "detail": "",
-      "detected_date": "2026-12-15T00:00:00+00:00"
-    },
-    {
       "source": "Den Uafhængige Politiklagemyndighed",
       "title": "Afgørelser",
       "url": "https://politiklagemyndigheden.dk/afgoerelser/",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
-      "detail": ""
-    },
-    {
-      "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "Den nationale sanktionsliste opdateret",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
       "detail": ""
     },
     {
@@ -4762,15 +4742,6 @@
       "detail": ""
     },
     {
-      "source": "Udlændingestyrelsen",
-      "title": "Den nationale sanktionsliste opdateret",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
-      "detail": ""
-    },
-    {
       "source": "Styrelsen for International Rekruttering og Integration",
       "title": "Asylsager vedrørende personer fra Iran berostilles ikke længere",
       "url": "https://www.nyidanmark.dk/da/Nyheder/2026/09/Asylsager-vedr%C3%B8rende-personer-fra-Iran-berostilles-ikke-l%C3%A6ngere",
@@ -4779,6 +4750,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-09-17T00:00:00+00:00"
+    },
+    {
+      "source": "Styrelsen for International Rekruttering og Integration",
+      "title": "Den nationale sanktionsliste opdateret",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2026-12-15T00:00:00+00:00"
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
