@@ -58,6 +58,11 @@ def choose_runner(payloads: list[dict], now: datetime) -> str:
         return ALTERNATE_RUNNER
     for p in recent:
         active, failed = affected_sources(p)
+        # Fortsæt på det net, som netop hentede en stor gruppe af kilderne.
+        recovered = p.get("network_recovered")
+        if (p.get("recovery_runner") in RUNNERS and isinstance(recovered, list)
+                and broad_failure(len(recovered), active)):
+            return p["recovery_runner"]
         # På reserven kan selv én kilde have et vedvarende DNS-problem.
         # Tæl særskilte tidsrum, ikke gentagne hentninger i samme tidsrum.
         if last_runner == INDEPENDENT_RUNNER and any(
@@ -120,7 +125,7 @@ def schedule_decision(payload: dict | None, now: datetime, slot: datetime) -> tu
 def read_public_status(base_url: str, view: str, now: datetime) -> dict:
     suffix = VIEW_PATHS[view] + "status.json"
     request = Request(f"{base_url.rstrip('/')}/{suffix}?t={int(now.timestamp())}",
-                      headers={"User-Agent": "Ministerienyt-update-check/8.2.1", "Cache-Control": "no-cache"})
+                      headers={"User-Agent": "Ministerienyt-update-check/8.2.2", "Cache-Control": "no-cache"})
     with urlopen(request, timeout=15) as response:
         payload = json.load(response)
     if not isinstance(payload, dict):

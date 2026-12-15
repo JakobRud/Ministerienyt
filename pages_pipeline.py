@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 import ministerier_nyheder as news
-from update_gate import STATE_BRANCH, VIEW_PATHS
+from update_gate import STATE_BRANCH, VIEW_PATHS, INDEPENDENT_RUNNER, ALTERNATE_RUNNER
 
 DATA_FILES = (
     "archive.json", "health.json", "source_state.json", "source_audit.json",
@@ -114,8 +114,15 @@ def crawl_view(repo: Path, state: Path, result: Path, view: str, mode: str, base
         copy_baseline(repo, view, data)
     include_audit(repo, view, data, state / view / "audit")
 
+    run_collector(repo, result, view, mode, base)
+
+
+def run_collector(repo: Path, result: Path, view: str, mode: str, base: str, *, recover=False):
+    data, public = result / "data", result / "public"
     url = base + VIEW_PATHS[view]
     flags = {"fast": ["--fast"], "deep": [], "full": ["--full-audit"]}[mode]
+    if recover:
+        flags.append("--recover-network")
     subprocess.run([
         sys.executable, str(repo / "ministerier_nyheder.py"),
         "--sources", str(repo / (prefix(view) + "sources.json")),
@@ -134,7 +141,12 @@ def crawl_view(repo: Path, state: Path, result: Path, view: str, mode: str, base
         "--alerts-output", str(data / "alerts.json"), *flags,
     ], cwd=repo, check=True)
     if mode == "fast":
-        validate_public(public)
+        status = validate_public(public)
+        if not recover and os.environ.get("GITHUB_OUTPUT") and news.network_targets(status):
+            runner = (ALTERNATE_RUNNER if status["crawl_runner"] == INDEPENDENT_RUNNER
+                      else INDEPENDENT_RUNNER)
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as file:
+                file.write(f"recovery_runner={runner}\n")
 
 
 def validate_public(public: Path) -> dict:
@@ -250,7 +262,7 @@ def receive_audit(state: Path, result: Path, view: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["crawl", "publish", "audit"])
+    parser.add_argument("command", choices=["crawl", "recover", "publish", "audit"])
     parser.add_argument("--state", required=True, type=Path)
     parser.add_argument("--result", required=True, type=Path)
     parser.add_argument("--site", default=Path("site"), type=Path)
@@ -260,6 +272,14 @@ def main() -> int:
     if view not in VIEW_PATHS:
         raise ValueError("Ukendt visning.")
     base = os.environ["PAGES_URL"].rstrip("/") + "/"
+    if args.command == "recover":
+        before = validate_public(args.result / "public")
+        run_collector(repo, args.result, view, "fast", base, recover=True)
+        after = validate_public(args.result / "public")
+        if after["healthy_sources"] > before["healthy_sources"] and os.getenv("GITHUB_OUTPUT"):
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as file:
+                file.write("improved=true\n")
+        return 0
     load_state(repo, args.state.resolve(), writable=args.command != "crawl")
     if args.command == "crawl":
         crawl_view(repo, args.state, args.result, view, os.environ["MODE"], base)

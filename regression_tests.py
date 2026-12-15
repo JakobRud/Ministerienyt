@@ -101,6 +101,48 @@ class CoverageRecoveryTests(unittest.TestCase):
         self.assertFalse(soup.select(".source-warn"))
 
 
+class NetworkRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.sources = [{"name": str(i), "home_url": f"https://{i}.example.dk/"} for i in range(10)]
+        rows = [m.SourceStatus(s["name"], s["home_url"], listing_pages=int(i > 4),
+                               errors=["ConnectTimeoutError"] if i < 4 else ["HTTP 404"] if i == 4 else [])
+                for i, s in enumerate(self.sources)]
+        self.first = m.health_payload(rows, [], {}, 0)
+        self.first["crawl_runner"] = gate.PRIMARY_RUNNER
+
+    def test_only_selected_network_failures_can_replace_original_results(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        results = [m.SourceStatus(str(i), "", listing_pages=int(i != 1)) for i in range(4)]
+        results[2].unexpected_redirects = ["Ukendt domæne"]
+        items = [SimpleNamespace(source=str(i)) for i in range(6)]
+        with patch.object(m, "collect_fresh_items", return_value=(items, results)) as fetch:
+            fresh, rows, improved = m.recover_network(self.sources, set(), {}, self.first)
+        self.assertEqual(fetch.call_args.args[0], self.sources[:4])
+        self.assertEqual(improved, {"0", "3"})
+        self.assertEqual([x.source for x in fresh], ["0", "3"])
+        self.assertEqual(rows[1].errors, ["ConnectTimeoutError"])
+        self.assertEqual(rows[4].errors, ["HTTP 404"])
+        self.assertEqual(rows[5].listing_pages, 1)
+        self.assertEqual(rows[0].recovery_errors, ["ConnectTimeoutError"])
+        self.assertEqual(len(rows), len(self.sources))
+
+    def test_dns_on_reserve_is_targeted_and_retired_or_http_are_excluded(self):
+        self.first["sources"][0]["retired_from"] = "2026-10-15"
+        self.first["sources"][1]["errors"] = ["NameResolutionError"]
+        self.assertFalse(m.network_targets(self.first))
+        self.first["crawl_runner"] = gate.INDEPENDENT_RUNNER
+        self.assertEqual(m.network_targets(self.first), {"1"})
+
+    def test_reuse_net_only_after_large_recovery(self):
+        now = datetime.now(timezone.utc)
+        self.first.update(network_recovered=["0","1","2","3"], recovery_runner=gate.INDEPENDENT_RUNNER,
+                          sources=[dict(row, crawl_ok=True) for row in self.first["sources"]])
+        self.assertEqual(gate.choose_runner([self.first], now), gate.INDEPENDENT_RUNNER)
+        self.first["network_recovered"] = ["0"]
+        self.assertEqual(gate.choose_runner([self.first], now), gate.PRIMARY_RUNNER)
+
+
 class FreshnessTests(unittest.TestCase):
     def test_warning_starts_just_after_two_hours_for_each_view(self):
         import shutil
@@ -868,7 +910,15 @@ class UpdateGateTests(unittest.TestCase):
         jobs = workflow["jobs"]
         self.assertNotIn("environment", jobs["crawl"])
         self.assertIn("environment", jobs["publish"])
-        self.assertEqual(jobs["publish"]["needs"], "crawl")
+        self.assertEqual(jobs["publish"]["needs"], ["crawl", "recover"])
+        self.assertEqual(jobs["recover"]["permissions"], {"contents": "read"})
+        self.assertNotIn("environment", jobs["recover"])
+        self.assertIn("needs.crawl.result == 'success'", jobs["publish"]["if"])
+        self.assertIn("!cancelled()", jobs["publish"]["if"])
+        self.assertEqual(jobs["store-audit"]["needs"], "crawl")
+        download = next(step for step in jobs["publish"]["steps"]
+                        if step.get("uses", "").startswith("actions/download-artifact@"))
+        self.assertIn("|| needs.crawl.outputs.artifact", download["with"]["name"])
         self.assertEqual(jobs["publish"]["concurrency"]["queue"], "max")
         self.assertEqual(jobs["publish"]["concurrency"], jobs["store-audit"]["concurrency"])
 

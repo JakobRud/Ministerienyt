@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "8.2.1"
+APP_VERSION = "8.2.2"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -6327,6 +6327,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.2.2</strong><ul><li>Ved fælles forbindelsesfejl prøver vi de berørte kilder fra et andet netværk før udgivelse. Vellykkede hentninger bevares.</li></ul>'
         '<strong>v8.2.1</strong><ul><li>Ved en udeblevet opdatering eller gentagne DNS-fejl på reserven skifter vi hurtigere driftsmiljø. Udgivelsen giver GitHub tid til at registrere de nye filer.</li></ul>'
         '<strong>v8.2</strong><ul><li>Ved større udfald samles beskeden, og næste hentning kan skifte driftsmiljø. Kortvarige problemer gemmes internt.</li><li>Sikker arkivsøgning, hurtigere periodevalg, tydeligere offlinebeskeder og bedre betjening på telefon og tablet.</li></ul>'
         '<strong>v8.1.1</strong><ul><li>Begge visninger opdateres hvert 30. minut døgnet rundt. GitHubs reserve springer allerede gennemførte tidsrum over.</li></ul>'
@@ -6801,8 +6802,44 @@ def load_sources_config(path: Path) -> list[dict]:
     return sources
 
 
+def network_targets(payload: dict) -> set[str]:
+    """Afgræns en ekstra hentning til forbindelsesudfald, aldrig HTTP- eller indholdsfejl."""
+    active = [r for r in payload["sources"] if not r.get("retired_from")]
+    failed = [SourceStatus(**{k: v for k, v in r.items() if k in SourceStatus.__dataclass_fields__})
+              for r in active if r.get("crawl_ok") is False]
+    dns = {s.name for s in failed if needs_dns_recovery(s)}
+    network = dns | {s.name for s in failed if connection_timeout(s)}
+    if broad_failure(len(network), len(active)):
+        return network
+    # På macOS kan DNS fejle for en enkelt myndighed i mange timer (fx PET).
+    return dns if payload.get("crawl_runner", "").startswith("macos-") else set()
+
+
+def recover_network(sources, known_urls, previous, first):
+    targets = network_targets(first)
+    names = [s["name"] for s in sources]
+    if not targets or names != [r["name"] for r in first["sources"]]:
+        raise ValueError("Ingen gyldig reservehentning til denne kildeliste.")
+    selected = [s for s in sources if s["name"] in targets]
+    fresh, retried = collect_fresh_items(selected, known_urls, previous, fast=True)
+    improved = {s.name: s for s in retried if s.name in targets and source_crawl_ok(s)
+                and not s.unexpected_redirects and not s.public_site_warning}
+    statuses = []
+    for row in first["sources"]:
+        name = row["name"]
+        if name in improved:
+            status = improved[name]
+            status.recovery_errors = (row.get("errors") or [])[:3] + (status.recovery_errors or [])
+            status.recovery_outcome = "recovered"
+        else:
+            status = SourceStatus(**{k: v for k, v in row.items() if k in SourceStatus.__dataclass_fields__})
+        statuses.append(status)
+    return [item for item in fresh if item.source in improved], statuses, set(improved)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--recover-network", action="store_true")
     parser.add_argument("--sources", default="sources.json")
     parser.add_argument("--archive", default="archive.json")
     parser.add_argument("--rss-output", default="site/feed.xml")
@@ -6863,10 +6900,24 @@ def main() -> int:
     }
     print(f"Eksisterende arkiv: {len(existing)} artikler.", file=sys.stderr)
 
-    fresh, statuses = collect_fresh_items(
-        sources, known_urls, previous_source_rows,
-        fast=bool(args.fast), full_audit=bool(args.full_audit),
-    )
+    first = None
+    if args.recover_network:
+        first = json.loads(Path(args.health_output).read_text(encoding="utf-8"))
+        if not args.fast or not os.getenv("MINISTERIENYT_SLOT") or first["crawl_slot"] != os.getenv("MINISTERIENYT_SLOT"):
+            raise ValueError("Reservehentning kræver samme tidsrum.")
+        fresh, statuses, improved = recover_network(sources, known_urls, previous_source_rows, first)
+        if not improved:
+            print("Ingen forbedring; den oprindelige visning bevares.")
+            return 0
+        refresh_sources.clear()
+        for row in json.loads(Path(args.rejected_log).read_text(encoding="utf-8"))["rejected"]:
+            key = (row["source"], canonical_url(row["url"]) or row["url"], row["reason"])
+            REJECTED_CANDIDATES.setdefault(key, row)
+    else:
+        fresh, statuses = collect_fresh_items(
+            sources, known_urls, previous_source_rows,
+            fast=bool(args.fast), full_audit=bool(args.full_audit),
+        )
     save_rejection_log(Path(args.rejected_log))
     print(f"Afvisningslog: {len(REJECTED_CANDIDATES)} kandidater.", file=sys.stderr)
     safe_existing, safe_fresh = prepare_refresh_merge(existing, fresh, statuses, refresh_sources)
@@ -6898,10 +6949,19 @@ def main() -> int:
     for output in (rss_output, html_output, health_output, diagnostics_output, diagnostics_html_output, alerts_output, source_audit_output, source_state_path):
         output.parent.mkdir(parents=True, exist_ok=True)
 
-    publication_policy(statuses, previous_source_rows, datetime.now(timezone.utc),
+    checked = statuses if first is None else [s for s in statuses if s.name in improved]
+    publication_policy(checked, previous_source_rows, datetime.now(timezone.utc),
                        os.getenv("MINISTERIENYT_SLOT", ""))
     previous_health = load_previous_health(health_output)
     health = health_payload(statuses, merged, previous_health, len(display_entries))
+    if first is not None:
+        # Ingen kunstig fornyelse af kilde- eller sidetid, ingen dobbelttælling.
+        health["sources"] = [row if row["name"] in improved else previous_health[row["name"]]
+                             for row in health["sources"]]
+        for key in ("updated_at", "crawl_runner", "crawl_slot", "crawl_slot_retry"):
+            health[key] = first[key]
+        health["recovery_runner"] = os.environ.get("MINISTERIENYT_CRAWL_RUNNER", "")
+        health["network_recovered"] = sorted(improved)
     health_output.write_text(json.dumps(health, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.status_output:
         status_output = Path(args.status_output)
@@ -6936,7 +6996,9 @@ def main() -> int:
     )
     diagnostics_output.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    new_source_state = update_source_state(previous_source_state, statuses)
+    new_source_state = update_source_state(previous_source_state, checked)
+    if first is not None:
+        new_source_state["sources"] = {**previous_source_rows, **new_source_state["sources"]}
     source_state_path.write_text(json.dumps(new_source_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     alerts = alerts_payload(new_source_state, statuses)
     alerts_output.write_text(json.dumps(alerts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
