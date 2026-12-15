@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T12:42:06.284714+00:00",
+  "generated_at": "2026-12-15T12:50:21.894876+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 492,
+  "total_rejected": 491,
   "summary_by_reason": {
-    "before_archive_start": 477,
+    "before_archive_start": 476,
     "missing_safe_publication_date": 2,
     "source_filter_mismatch": 13
   },
@@ -4560,9 +4560,9 @@
       "url": "https://tet.dk/tet-offentliggoer-redegoerelser-for-2023/",
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "RSS/Atom+HTML",
+      "discovered_by": "HTML",
       "detail": "",
-      "detected_date": "2024-06-26T00:00:00+00:00"
+      "detected_date": "2024-06-26T09:07:00+00:00"
     },
     {
       "source": "Tilsynet med Efterretningstjenesterne",
@@ -4613,16 +4613,6 @@
       "discovered_by": "RSS/Atom+HTML",
       "detail": "",
       "detected_date": "2025-03-24T00:00:00+00:00"
-    },
-    {
-      "source": "Tilsynet med Efterretningstjenesterne",
-      "title": "Økonomiske årsrapport for 2021",
-      "url": "https://tet.dk/oekonomiske-aarsrapport-for-2021/",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "HTML",
-      "detail": "",
-      "detected_date": "2022-04-21T06:58:16+00:00"
     },
     {
       "source": "Uddannelses- og Forskningsstyrelsen",
