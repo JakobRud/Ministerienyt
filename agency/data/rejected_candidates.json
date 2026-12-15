@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T17:43:50.785932+00:00",
+  "generated_at": "2026-12-15T18:13:13.026386+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 404,
+  "total_rejected": 403,
   "summary_by_reason": {
-    "before_archive_start": 402,
+    "before_archive_start": 401,
     "missing_safe_publication_date": 2
   },
   "rejected": [
@@ -56,15 +56,6 @@
       "source": "Beredskabsstyrelsen",
       "title": "Resultater fra ’Undersøgelse af kønskrænkende adfærd 2025’ og ’Værnepligtsundersøgelse 2025’",
       "url": "https://www.brs.dk/da/nyheder/2025/varnepligtsundersogelsen-2025/",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "Officiel ListPage API",
-      "detail": ""
-    },
-    {
-      "source": "Beredskabsstyrelsen",
-      "title": "Tjek din røgalarm",
-      "url": "https://www.brs.dk/da/nyheder/2025/tjek-din-rogalarm/",
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
       "discovered_by": "Officiel ListPage API",
