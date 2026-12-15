@@ -1,16 +1,6 @@
 {
-  "generated_at": "2026-12-15T11:43:27.970761+00:00",
+  "generated_at": "2026-12-15T12:11:04.585962+00:00",
   "threshold": 3,
-  "active_alerts": 1,
-  "alerts": [
-    {
-      "source": "PET",
-      "severity": "error",
-      "consecutive_failures": 22,
-      "message": "Kilden har fejlet teknisk i 22 kørsel(er) i træk.",
-      "errors": [
-        "Liste kunne ikke hentes: https://pet.dk/: HTTPSConnectionPool(host='pet.dk', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='pet.dk', port=443): Failed to resolve 'pet.dk' ([Errno 8] nodename nor servname provided, or not known)\"))"
-      ]
-    }
-  ]
+  "active_alerts": 0,
+  "alerts": []
 }
