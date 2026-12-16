@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "8.2.2"
+APP_VERSION = "8.3.1"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -331,6 +331,7 @@ class SourceStatus:
     retired_from: str = ""
     public_site_warning: str = ""
     recovery_outcome: str = ""
+    excluded_genres: list[str] | None = None
 
     def __post_init__(self) -> None:
         if self.methods is None:
@@ -3730,6 +3731,141 @@ def collect_nyidanmark_candidates(
     status.methods.append("Ny i Danmark API")
     return result, True
 
+def nationalbank_rows(soup):
+    """Pressearkivet indeholder også markedsmeddelelser. Kun /presse/arkiv/ tillades."""
+    for card in soup.select("dnb-tile[link][meta-data]"):
+        ref = json.loads(card["link"])
+        meta = json.loads(card["meta-data"])
+        stamp = nested_value(meta, "publishTime", "dateTime")
+        if not stamp or meta.get("type") not in (None, "", "Pressemeddelelse"):
+            continue
+        published = datetime.fromisoformat(stamp)
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=ZoneInfo("Europe/Copenhagen"))
+        yield ref.get("url"), ref.get("text"), published.isoformat(), card.get("text", "")
+
+
+def digital_health_rows(session, url, soup):
+    node = soup.select_one("dsd-newslistpage[data-json]")
+    if not node:
+        raise ValueError("Nyhedslisten mangler.")
+    model = json.loads(node["data-json"])
+    parent = model["parentKey"]
+    if not re.fullmatch(r"[a-fA-F0-9-]{36}", parent) or model["apiPrefix"] != "/assets-dsd/api":
+        raise ValueError("Ukendt konfiguration af nyhedslisten.")
+    endpoint = urljoin(url, "/assets-dsd/api/comp/dsd/newslist?parentKey=" + parent)
+    for row in fetch(session, endpoint).json():
+        intro = BeautifulSoup(row.get("manchet") or "", "html.parser").get_text(" ", strip=True)
+        yield row.get("link"), row.get("title"), row.get("date"), intro
+
+
+def institute_rows(session, url, soup, status, limit):
+    """Bevar titel, udgivelsestid og manchet fra det samme nyhedskort."""
+    for page in range(limit):
+        if page:
+            soup = html_soup(fetch(session, url + "?page=" + str(page)))
+        cards = soup.select(".node--type-news")
+        if not cards:
+            raise ValueError("Institut for Menneskerettigheder: ingen nyhedskort.")
+        status.listing_pages += 1
+        dates = []
+        for card in cards:
+            anchor = card.select_one("h3 a[href]")
+            stamp = card.select_one("time[datetime]")
+            if not anchor or not stamp:
+                append_error(status, "Nyhedskort mangler link eller dato.")
+                continue
+            date = stamp["datetime"]
+            dates.append(date[:10])
+            title = clean_text(anchor.get_text(" ", strip=True))
+            intro = card.select_one(".field-intro")
+            description = clean_text(intro.get_text(" ", strip=True)) if intro else ""
+            kind = card.select_one(".bundle-fieldnode")
+            if kind and clean_text(kind.get_text()).casefold() not in {"nyhed", "pressemeddelelse"}:
+                continue
+            if re.match(r"^(?:kronik|debat(?:indlæg)?|kommentar|invitation|tilmeld dig|kom til|"
+                        r"her kan du møde|præg menneskerettighedsdebatten på folkemødet|"
+                        r"studer menneskerettigheder|institut for menneskerettigheder (?:inviterer|søger))\b",
+                        title, re.I) or re.match(r"^(?:kronik:|debat(?:indlæg)?:|\d+ unge søges\b)", description, re.I):
+                continue
+            yield anchor["href"], title, date, description
+        if not soup.select_one('a[rel~="next"]') or (dates and max(dates) < ARCHIVE_START.date().isoformat()):
+            return
+    status.pagination_limited = True
+
+
+def institute_news_article(session, address, status):
+    # Oversigtskortet siger "Nyhed" selv ved kronikker. Genren står på artiklen.
+    status.article_fetches += 1
+    page = html_soup(fetch(session, address))
+    if not page.select_one("article h1"):
+        raise ValueError("Ingen artikeloverskrift.")
+    label = page.select_one("article .octo-slug")
+    genre = clean_text(label.get_text(" ", strip=True)).casefold() if label else ""
+    return not re.match(r"^(?:kronik|debat(?:indlæg)?|kommentar|replik|invitation|arrangement|konference|webinar)\b", genre)
+
+
+def collect_catalogue(session, source, known_urls, status, *, previous, fast, full_audit):
+    url = source["start_urls"][0]
+    kind = source["news_catalogue"]
+    items = {}
+    seen = set()
+    try:
+        soup = html_soup(fetch(session, url))
+        if kind == "nationalbank":
+            rows = nationalbank_rows(soup)
+        elif kind == "digital_health":
+            rows = digital_health_rows(session, url, soup)
+        elif kind == "human_rights":
+            initial = not previous.get("last_success_at") or previous.get("incomplete_scan")
+            limit = 60 if full_audit or initial else (2 if fast else 12)
+            status.excluded_genres = [] if full_audit else list(previous.get("excluded_genres") or [])[-256:]
+            rows = institute_rows(session, url, soup, status, limit)
+        else:
+            raise ValueError("Ukendt nyhedskatalog.")
+        for link, title, stamp, intro in rows:
+            address = normalize_url(urljoin(url, link or ""), keep_query=False)
+            if not address.startswith("https://") or not looks_like_article(address, source):
+                continue
+            title = clean_text((title or "").replace("\u00ad", ""))
+            published = parse_date(stamp or "")
+            if not published or published < ARCHIVE_START or is_generic_item_title(title, source["name"]):
+                continue
+            key = canonical_url(address)
+            if key in seen:
+                continue
+            seen.add(key)
+            if key in known_urls:
+                status.known_candidates_skipped += 1
+                continue
+            if kind == "human_rights":
+                fingerprint = hashlib.sha256((key + "\n" + title).encode()).hexdigest()[:32]
+                if fingerprint in status.excluded_genres:
+                    continue
+                try:
+                    if not institute_news_article(session, address, status):
+                        status.excluded_genres.append(fingerprint)
+                        continue
+                except (requests.RequestException, ValueError) as exc:
+                    append_error(status, f"Artikel kunne ikke genrekontrolleres: {address}: {exc}")
+                    if is_rate_limit_error(exc) or len(status.errors) >= 3:
+                        break
+                    continue
+            description = clean_text((intro or "").replace("\u00ad", ""))[:900]
+            items[key] = with_item_identity(Item(source["name"], title, address, published, description),
+                                            first_seen_at=datetime.now(timezone.utc))
+        if not seen and not status.listing_pages:
+            raise ValueError("Ingen genkendelige artikler i nyhedskataloget.")
+    except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError) as exc:
+        append_error(status, f"Nyhedskatalog kunne ikke hentes: {url}: {exc}")
+    if seen:
+        status.listing_pages = max(1, status.listing_pages)
+        status.methods.append("Nyheds-API" if kind == "digital_health" else "HTML")
+    status.article_candidates = len(seen)
+    status.fresh_items = status.accepted_new = len(items)
+    return sorted(items.values(), key=lambda item: item.published, reverse=True), status
+
+
 def collect_source(
     session: requests.Session,
     source: dict,
@@ -3741,6 +3877,11 @@ def collect_source(
 ) -> tuple[list[Item], SourceStatus]:
     status = SourceStatus(source["name"], source.get("home_url", source.get("start_urls", [""])[0]))
     status.fast_mode = fast
+
+    if source.get("news_catalogue"):
+        return collect_catalogue(session, source, known_urls, status,
+                                 previous=source_state or {},
+                                 fast=fast, full_audit=full_audit)
 
     umbraco_items, umbraco_ok = collect_umbraco_search_items(session, source, known_urls, status)
     if umbraco_ok and not source.get("umbraco_search_supplemental"):
@@ -4866,6 +5007,9 @@ def update_source_state(previous_payload: dict, statuses: list[SourceStatus]) ->
             "last_methods": list(dict.fromkeys(status.methods or [])),
             "last_errors": list(status.errors or []),
         })
+        if status.excluded_genres is not None:
+            row["excluded_genres"] = status.excluded_genres[-256:]
+            row["incomplete_scan"] = bool(status.errors)
         if status.recovery_outcome:
             row["last_recovery_at"] = now
             row["last_recovery_outcome"] = status.recovery_outcome
@@ -5087,6 +5231,8 @@ def source_presentation(
         if today < effective:
             continue
         members = transition["sources"]
+        if members and not any(member in lookup for member in members):
+            continue  # Visning med en afgrænset kildeliste.
         if not members or any(name not in lookup for name in members):
             raise ValueError("En myndighedssammenlægning refererer til en ukendt kilde.")
         name = transition["name"]
@@ -5095,12 +5241,16 @@ def source_presentation(
         for member in members:
             lookup[member]["_filter_name"] = name
             lookup[member]["_presentation_since"] = effective.isoformat()
-            aliases[member.casefold()] = name.casefold()
+            if member != name:
+                aliases[member.casefold()] = name.casefold()
         lookup[name] = group
         display_sources = [source for source in display_sources if source["name"] not in members]
         display_sources.append(group)
         component_statuses = [status_lookup[member] for member in members if member in status_lookup]
         combined = SourceStatus(name, group["home_url"])
+        active_members = [st for st in component_statuses if not st.retired_from]
+        if len(active_members) == 1:
+            combined.last_good = active_members[0].last_good
         for field in ("fresh_items", "archived_items", "listing_pages", "sitemap_files",
                       "article_candidates", "article_fetches", "known_candidates_skipped", "accepted_new"):
             setattr(combined, field, sum(getattr(status, field) for status in component_statuses))
@@ -5375,8 +5525,9 @@ def build_html(
         source_warning_label = f" · {quality_warning_count} {warning_word}"
     if broad:
         source_warning_label = f" · Delvis dækning: {failed_count} af {active_count} kilder kunne ikke hentes" + source_warning_label
-    if len(ministries) != active_count and not any(s.retired_from for s in statuses):
-        source_count_label = f"{active_count} kilder i {len(ministries)} grupper"
+    if agency_mode:
+        displayed = sum(not source_is_retired(source, presentation_at) for source in sources)
+        source_count_label = "1 myndighed" if displayed == 1 else f"{displayed} myndigheder"
     else:
         source_count_label = f"{len(ministries)} kilder"
 
@@ -6327,6 +6478,8 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.3.1</strong><ul><li>Ved gentagne forbindelsesfejl prøver vi de berørte kilder fra et andet netværk, også når kun få kilder er ramt.</li></ul>'
+        '<strong>v8.3</strong><ul><li>Styrelsesnyt har fået nyheder fra NSK, Digital Sundhed Danmark og Institut for Menneskerettigheder samt pressemeddelelser fra Danmarks Nationalbank.</li><li>Kildelisten tæller aktive myndigheder og samler fra 1. januar 2027 Sundhedsdatastyrelsen med Digital Sundhed Danmark. Tidligere artikler beholder deres afsender.</li></ul>'
         '<strong>v8.2.2</strong><ul><li>Ved fælles forbindelsesfejl prøver vi de berørte kilder fra et andet netværk før udgivelse. Vellykkede hentninger bevares.</li></ul>'
         '<strong>v8.2.1</strong><ul><li>Ved en udeblevet opdatering eller gentagne DNS-fejl på reserven skifter vi hurtigere driftsmiljø. Udgivelsen giver GitHub tid til at registrere de nye filer.</li></ul>'
         '<strong>v8.2</strong><ul><li>Ved større udfald samles beskeden, og næste hentning kan skifte driftsmiljø. Kortvarige problemer gemmes internt.</li><li>Sikker arkivsøgning, hurtigere periodevalg, tydeligere offlinebeskeder og bedre betjening på telefon og tablet.</li></ul>'
@@ -6417,6 +6570,7 @@ def health_payload(statuses: list[SourceStatus], items: list[Item], previous: di
     for status in statuses:
         status.archived_items = counts.get(status.name, 0)
         raw = asdict(status)
+        raw.pop("excluded_genres", None)
         raw["methods"] = list(dict.fromkeys(raw.get("methods") or []))
         crawl_ok = source_crawl_ok(status)
         ok = source_health_ok(status)
@@ -6811,8 +6965,12 @@ def network_targets(payload: dict) -> set[str]:
     network = dns | {s.name for s in failed if connection_timeout(s)}
     if broad_failure(len(network), len(active)):
         return network
-    # På macOS kan DNS fejle for en enkelt myndighed i mange timer (fx PET).
-    return dns if payload.get("crawl_runner", "").startswith("macos-") else set()
+    # Små grupper kan være utilgængelige i timevis fra ét net. Tæl forskellige
+    # opdateringstidspunkter, ikke genforsøg inden for samme tidsrum.
+    targets = {s.name for s in failed if s.name in network and (s.issue_slots or 0) >= 2}
+    if payload.get("crawl_runner", "").startswith("macos-"):
+        targets.update(dns)
+    return targets
 
 
 def recover_network(sources, known_urls, previous, first):

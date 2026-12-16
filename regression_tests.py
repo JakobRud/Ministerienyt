@@ -134,6 +134,26 @@ class NetworkRecoveryTests(unittest.TestCase):
         self.first["crawl_runner"] = gate.INDEPENDENT_RUNNER
         self.assertEqual(m.network_targets(self.first), {"1"})
 
+    def test_small_outage_retries_only_repeated_network_failures(self):
+        rows = self.first["sources"]
+        rows[0].update(issue_slots=2, errors=["Connection to host timed out. (connect timeout=12)"])
+        rows[1].update(issue_slots=3, errors=["NameResolutionError"])
+        rows[2].update(issue_slots=1, retry_attempts=3)
+        rows[3].update(issue_slots=6, retired_from="2026-10-15")
+        rows[4].update(issue_slots=7)  # HTTP 404
+        rows[5].update(issue_slots=3, errors=["ConnectTimeoutError"])  # fungerende reserve
+        for runner in gate.RUNNERS:
+            self.first["crawl_runner"] = runner
+            self.assertEqual(m.network_targets(self.first), {"0", "1"})
+
+    def test_same_slot_retry_does_not_trigger_extra_runner(self):
+        now = datetime.now(timezone.utc)
+        status = m.SourceStatus("PET", "https://pet.dk/", errors=["ConnectTimeoutError"])
+        old = {"PET": {"issue_slot": "a", "issue_slots": 1, "issue_since": now.isoformat()}}
+        for slot, expected in [("a", set()), ("b", {"PET"})]:
+            m.publication_policy([status], old, now, slot)
+            self.assertEqual(m.network_targets(m.health_payload([status], [], {}, 0)), expected)
+
     def test_reuse_net_only_after_large_recovery(self):
         now = datetime.now(timezone.utc)
         self.first.update(network_recovered=["0","1","2","3"], recovery_runner=gate.INDEPENDENT_RUNNER,
@@ -492,7 +512,7 @@ class RecoveryAndRetirementTests(unittest.TestCase):
         config = m.load_site_config(Path("agency_site_config.json"))
         planned = {row["name"] for row in config["authority_watchlist"]}
         active = {row["name"] for row in m.load_sources_config(Path("agency_sources.json"))}
-        self.assertEqual(planned, {"Dyrevelfærdskontrollen", "Digital Sundhed Danmark", "Styrelsen for Arealer og Vand"})
+        self.assertEqual(planned, {"Dyrevelfærdskontrollen", "Styrelsen for Arealer og Vand"})
         self.assertTrue(planned.isdisjoint(active))
 
 
@@ -1143,17 +1163,17 @@ class IdentityAndSafetyTests(unittest.TestCase):
         b = self.item("Klima-, Energi- og Forsyningsministeriet", title, "https://kefm.dk/b", "2026-08-20")
         self.assertTrue(m.duplicate_match(a, b))
 
-    def test_agency_config_has_exactly_79_unique_official_sources(self):
+    def test_agency_config_has_exactly_83_unique_official_sources(self):
         raw = json.loads(Path("agency_sources.json").read_text(encoding="utf-8"))
         sources = m.load_sources_config(Path("agency_sources.json"))
         names = [source["name"] for source in sources]
-        self.assertEqual(len(sources), 79)
+        self.assertEqual(len(sources), 83)
         self.assertEqual(len(names), len(set(names)))
         self.assertTrue(all(source.get("responsible_ministry") for source in sources))
         self.assertEqual(raw["defaults"]["max_listing_pages"], 12)
         self.assertEqual(
             sorted(source["responsible_ministry"] for source in sources).count("Justitsministeriet"),
-            9,
+            10,
         )
         for source in sources:
             self.assertTrue(source.get("start_urls"), source["name"])
@@ -3144,6 +3164,94 @@ class IdentityAndSafetyTests(unittest.TestCase):
         self.assertIn("En hentemetode fejlede, men en anden lykkedes.", html)
 
 
+class NewAgencyTests(unittest.TestCase):
+    def setUp(self):
+        self.sources = m.load_sources_config(Path("agency_sources.json"))
+        self.config = m.load_site_config(Path("agency_site_config.json"))
+        self.catalogues = {s["news_catalogue"]: s for s in self.sources if "news_catalogue" in s}
+
+    def run_catalogue(self, kind, *pages, known=None):
+        from unittest.mock import patch, Mock
+        def page(content):
+            response = Mock()
+            response.content = content.encode() if isinstance(content, str) else b""
+            response.headers = {}
+            response.json.return_value = content
+            return response
+        with patch.object(m, "fetch", side_effect=[page(p) for p in pages]) as fetch:
+            result = m.collect_source(None, self.catalogues[kind], known or set(), fast=True)
+        return result[0], result[1], fetch
+
+    def test_only_danish_press_releases_not_market_data_or_future_news(self):
+        def tile(path, stamp):
+            link = json.dumps(dict(url=path, text="Nyt om dansk økonomi"))
+            meta = json.dumps(dict(publishTime=dict(dateTime=stamp)))
+            return f"""<dnb-tile link='{link}' meta-data='{meta}' text="Manchet"></dnb-tile>"""
+        root = "/da/viden-og-nyheder/presse/"
+        stamp = "2026-03-10T09:00:00"
+        page = tile(root+"arkiv/2026/test-nyhed", stamp) + tile(root+"markedsmeddelelser/2026/stat", stamp)
+        page += tile(root+"arkiv/2099/fremtid", "2099-01-02T09:00:00")
+        items, st, _ = self.run_catalogue("nationalbank", page)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].published.isoformat(), "2026-03-10T08:00:00+00:00")
+        self.assertEqual(m.infer_article_type(items[0], self.catalogues["nationalbank"]), "Pressemeddelelse")
+        again, st, _ = self.run_catalogue("nationalbank", page, known={m.canonical_url(items[0].url)})
+        self.assertFalse(again)
+        self.assertTrue(m.source_crawl_ok(st))
+        self.assertEqual(st.known_candidates_skipped, 1)
+
+    def test_health_catalogue_uses_public_list_key_and_rejects_external_links(self):
+        key = "12345678-0000-0000-0000-000000000001"
+        data = json.dumps(dict(parentKey=key,apiPrefix="/assets-dsd/api"))
+        page = f"""<dsd-newslistpage data-json='{data}'></dsd-newslistpage>"""
+        path = self.catalogues["digital_health"]["article_prefixes"][0] + "titel/"
+        row = dict(title="Nyt om sundhedsdata", link=path, date="2026-01-02T00:00:00", manchet="<p>Tekst</p>")
+        items, st, fetch = self.run_catalogue("digital_health", page, [row, row, dict(row, link="https://example.org"+path)])
+        self.assertEqual([x.description for x in items], ["Tekst"])
+        self.assertEqual(fetch.call_args.args[1], "https://digitalsundheddanmark.dk/assets-dsd/api/comp/dsd/newslist?parentKey="+key)
+        _, st, fetch = self.run_catalogue("digital_health", page.replace("/assets-dsd/api", "//example.org"))
+        self.assertEqual(fetch.call_count, 1)
+        self.assertFalse(m.source_crawl_ok(st))
+
+    def test_institute_pagination_filters_genres_without_excluding_a_news_story_about_debate(self):
+        def card(slug, title):
+            return f"""<div class="node--type-news"><h3><a href="/nyheder/{slug}">{title}</a></h3>
+            <time datetime="2026-03-01T10:00:00Z"></time><div class="field-intro">{slug}</div></div>"""
+        pages = [card("kronik","KRONIK: Uddannelse")+card("debat","Debatindlæg: Nyt forslag")+'<a rel="next">Næste</a>',
+                 card("nyhed","Ny undersøgelse skaber debat")+card("tilmeld","Invitation til konference")]
+        pages[1] += card("opinion", "Verden forandrer sig")
+        pages += ['<article><h1>Ny undersøgelse skaber debat</h1></article>',
+                  '<article><div class="octo-slug">Kronik</div><h1>Verden forandrer sig</h1></article>']
+        items, st, fetch = self.run_catalogue("human_rights", *pages)
+        self.assertEqual(len(st.excluded_genres), 1)
+        self.assertEqual(st.article_fetches, 2)
+        self.assertEqual(m.update_source_state({}, [st])["sources"][st.name]["excluded_genres"], st.excluded_genres)
+        self.assertEqual([x.description for x in items], ["nyhed"])
+        self.assertTrue(fetch.call_args_list[1].args[1].endswith("?page=1"))
+        self.assertEqual(st.listing_pages, 2)
+
+    def test_new_year_keeps_original_byline_and_migrates_filters(self):
+        current, previous = "Digital Sundhed Danmark", "Sundhedsdatastyrelsen"
+        for stamp, count in (("2026-12-31T22:59:59Z",82), ("2026-12-31T23:00:00Z",81)):
+            now = datetime.fromisoformat(stamp)
+            statuses = [m.SourceStatus(s["name"], s["home_url"], methods=["HTML"], self_test="pass")
+                        for s in self.sources]
+            shown, _, lookup, aliases = m.source_presentation(self.sources, statuses, self.config, now)
+            self.assertEqual(len(shown), count)
+            html = m.build_html([], "feed.xml", self.sources, statuses, ui_config=self.config, presentation_at=now)
+            self.assertIn(f"({count} myndigheder)", html)
+            self.assertEqual(len(BeautifulSoup(html, "html.parser").select("#sources tbody tr")), count)
+            self.assertEqual(previous.casefold() in aliases, count == 81)
+        self.assertEqual(aliases[previous.casefold()], current.casefold())
+        self.assertNotIn(current.casefold(), aliases)
+        item = m.with_item_identity(m.Item(previous, "En tidligere historie om sundhed", "https://sundhedsdatastyrelsen.dk/nyheder/test",
+                                          datetime(2026, 3, 10, tzinfo=timezone.utc)))
+        card = m.display_entry_payload(m.DisplayEntry(item),lookup)
+        self.assertEqual(card["source"], previous)
+        self.assertEqual(card["id"], item.article_id)
+        self.assertIn(current.casefold(), card["sources"])
+
+
 class AuthorityTransitionTests(unittest.TestCase):
     def setUp(self):
         self.sources = m.load_sources_config(Path(__file__).with_name("agency_sources.json"))
@@ -3162,10 +3270,10 @@ class AuthorityTransitionTests(unittest.TestCase):
     def test_merger_uses_danish_midnight_and_keeps_crawl_sources(self):
         original = json.dumps(self.sources, sort_keys=True)
         before, _, _, aliases = m.source_presentation(self.sources, self.statuses, self.config, self.before)
-        self.assertEqual(len(before), 79)
+        self.assertEqual(len(before), 83)
         self.assertEqual(aliases, {})
         after, _, lookup, aliases = m.source_presentation(self.sources, self.statuses, self.config, self.after)
-        self.assertEqual(len(after), 78)
+        self.assertEqual(len(after), 82)
         self.assertEqual(sum(source["name"] == self.group for source in after), 1)
         self.assertNotIn("DMI", [source["name"] for source in after])
         self.assertNotIn("Klimadatastyrelsen", [source["name"] for source in after])

@@ -8,7 +8,7 @@
   "sources": [
     {
       "name": "Erhvervsstyrelsen",
-      "responsible_ministry": "Erhvervs- og Konkurrencekraftministeriet",
+      "responsible_ministry": "Erhvervsministeriet",
       "home_url": "https://erhvervsstyrelsen.dk/",
       "start_urls": ["https://erhvervsstyrelsen.dk/nyheder"],
       "article_url_regex": "^/[a-z0-9]+(?:-[a-z0-9]+){3,}/?$",
@@ -24,7 +24,7 @@
     },
     {
       "name": "Konkurrence- og Forbrugerstyrelsen",
-      "responsible_ministry": "Erhvervs- og Konkurrencekraftministeriet",
+      "responsible_ministry": "Erhvervsministeriet",
       "home_url": "https://www.kfst.dk/",
       "start_urls": [
         "https://www.kfst.dk/Menu/Presse",
@@ -39,7 +39,7 @@
     },
     {
       "name": "Forbrugerombudsmanden",
-      "responsible_ministry": "Erhvervs- og Konkurrencekraftministeriet",
+      "responsible_ministry": "Erhvervsministeriet",
       "home_url": "https://forbrugerombudsmanden.dk/",
       "start_urls": ["https://forbrugerombudsmanden.dk/menu/nyheder-og-presse/pressemeddelelser"],
       "article_prefixes": ["/pressemeddelelser/2026/"],
@@ -56,7 +56,7 @@
     },
     {
       "name": "Patent- og Varemærkestyrelsen",
-      "responsible_ministry": "Erhvervs- og Konkurrencekraftministeriet",
+      "responsible_ministry": "Erhvervsministeriet",
       "home_url": "https://www.dkpto.dk/",
       "start_urls": ["https://www.dkpto.dk/nyheder"],
       "article_url_regex": "^/nyheder/2026/",
@@ -65,7 +65,7 @@
     },
     {
       "name": "Søfartsstyrelsen",
-      "responsible_ministry": "Erhvervs- og Konkurrencekraftministeriet",
+      "responsible_ministry": "Erhvervsministeriet",
       "home_url": "https://www.soefartsstyrelsen.dk/",
       "start_urls": ["https://www.soefartsstyrelsen.dk/nyheder"],
       "article_url_regex": "^/nyheder/2026/",
@@ -76,7 +76,7 @@
     },
     {
       "name": "Nævnenes Hus",
-      "responsible_ministry": "Erhvervs- og Konkurrencekraftministeriet",
+      "responsible_ministry": "Erhvervsministeriet",
       "home_url": "https://naevneneshus.dk/",
       "start_urls": ["https://naevneneshus.dk/information-fra-naevnenes-hus/"],
       "article_prefixes": ["/information-fra-naevnenes-hus/"],
@@ -86,7 +86,7 @@
     },
     {
       "name": "Fødevarestyrelsen",
-      "responsible_ministry": "Erhvervs- og Konkurrencekraftministeriet",
+      "responsible_ministry": "Erhvervsministeriet",
       "home_url": "https://www.foedevarestyrelsen.dk/",
       "start_urls": [
         "https://www.foedevarestyrelsen.dk/nyheder/pressemeddelelser?Page=1",
@@ -905,6 +905,51 @@
       "article_date_selectors": [
         "time[datetime]:has([class*=\"ArticleDate_\"])"
       ]
+    },
+    {
+      "name": "National enhed for Særlig Kriminalitet (NSK)",
+      "responsible_ministry": "Justitsministeriet",
+      "home_url": "https://politi.dk/nsk",
+      "start_urls": [
+        "https://politi.dk/nyhedsliste?district=National-enhed-for-Saerlig-Kriminalitet"
+      ],
+      "article_prefixes": [
+        "/national-enhed-for-saerlig-kriminalitet/nyhedsliste/"
+      ],
+      "politi_news_district": "National-enhed-for-Saerlig-Kriminalitet"
+    },
+    {
+      "name": "Digital Sundhed Danmark",
+      "responsible_ministry": "Fællesoffentlig institution",
+      "home_url": "https://digitalsundheddanmark.dk/",
+      "start_urls": [
+        "https://digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/"
+      ],
+      "article_prefixes": [
+        "/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/"
+      ],
+      "news_catalogue": "digital_health"
+    },
+    {
+      "name": "Danmarks Nationalbank",
+      "responsible_ministry": "Uafhængig institution",
+      "home_url": "https://www.nationalbanken.dk/",
+      "start_urls": [
+        "https://www.nationalbanken.dk/da/viden-og-nyheder/presse"
+      ],
+      "article_url_regex": "^/da/viden-og-nyheder/presse/arkiv/20\\d{2}/[^/]+/?$",
+      "news_catalogue": "nationalbank",
+      "default_article_type": "Pressemeddelelse"
+    },
+    {
+      "name": "Institut for Menneskerettigheder",
+      "responsible_ministry": "Selvejende institution",
+      "home_url": "https://menneskeret.dk/",
+      "start_urls": [
+        "https://menneskeret.dk/nyheder"
+      ],
+      "article_url_regex": "^/nyheder/[^/]+/?$",
+      "news_catalogue": "human_rights"
     }
   ]
 }
