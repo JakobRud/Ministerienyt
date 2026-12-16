@@ -1,16 +1,6 @@
 {
-  "generated_at": "2026-12-16T15:43:55.749138+00:00",
+  "generated_at": "2026-12-16T16:12:51.458459+00:00",
   "threshold": 3,
-  "active_alerts": 1,
-  "alerts": [
-    {
-      "source": "Sundhedsdatastyrelsen",
-      "severity": "error",
-      "consecutive_failures": 9,
-      "message": "Kilden har fejlet teknisk i 9 kørsel(er) i træk.",
-      "errors": [
-        "Liste kunne ikke hentes: https://sundhedsdatastyrelsen.dk/nyheder: HTTPSConnectionPool(host='sundhedsdatastyrelsen.dk', port=443): Max retries exceeded with url: /nyheder (Caused by SSLError(SSLError(1, '[SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)')))"
-      ]
-    }
-  ]
+  "active_alerts": 0,
+  "alerts": []
 }
