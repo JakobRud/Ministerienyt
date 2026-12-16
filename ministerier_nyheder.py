@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "9.0"
+APP_VERSION = "9.0.1"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -6234,20 +6234,20 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   document.getElementById('reload-view').addEventListener('click', () => location.reload());
 
   function updateNewSummary() {
-    newSummary.disabled = true;
+    const n = combinedNewCount();
+    newOnly.textContent = n ? 'Kun nye (' + n + ')' : 'Kun nye';
+    newOnly.title = n ? 'Vis nyheder fundet siden sidste besøg' : 'Ingen nye markeret siden sidste besøg';
     if (both.checked && otherRecords) {
       const total = combinedNewCount();
-      newSummary.disabled = !total;
-      newSummary.textContent = total ? 'Nye i begge arkiver: '+total+' – vis dem' : 'Ingen nye markeret i de to arkiver.';
+      newSummary.textContent = total ? 'Nye i begge arkiver: '+total : 'Ingen nye markeret i de to arkiver.';
     } else if (!previousIds) {
       newSummary.textContent = 'Nye artikler markeres fra dit næste besøg.';
     } else if (newCount === 0) {
       newSummary.textContent = 'Ingen nye artikler siden dit sidste besøg.';
     } else {
       const when = visitText(lastVisit);
-      newSummary.disabled = false;
       newSummary.textContent = (newCount === 1 ? '1 ny artikel' : newCount + ' nye artikler') +
-        ' siden dit sidste besøg' + (when ? ' (' + when + ')' : '') + ' – vis dem';
+        ' siden dit sidste besøg' + (when ? ' (' + when + ')' : '');
     }
   }
   updateNewSummary();
@@ -6390,6 +6390,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     else if (hasFilters) count.textContent = totalMatching === 1 ? '1 resultat' : totalMatching + ' resultater';
     else count.textContent = totalMatching === 1 ? '1 artikel' : totalMatching + ' artikler';
     if (partial) count.textContent = shown + ' vist · ufuldstændigt arkiv';
+    empty.textContent = onlyNew && !combinedNewCount() ? newSummary.textContent : 'Ingen nyheder matcher dit filter.';
     empty.style.display = totalMatching || partial ? 'none' : 'block';
     loadMore.hidden = remaining === 0 || (partial && shown >= records.length);
     if (remaining > 0) {
@@ -6416,6 +6417,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
       favoritesMenu.scrollIntoView({behavior: 'smooth', block: 'center'});
       return;
     }
+    favoritesMenu.open = false;
     mineOnly.setAttribute('aria-pressed', mineOnly.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     if (mineOnly.getAttribute('aria-pressed') === 'true') sourceSelect.value = '';
     syncFavoritesUI();
@@ -6428,6 +6430,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
       topicsInput.focus();
       return;
     }
+    topicsMenu.open = false;
     topicsOnly.setAttribute(
       'aria-pressed',
       topicsOnly.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'
@@ -6461,6 +6464,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     applyFilters(false);
   });
   resetView.addEventListener('click', () => {
+    closePanels();
     clearExtra();
     search.value = sourceSelect.value = periodDays = selectedYear = '';
     for (const button of [newOnly, mineOnly, topicsOnly]) button.setAttribute('aria-pressed', 'false');
@@ -6520,13 +6524,6 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     saveFavorites();
     syncFavoritesUI();
     applyFilters(true);
-  });
-  newSummary.addEventListener('click', () => {
-    if (combinedNewCount() > 0) {
-      newOnly.setAttribute('aria-pressed', 'true');
-      applyFilters(true);
-      window.scrollTo({top: document.querySelector('main').offsetTop - 10, behavior: 'smooth'});
-    }
   });
   loadMore.addEventListener('click', () => {
     visibleLimit += PAGE_SIZE;
@@ -6675,6 +6672,12 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
         menu.querySelector('summary').focus();
         return;
       }
+      const expanded = document.querySelector('.disclosure[aria-expanded="true"]');
+      if (expanded) {
+        closePanels();
+        expanded.focus();
+        return;
+      }
       if (search.value) {
         search.value = '';
         applyFilters(true);
@@ -6696,6 +6699,8 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   });
   if (mobileNew) mobileNew.addEventListener('click', toggleNew);
   if (mobileFavorites) mobileFavorites.addEventListener('click', () => {
+    closePanels();
+    panel('filters9',true);
     favoritesMenu.open = true;
     document.querySelector('.hero').scrollIntoView({behavior: 'smooth', block: 'start'});
   });
@@ -6746,6 +6751,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v9.0.1</strong><ul><li>Kompakt topbjælke med opdateringstid, perioder og filtre. Vælg “Kun overskrifter” under Mere for et tættere overblik.</li></ul>'
         '<strong>v9.0</strong><ul><li>Søg i begge arkiver med flere ord, fraser, fravalg, datoer og type. Gem artikler og eksportér resultater til Excel.</li><li>Personlige RSS-valg, frivillige beskeder i åbne faner og mørkt tema. Forbedret kildekontrol og sortering.</li></ul>'
         '<strong>v8.4</strong><ul><li>Del et direkte link til en officiel artikel eller en filtreret visning via e-mail, LinkedIn eller enhedens delingsmenu.</li><li>Begge visninger har fået nye delingsbilleder og tydeligere sidetitler.</li></ul>'
         '<strong>v8.3.1</strong><ul><li>Ved gentagne forbindelsesfejl prøver vi de berørte kilder fra et andet netværk, også når kun få kilder er ramt.</li></ul>'
@@ -6797,7 +6803,6 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
         '<strong>v6.3</strong>',
         1,
     )
-    reader_html = '<div class="workbench">\n<div class="tools">\n<button id="filters9" type="button" aria-expanded="false" aria-controls="options9">Filtre</button>\n<label class="choice"><input type="checkbox" id="both" aria-label="Begge arkiver"><span>Begge<span class="wide9"> arkiver</span></span></label>\n<label class="choice"><input type="checkbox" id="saved-only"><span id="save-count">Gemte</span></label>\n<button id="tools9" type="button" aria-expanded="false" aria-controls="reader9" aria-label="Mere: værktøjer, RSS og tema"><span class="wide9">Værktøjer</span><span class="short9">Mere</span></button>\n</div>\n<section id="options9" hidden aria-label="Flere søgefiltre">\n<div class="tools"><label>Fra og med <input type="date" id="from-day" min="2026-01-01"></label>\n<label>Til og med <input type="date" id="to-day" min="2026-01-01"></label>\n<label>Type <select id="genre"><option value="">Alle typer</option><option>Nyhed</option><option>Pressemeddelelse</option><option>Rapport</option></select></label></div>\n<p id="search-tip">Alle ord skal være med, uanset rækkefølge. Brug “dansk økonomi” for en præcis frase og -skat for at udelade et ord.</p>\n</section>\n<section id="reader9" hidden aria-label="Værktøjer">\n<div class="tools"><button id="csv" type="button">Hent resultater som CSV</button>\n<label>Tema <select id="theme"><option value="auto">Følg enheden</option><option value="light">Lyst</option><option value="dark">Mørkt</option></select></label></div>\n<p>Gemte artikler, emner og valg gemmes kun i denne browser. CSV-filen indeholder alle match, også dem du ikke har foldet ud.</p>\n<h3>Følg med via RSS</h3>\n<div class="tools"><select id="rss-pick" aria-label="Vælg RSS-kilde eller emne"><option value="feed.xml">Hele denne visning</option></select>\n<a href="feed.xml" id="rss-url" target="_blank" rel="noopener">Åbn RSS</a>\n<button id="copy-rss" type="button">Kopiér RSS-link</button><button type="button" id="opml">Hent mine kilder (OPML)</button></div>\n<p>Vælg en kilde eller et fast emne fra denne visning. Importér OPML i din RSS-læser for at følge alle dine favoritkilder herfra.</p>\n<h3>Beskeder i browseren</h3>\n<button id="notify9" type="button" aria-pressed="false">Slå beskeder til</button>\n<p id="notify-info">Få besked om nye artikler fra dine valgte favoritter eller om dine gemte emner, mens denne visning er åben. Kræver browserens tilladelse. Enheder i dvale kan forsinke beskeder.</p>\n</section>\n<p hidden id="cross-hint">Kilder fra begge arkiver vises. Samme historie kan optræde i begge. Mine favoritter gælder denne visning.</p><p id="setting-status" role="status"></p><p id="cross-status" role="status"></p>\n</div>\n'
     token = str(ui_config.get("google_site_verification", "")).strip()
     verification = f'<meta name="google-site-verification" content="{token}">' if re.fullmatch(r"[a-zA-Z0-9_-]{10,256}", token) else ""
     ministry_active = " active" if not agency_mode else ""
@@ -6812,10 +6817,66 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     )
     return f'''<!doctype html>
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{robots_meta}{verification}<meta name="description" content="{esc(page_description)}">{social_meta}<meta name="theme-color" content="#5f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>{esc(page_title)}</title><link rel="alternate" type="application/rss+xml" title="{esc(site_name)} RSS" href="{feed_href}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<style>{style}{reader_style}</style><noscript><style>.workbench,.controls,.period-row,.year-row,.mobile-dock,.copy-link,.share-article,#share-view,#new-summary,#about-contact-open{{display:none!important}}</style></noscript></head><body>
-<div class="top"><div class="wrap">{brand_navigation}<div class="top-actions"><button id="install-app" class="install-app" type="button" hidden>Installér app</button></div></div></div>
-<header class="hero"><div class="wrap"><h1>{esc(page_heading)}</h1><div class="run-status"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Opdateret {esc(fmt_datetime_da(updated))}</span><span id="outage-status" class="outage-status" aria-live="polite" hidden></span><button type="button" class="text-button" id="reload-view" hidden>Genindlæs</button></div><div class="controls" role="search"><div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg i nyheder" aria-describedby="search-tip" aria-label="Søg i nyheder" autocomplete="off"></div><div><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div><div class="quick-actions"><button id="new-only" class="filter-button" type="button" aria-pressed="false">Kun nye</button><details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><input type="search" id="find-favorite" aria-label="Søg blandt kilder" placeholder="Søg blandt kilder"><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details><button id="share-view" aria-haspopup="dialog" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button></div></div><div class="period-row" role="group" aria-label="Tidsperiode"><span>Periode:</span><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div><div class="year-row" {'hidden' if len(available_years) < 2 else ''} role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div></div></header>
-<main class="wrap"><noscript><p>JavaScript er slået fra. Du kan læse de indlæste nyheder og åbne <a href="{feed_href}">hele RSS-feedet</a>.</p></noscript><div class="head"><div class="head-left"><h2>Nyhedsarkiv</h2><button id="new-summary" class="new-summary" type="button" disabled aria-live="polite"></button></div><div class="head-tools"><button type="button" class="text-button" id="reset-view" hidden>Nulstil filtre</button><p id="count" aria-live="polite" aria-atomic="true">{len(entries)} artikler</p></div></div>{reader_html}<div class="coverage-notice" id="archive-notice" role="status" hidden><span></span> <button type="button" id="retry-archive" class="text-button">Prøv igen</button></div><section class="list" id="list">{''.join(cards)}</section><button id="load-more" class="load-more" type="button" hidden>Vis flere nyheder</button><div class="empty" id="empty">Ingen nyheder matcher dit filter.</div><details class="sources" id="sources"><summary>Kilder og dækning <span class="source-count">({esc(source_count_label)}{esc(source_warning_label)})</span></summary><div class="sources-content">{incident_html}<p>{esc(dedup_explanation)} Kolonnen “Indhold” viser de artikeltyper, der findes i arkivet. “OK” betyder, at kilden kunne hentes. “Gemt” og “Afventer” viser seneste vellykkede hentning, hvis tidspunktet kendes. “Forsinket” og “Bemærkning” angiver vedvarende eller væsentlige problemer. “Arkiv” er en ophørt kilde.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th>{source_table_parent_header}<th>Indhold</th><th>Artikler</th><th>Status</th><th>Fundet via</th><th>Bemærkning</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div></div></details></main>
+<style>{style}{reader_style}</style><noscript><style>.workbench,.controls,.toolbar,.period-row,.year-row,.mobile-dock,.copy-link,.share-article,#share-view,#new-summary,#about-contact-open{{display:none!important}}</style></noscript></head><body>
+<div class="top"><div class="wrap">
+  {brand_navigation}
+  <div class="top-actions"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Opdateret {esc(fmt_datetime_da(updated))}</span>
+    <span class="time-small" title="{esc(fmt_datetime_da(updated))}"><span>Opdateret </span><time datetime="{esc(updated.isoformat())}">{updated.astimezone(DK):%H:%M}</time></span>
+  </div>
+</div></div>
+<header class="hero"><div class="wrap">
+  <h1 class="sr-only">{esc(page_heading)}</h1>
+  <div class="run-status"><span id="outage-status" class="outage-status" aria-live="polite" hidden></span><button type="button" class="text-button" id="reload-view" hidden>Genindlæs</button></div>
+  <div class="controls" role="search">
+    <div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg i nyheder" aria-describedby="search-tip" aria-label="Søg i nyheder" autocomplete="off"></div><div class="source-field"><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div>
+    <button id="new-only" class="filter-button" type="button" aria-pressed="false" aria-describedby="new-summary">Kun nye</button>
+    <span id="new-summary" class="sr-only" aria-live="polite"></span>
+    <button id="tools9" class="filter-button disclosure" type="button" aria-expanded="false" aria-controls="reader9" title="Del visning, hent CSV, vælg tema og følg nyheder">Mere</button>
+  </div>
+  <div class="toolbar">
+    <div class="period-row" role="group" aria-label="Tidsperiode"><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div>
+    <button id="filters9" class="filter-button disclosure" type="button" aria-expanded="false" aria-controls="options9" title="Begge arkiver, gemte artikler, favoritter, emner, dato og type">Filtre</button>
+    <div class="result-meta">
+      <button type="button" class="text-button" id="reset-view" hidden>Nulstil filtre</button>
+      <p id="count" aria-live="polite" aria-atomic="true">{len(entries)} artikler</p>
+    </div>
+  </div>
+  <div id="active-filters" role="group" aria-label="Aktive filtre"></div>
+  <div class="workbench">
+<section id="options9" hidden aria-label="Flere søgefiltre">
+<div class="tools personal">
+  <label class="choice"><input type="checkbox" id="both">Begge arkiver</label>
+  <label class="choice"><input type="checkbox" id="saved-only"><span id="save-count">Gemte</span></label>
+  <details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><input type="search" id="find-favorite" aria-label="Søg blandt kilder" placeholder="Søg blandt kilder"><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details>
+</div>
+<div class="year-row" {'hidden' if len(available_years) < 2 else ''} role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div>
+<div class="tools dates"><label>Fra og med <input type="date" id="from-day" min="2026-01-01"></label>
+<label>Til og med <input type="date" id="to-day" min="2026-01-01"></label>
+<label>Type <select id="genre"><option value="">Alle typer</option><option>Nyhed</option><option>Pressemeddelelse</option><option>Rapport</option></select></label></div>
+<p hidden id="cross-hint">Kilder fra begge arkiver vises. Samme historie kan optræde i begge. Mine favoritter gælder denne visning.</p>
+<p id="search-tip">Alle ord skal være med, uanset rækkefølge. Brug “dansk økonomi” for en præcis frase og -skat for at udelade et ord.</p>
+</section>
+<section id="reader9" hidden aria-label="Værktøjer">
+<div class="tools"><button id="share-view" aria-haspopup="dialog" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button><button id="csv" type="button">Hent resultater som CSV</button>
+<label class="choice"><input type="checkbox" id="short-list">Kun overskrifter</label>
+<button id="install-app" class="install-app" type="button" hidden>Installér app</button>
+<label>Tema <select id="theme"><option value="auto">Følg enheden</option><option value="light">Lyst</option><option value="dark">Mørkt</option></select></label></div>
+<p>Gemte artikler, emner og valg gemmes kun i denne browser. CSV-filen indeholder alle match, også dem du ikke har foldet ud.</p>
+<h3>Følg med via RSS</h3>
+<div class="tools"><select id="rss-pick" aria-label="Vælg RSS-kilde eller emne"><option value="feed.xml">Hele denne visning</option></select>
+<a href="feed.xml" id="rss-url" target="_blank" rel="noopener">Åbn RSS</a>
+<button id="copy-rss" type="button">Kopiér RSS-link</button><button type="button" id="opml">Hent mine kilder (OPML)</button></div>
+<p>Vælg en kilde eller et fast emne fra denne visning. Importér OPML i din RSS-læser for at følge alle dine favoritkilder herfra.</p>
+<h3>Beskeder i browseren</h3>
+<button id="notify9" type="button" aria-pressed="false">Slå beskeder til</button>
+<p id="notify-info">Få besked om nye artikler fra dine valgte favoritter eller om dine gemte emner, mens denne visning er åben. Kræver browserens tilladelse. Enheder i dvale kan forsinke beskeder.</p>
+</section>
+<p id="setting-status" role="status"></p><p id="cross-status" role="status"></p>
+</div>
+
+</div></header>
+<main class="wrap"><noscript><p>JavaScript er slået fra. Du kan læse de indlæste nyheder og åbne <a href="{feed_href}">hele RSS-feedet</a>.</p></noscript>
+<div class="coverage-notice" id="archive-notice" role="status" hidden><span></span> <button type="button" id="retry-archive" class="text-button">Prøv igen</button></div><section class="list" id="list" aria-label="Nyheder">{''.join(cards)}</section><button id="load-more" class="load-more" type="button" hidden>Vis flere nyheder</button><div class="empty" id="empty">Ingen nyheder matcher dit filter.</div><details class="sources" id="sources"><summary>Kilder og dækning <span class="source-count">({esc(source_count_label)}{esc(source_warning_label)})</span></summary><div class="sources-content">{incident_html}<p>{esc(dedup_explanation)} Kolonnen “Indhold” viser de artikeltyper, der findes i arkivet. “OK” betyder, at kilden kunne hentes. “Gemt” og “Afventer” viser seneste vellykkede hentning, hvis tidspunktet kendes. “Forsinket” og “Bemærkning” angiver vedvarende eller væsentlige problemer. “Arkiv” er en ophørt kilde.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th>{source_table_parent_header}<th>Indhold</th><th>Artikler</th><th>Status</th><th>Fundet via</th><th>Bemærkning</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div></div></details></main>
 <footer><div class="wrap"><div class="footer-row footer-about"><span class="footer-about-long">{esc(footer_about)}</span><span class="footer-about-short">{esc(footer_about_mobile)}</span></div><div class="footer-row footer-meta"><a href="{feed_href}">RSS-feed</a><span class="footer-sep" aria-hidden="true">·</span>{about_contact_button}<span class="footer-sep" aria-hidden="true">·</span>{changelog_html}{visit_counter_html}</div></div></footer>
 {about_contact_dialog}
 <dialog id="share-dialog" aria-labelledby="share-heading" aria-describedby="share-detail">

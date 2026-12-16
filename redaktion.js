@@ -64,7 +64,7 @@
     const active=saved.has(r.key);
     btn.textContent=active?'★ Gemt':'☆ Gem';
     btn.setAttribute('aria-pressed',String(active));
-    btn.setAttribute('aria-label',(active?'Fjern fra gemte: ':'Gem: ')+r.title);
+    btn.setAttribute('aria-label',(active?'Gemt – fjern fra gemte: ':'Gem: ')+r.title);
   }
   function draw(record, terms){
     const card=createCard(record);
@@ -152,16 +152,77 @@
     return otherPromise;
   }
   function localStorageSafe(key){try{return localStorage.getItem(key);}catch{return null;}}
+  // Afslut paneler uden at nulstille læserens valg.
   const panel=(name,open)=>{
     const button=byId(name);
     button.setAttribute('aria-expanded',String(open));
     byId(button.getAttribute('aria-controls')).hidden=!open;
   };
+  function closePanels(){
+    favoritesMenu.open=topicsMenu.open=false;
+    panel('filters9',false);
+    panel('tools9',false);
+  }
   for(const name of ['filters9','tools9']) byId(name).onclick=()=>{
     const open=byId(name).getAttribute('aria-expanded')!=='true';
-    panel(name,open);
+    closePanels();
+    if(open) panel(name,true);
     if(open && name==='tools9') loadFeeds();
   };
+  for (const [menu,other] of [[favoritesMenu,topicsMenu],[topicsMenu,favoritesMenu]]) {
+    menu.addEventListener('toggle',()=>{if(menu.open) other.open=false;});
+  }
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('.favorites-menu, #mobile-favorites')){
+      favoritesMenu.open=topicsMenu.open=false;
+    }
+  });
+  const shortKey='ministerienyt.compactTitles.v1';
+  const shortList=byId('short-list');
+  function setShort(on){
+    shortList.checked=on;
+    list.classList.toggle('headlines',on);
+  }
+  setShort(readLocal(shortKey,false)===true);
+  shortList.onchange=()=>{
+    setShort(shortList.checked);
+    storeLocal(shortKey,shortList.checked);
+    activeFilters();
+  };
+  window.addEventListener('storage',e=>{
+    if(e.key===shortKey) setShort(readLocal(shortKey,false)===true);
+  });
+  function activeFilters(){
+    const area=byId('active-filters');
+    const fragment=document.createDocumentFragment();
+    const add=(name,clear,detail=name)=>{
+      const tag=document.createElement('button');
+      tag.type='button';
+      tag.textContent=name+' ×';
+      tag.title=detail;
+      tag.setAttribute('aria-label',name+' – fjern filter'+(name===detail?'':': '+detail));
+      tag.onclick=()=>{
+        clear();
+        applyFilters(true).then(()=>byId('filters9').focus({preventScroll:true}));
+      };
+      fragment.append(tag);
+    };
+    if(both.checked) add('Begge arkiver',()=>{both.checked=false;requestedSource='';});
+    if(savedOnly.checked) add('Gemte',()=>{savedOnly.checked=false;});
+    if(mineOnly.getAttribute('aria-pressed')==='true')
+      add(FAVORITES_LABEL,()=>mineOnly.setAttribute('aria-pressed','false'),[...favorites].join(', '));
+    if(topicsOnly.getAttribute('aria-pressed')==='true')
+      add('Mine emner',()=>topicsOnly.setAttribute('aria-pressed','false'),topics.join(', '));
+    if(genre.value) add(genre.value,()=>{genre.value='';});
+    const dateLabel=value=>value.split('-').reverse().join('.');
+    if(fromDay.value) add('Fra '+dateLabel(fromDay.value),()=>{fromDay.value='';});
+    if(toDay.value) add('Til '+dateLabel(toDay.value),()=>{toDay.value='';});
+    if(selectedYear) add(selectedYear,()=>{selectedYear='';});
+    area.replaceChildren(fragment);
+    byId('filters9').classList.toggle('has-filter',area.childElementCount>0);
+    const compact=shortList.checked;
+    byId('tools9').title=compact?'Kun overskrifter er slået til. Skift visning under Mere.':'Del visning, hent CSV, vælg tema og følg nyheder';
+  }
   function extraFilters(){return both.checked || savedOnly.checked || fromDay.value || toDay.value || genre.value;}
   function extraNotes(){
     return [both.checked?'Begge arkiver':'',genre.value,fromDay.value?'Fra '+fromDay.value:'',toDay.value?'Til '+toDay.value:''].filter(Boolean);
@@ -169,10 +230,9 @@
   function updateControls(){
     const nSaved=[...saved].filter(k=>both.checked||k.startsWith(SITE_NAME+':')).length;
     byId('save-count').textContent=nSaved?'Gemte ('+nSaved+')':'Gemte';
-    const number=[fromDay.value,toDay.value,genre.value].filter(Boolean).length;
-    byId('filters9').textContent=number?'Filtre ('+number+')':'Filtre';
+    activeFilters();
     if(!both.checked) crossInfo.textContent='';
-    if(!number || !fromDay.value || !toDay.value || fromDay.value<=toDay.value){
+    if(!fromDay.value || !toDay.value || fromDay.value<=toDay.value){
       if(info.textContent.startsWith('Fra-dato')) info.textContent='';
     }else info.textContent='Fra-dato skal være før eller lig med til-dato.';
     byId('cross-hint').hidden=!both.checked;
@@ -181,7 +241,6 @@
     fromDay.value=p.get('fra')||''; toDay.value=p.get('til')||''; genre.value=p.get('type')||'';
     both.checked=p.get('begge')==='1';
     if(both.checked)requestedSource=currentSource(p.get('kilde')||'');
-    if(fromDay.value||toDay.value||genre.value) panel('filters9',true);
   }
   function extraParams(url){
     for(const [k,v] of Object.entries({fra:fromDay.value,til:toDay.value,type:genre.value,begge:both.checked?'1':''}))
