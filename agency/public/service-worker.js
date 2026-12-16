@@ -1,4 +1,4 @@
-const CACHE = 'styrelsesnyt-v8.4';
+const CACHE = 'styrelsesnyt-v9.0';
 const CACHE_PREFIX = 'styrelsesnyt-v';
 const ROOT = new URL(self.registration.scope).pathname;
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
@@ -42,6 +42,10 @@ async function networkFirst(request, key, year) {
     return Response.error();
   }
 }
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(self.registration.scope));
+});
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
