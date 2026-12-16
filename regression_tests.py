@@ -483,8 +483,8 @@ class RecoveryAndRetirementTests(unittest.TestCase):
 
     def test_retirement_uses_danish_date_and_keeps_source_in_archive_config(self):
         source = next(s for s in m.load_sources_config(Path("agency_sources.json")) if s["name"] == "Sundhedsdatastyrelsen")
-        self.assertFalse(m.source_is_retired(source, datetime(2026, 12, 31, 22, 59, tzinfo=timezone.utc)))
-        self.assertTrue(m.source_is_retired(source, datetime(2026, 12, 31, 23, 0, tzinfo=timezone.utc)))
+        self.assertFalse(m.source_is_retired(source, datetime(2026, 12, 15, 22, 59, tzinfo=timezone.utc)))
+        self.assertTrue(m.source_is_retired(source, datetime(2026, 12, 15, 23, 0, tzinfo=timezone.utc)))
 
     def test_retired_source_is_not_fetched_or_marked_fresh_or_alerted(self):
         from unittest.mock import patch, MagicMock
@@ -3013,7 +3013,7 @@ class IdentityAndSafetyTests(unittest.TestCase):
         )
         self.assertIn("['today', '3', '7', '30']", html)
         self.assertIn("timeZone: 'Europe/Copenhagen'", html)
-        self.assertIn("copenhagenDateKey(published) === todayKey", html)
+        self.assertIn("record.day === todayKey", html)
 
     def test_archive_years_roll_forward_only_when_the_year_begins(self):
         source = {
@@ -3232,7 +3232,7 @@ class NewAgencyTests(unittest.TestCase):
 
     def test_new_year_keeps_original_byline_and_migrates_filters(self):
         current, previous = "Digital Sundhed Danmark", "Sundhedsdatastyrelsen"
-        for stamp, count in (("2026-12-31T22:59:59Z",82), ("2026-12-31T23:00:00Z",81)):
+        for stamp, count in (("2026-12-15T22:59:59Z",82), ("2026-12-15T23:00:00Z",81), ("2026-12-31T23:00:00Z",81)):
             now = datetime.fromisoformat(stamp)
             statuses = [m.SourceStatus(s["name"], s["home_url"], methods=["HTML"], self_test="pass")
                         for s in self.sources]
@@ -3505,6 +3505,79 @@ class SearchAndSharingTests(unittest.TestCase):
             self.assertNotIn("application/ld+json", hidden)
             pipe.write_sitemap(folder, base)
             self.assertEqual(urls(), [base])
+
+
+class EditionNineTests(unittest.TestCase):
+    def test_independent_hosts_but_not_one_shared_api(self):
+        rows = [m.SourceStatus(str(i), f"https://{i}.dk/",
+                errors=["ConnectTimeoutError"] if i < 4 else ["HTTP 502"] if i == 4 else [],
+                listing_pages=int(i>4)) for i in range(83)]
+        data=m.health_payload(rows,[],{},0)
+        self.assertEqual(m.network_targets(data), {"0","1","2","3"})
+        for row in data["sources"][:4]:
+            row["errors"]=["HTTPSConnectionPool(host='shared.dk', port=443): ConnectTimeoutError"]
+        self.assertFalse(m.network_targets(data))
+
+    def test_redirect_to_home_with_success_status(self):
+        src={"home_url":"https://myndighed.dk/", "start_urls":["https://myndighed.dk/nyt/"]}
+        old="https://myndighed.dk/nyt/test"
+        for target in ["https://ny.dk/","https://myndighed.dk/nyt/"]:
+            self.assertEqual(m.link_verdict(old,target,200,src),"redirect_to_front_or_listing")
+        self.assertEqual(m.link_verdict(old,old,503,src),"inconclusive")
+        self.assertEqual(m.link_verdict(old,old,410,src),"missing")
+
+    def test_danish_year_boundary_and_fallback_sort_in_both_views(self):
+        for prefix in ("","agency_"):
+            sources=m.load_sources_config(Path(prefix+"sources.json"))
+            source=sources[0]
+            lookup={source["name"]:source}
+            cfg=m.load_site_config(Path(prefix+"site_config.json"))
+            def row(title, stamp, seen):
+                i=m.Item(source["name"], title, "https://example.dk/"+title,datetime.fromisoformat(stamp),"Kort tekst",
+                         title,datetime.fromisoformat(seen))
+                return m.DisplayEntry(i)
+            a=row("A","2026-12-31T23:10:00Z","2027-01-02T03:00:00Z")
+            b=row("B","2027-01-01T00:00:00Z","2027-01-01T13:00:00Z")
+            c=row("C","2027-01-01T12:00:00Z","2027-01-01T17:00:00Z")
+            d=row("D","2026-12-31T00:00:00Z","2027-01-01T20:00:00Z")
+            rows=[a,b,c,d]
+            ordered=sorted(rows,key=m.display_order,reverse=True)
+            self.assertEqual([x.primary.title for x in ordered],list("BCAD"))
+            with TemporaryDirectory() as work:
+                folder=Path(work)
+                parts=m.write_archive_shards(folder,rows,lookup)
+                self.assertEqual([(x['year'],x['count']) for x in parts],[(2027,3),(2026,1)])
+                m.write_reader_assets(folder,rows,lookup,parts,'https://example.dk/',cfg,c.primary.published)
+                reader=json.loads((folder/'reader.json').read_text())
+                feed=m.ET.parse(folder/reader['feeds'][0]['path'])
+                self.assertTrue(feed.findtext("channel/item/link").endswith("/B"))
+                doc=BeautifulSoup(m.build_html(rows,"feed.xml",[source],[],ui_config=cfg,archive_shards=parts),"html.parser")
+                self.assertEqual([x['data-id'] for x in doc.select('.card')],list('BCAD'))
+                self.assertTrue(doc.select_one('[data-year="2027"]'))
+
+    def test_verification_tag_and_invalid_token(self):
+        for value,expected in [("abc_Def-0123456789",True),("",False),('x"><script>',False)]:
+            config=dict(google_site_verification=value)
+            doc=BeautifulSoup(m.build_html([],"feed.xml",[],[],ui_config=config),"html.parser")
+            node=doc.select_one('head meta[name="google-site-verification"]')
+            self.assertEqual(bool(node),expected)
+            if expected:
+                self.assertEqual(node['content'],value)
+
+    def test_merged_article_in_each_source_feed_with_correct_link(self):
+        stamp=datetime.fromisoformat("2026-11-30T00:00:00Z")
+        a,b=[m.Item(letter,"Ny aftale om klima","https://example.dk/"+letter,stamp,"Uddrag",letter,stamp)
+             for letter in ("A","B")]
+        lookup={"A":{},"B":{}}
+        with TemporaryDirectory() as work:
+            folder=Path(work)
+            m.write_reader_assets(folder,[m.DisplayEntry(a,(b,))],lookup,[],"https://example.dk/",{},stamp)
+            feeds=json.loads((folder/'reader.json').read_text())['feeds']
+            for row in feeds[:2]:
+                feed=m.ET.parse(folder/row["path"])
+                self.assertEqual(feed.findtext("channel/item/link"),"https://example.dk/"+row["name"])
+            self.assertTrue(any(f["name"]=="Klima" for f in feeds))
+
 
 
 if __name__ == "__main__":

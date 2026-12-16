@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "8.4"
+APP_VERSION = "9.0"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -332,6 +332,7 @@ class SourceStatus:
     public_site_warning: str = ""
     recovery_outcome: str = ""
     excluded_genres: list[str] | None = None
+    listing_sample: list[str] | None = None
 
     def __post_init__(self) -> None:
         if self.methods is None:
@@ -3835,6 +3836,8 @@ def collect_catalogue(session, source, known_urls, status, *, previous, fast, fu
             if key in seen:
                 continue
             seen.add(key)
+            if not fast and kind != "human_rights":
+                status.listing_sample = ((status.listing_sample or []) + [address])[:24]
             if key in known_urls:
                 status.known_candidates_skipped += 1
                 continue
@@ -4019,6 +4022,9 @@ def collect_source(
         key = canonical_url(item.url)
         fresh[key] = better_item(fresh.get(key), item)
 
+    if not fast:
+        status.listing_sample = [row.url for row in listing_candidates.values()
+                                 if row.published is None or row.published >= ARCHIVE_START][:24]
     for key, candidate in candidates.items():
         if key in known_urls:
             status.known_candidates_skipped += 1
@@ -4697,7 +4703,7 @@ class DisplayEntry:
 
 def active_archive_years(now: datetime | None = None) -> list[int]:
     """År, som crawleren må besøge; kommende år aktiveres først, når de begynder."""
-    current_year = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).year
+    current_year = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("Europe/Copenhagen")).year
     return list(range(ARCHIVE_START.year, max(ARCHIVE_START.year, current_year) + 1))
 
 
@@ -4748,10 +4754,10 @@ def duplicate_match(a: Item, b: Item) -> bool:
         return True
     if min(len(left), len(right)) < 32:
         return False
-    ratio = difflib.SequenceMatcher(None, left, right).ratio()
+    matcher = difflib.SequenceMatcher(None, left, right)
     # Regeringen.dk genpublicerer ofte ministeriestof med minimale rubrikændringer.
     threshold = 0.94 if "Regeringen.dk" in {a.source, b.source} else 0.975
-    if ratio < threshold:
+    if matcher.real_quick_ratio() < threshold or matcher.quick_ratio() < threshold or matcher.ratio() < threshold:
         return False
     # Ved dubletter mellem to ministerier kræves ekstra tekstlig støtte, hvis
     # beskrivelser findes, for at undgå at samle to enslydende men forskellige sager.
@@ -4763,13 +4769,33 @@ def duplicate_match(a: Item, b: Item) -> bool:
     return True
 
 
+DK = ZoneInfo("Europe/Copenhagen")
+
+
+def display_order(entry):
+    """Lad aldrig sen opdagelse flytte en artikel til en anden udgivelsesdato."""
+    item = entry.primary
+    published = item.published.astimezone(timezone.utc)
+    day = published.astimezone(DK).date()
+    if not any((published.hour, published.minute, published.second, published.microsecond)) and item.first_seen_at:
+        seen = item.first_seen_at.astimezone(DK)
+        if seen.date() == day:
+            return day, seen.timestamp()
+    return day, published.timestamp()
+
+
 def deduplicate_for_display(items: Iterable[Item]) -> list[DisplayEntry]:
     entries: list[DisplayEntry] = []
+    first = 0
     for item in sorted(items, key=lambda row: row.published, reverse=True):
+        # Senere kandidater bliver kun ældre. Overhold samme to-døgnsgrænse.
+        while first < len(entries) and (entries[first].primary.published - item.published).total_seconds() > 172800:
+            first += 1
         best_index = None
         best_score = -1.0
         item_key = duplicate_title_key(item.title)
-        for index, entry in enumerate(entries):
+        for index in range(first, len(entries)):
+            entry = entries[index]
             if not duplicate_match(item, entry.primary):
                 continue
             score = difflib.SequenceMatcher(None, item_key, duplicate_title_key(entry.primary.title)).ratio()
@@ -4787,7 +4813,7 @@ def deduplicate_for_display(items: Iterable[Item]) -> list[DisplayEntry]:
             extras = current.also if any(extra.article_id == item.article_id for extra in current.also) else current.also + (item,)
             entries[best_index] = DisplayEntry(current.primary, extras)
 
-    return sorted(entries, key=lambda entry: entry.primary.published, reverse=True)
+    return sorted(entries, key=display_order, reverse=True)
 
 
 def infer_article_type(item: Item, source: dict | None = None) -> str:
@@ -5140,6 +5166,111 @@ def build_diagnostics_html(diagnostics: dict, alerts: dict, audit: dict) -> str:
     return f'''<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ministerienyt diagnostik</title><style>body{{font:14px/1.45 system-ui,sans-serif;margin:28px;color:#18222c}}h1,h2{{margin:.4em 0}}.meta{{color:#5d6974}}.table-wrap{{overflow:auto}}table{{border-collapse:collapse;width:100%;margin-top:12px}}th,td{{border:1px solid #dce2e7;padding:7px 8px;text-align:left;vertical-align:top}}th{{background:#f1f3f5}}tr.review{{background:#fff7e6}}code{{background:#f1f3f5;padding:1px 4px}}</style></head><body><h1>Ministerienyt – intern kvalitetsrapport</h1><p class="meta">Genereret {e(diagnostics.get('generated_at'))}. Denne fil ligger kun i repositoryet og publiceres ikke som en del af GitHub Pages.</p><p>Arkiv: <strong>{e(diagnostics.get('archive_items'))}</strong> · viste historier: <strong>{e(diagnostics.get('display_items_after_deduplication'))}</strong> · kilder OK: <strong>{e(diagnostics.get('healthy_sources'))}/{e(diagnostics.get('source_count'))}</strong> · anbefalet kontrol: <strong>{e(diagnostics.get('sources_recommended_for_review'))}</strong> · kørsel: <strong>{e(diagnostics.get('runtime_seconds'))} sek.</strong></p><h2>Driftsalarmer</h2>{alert_html}<h2>Kildekvalitet</h2><p class="meta">Kvalitetsscoren er en intern prioriteringshjælp. Den påvirker ikke artiklerne eller den offentlige kildestatus.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th><th>Score</th><th>Selvtest</th><th>Kandidater</th><th>Forv. artikler/30 dage</th><th>Kendte sprunget over</th><th>Nye/opdaterede</th><th>Afvist</th><th>Sammenhængstjek</th><th>Sek.</th><th>Noter</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div><h2>Kildeaudit</h2><p>Seneste audit: <code>{e(audit.get('generated_at'))}</code> · fuld audit: <strong>{'ja' if audit.get('full_audit') else 'nej'}</strong>.</p></body></html>'''
 
 
+def archive_notice(item, lookup):
+    source = lookup.get(item.source, {})
+    if source.get("archive_notice") and source_is_retired(source):
+        return {"notice": source["archive_notice"], "replacement": source["retirement_notice"]}
+    return {}
+
+
+FEED_TOPICS = ("Arbejdsmiljø", "Beskæftigelse", "Bolig", "Digitalisering", "Energi",
+               "EU", "Forsvar", "Klima", "Kultur", "Landbrug", "Miljø", "Skat", "Sundhed",
+               "Transport", "Uddannelse", "Ukraine", "Økonomi")
+
+
+def write_reader_assets(folder, entries, lookup, shards, url, config, stamp):
+    """Stabile adresser til RSS-læsere. Ingen brugerprofiler på serveren."""
+    url = normalize_url(url, keep_query=False).rstrip("/") + "/"
+    dest = folder / "feeds"
+    dest.mkdir(exist_ok=True, parents=True)
+    by_source = {s.get("_filter_name", name): [] for name, s in lookup.items()}
+    by_topic = {name: [] for name in FEED_TOPICS}
+    patterns = {name: re.compile(r"\b" + name + (r"\b" if name == "EU" else ""), re.I) for name in FEED_TOPICS}
+    recent = []
+    for entry in sorted(entries, key=display_order, reverse=True):
+        item = entry.primary
+        if len(recent) < 80:
+            payload = display_entry_payload(entry, lookup)
+            recent.append({key: payload[key] for key in ("id", "sources", "title", "search", "first_seen", "published")})
+        handled = set()
+        for other in (item, *entry.also):
+            group = lookup.get(other.source, {}).get("_filter_name", other.source)
+            if group not in handled and not archive_notice(other, lookup):
+                by_source.setdefault(group, []).append(DisplayEntry(other))
+                handled.add(group)
+        if not archive_notice(item, lookup):
+            text = item.title + " " + (item.description or "")[:280]
+            for name, pattern in patterns.items():
+                if len(by_topic[name]) < 50 and pattern.search(text):
+                    by_topic[name].append(entry)
+    feeds = []
+    aliases = {key.casefold(): row["_filter_name"].casefold() for key, row in lookup.items()
+               if row.get("_filter_name") and key != row["_filter_name"]}
+    for kind, groups in [("Kilde", by_source), ("Emne", by_topic)]:
+        for name, rows in sorted(groups.items()):
+            # Gamle abonnenter skal fortsat kunne bruge den oprindelige adresse.
+            identity = hashlib.sha256((kind + ":" + name.casefold()).encode()).hexdigest()[:16]
+            path = "feeds/" + identity + ".xml"
+            cfg = dict(config, rss_title=config.get("site_name","Ministerienyt") + " · " + name,
+                       rss_description="Seneste 50 artikler · " + kind + ": " + name)
+            selected = rows[:50]
+            changed = max((x.primary.first_seen_at or x.primary.published for x in selected), default=ARCHIVE_START)
+            (folder/path).write_bytes(build_rss(selected, url, url+path, lookup, cfg, updated_at=changed))
+            feeds.append({"name": name, "kind": kind, "path": path})
+            if kind == "Kilde":
+                for old, current in aliases.items():
+                    if name.casefold() == current:
+                        old_id = hashlib.sha256(("Kilde:" + old).encode()).hexdigest()[:16]
+                        (dest / (old_id+".xml")).write_bytes((folder/path).read_bytes())
+    for name, obj in (("reader", {"shards": shards, "feeds": feeds, "aliases": aliases}),
+                      ("recent", {"updated": stamp.isoformat(), "items": recent})):
+        (folder/(name+".json")).write_text(json.dumps(obj, ensure_ascii=False, separators=(",",":")), encoding="utf-8")
+
+
+def link_verdict(address, final, code, source):
+    if code in (404, 410):
+        return "missing"
+    if not 200 <= code < 300:
+        return "inconclusive"
+    if canonical_url(address) == canonical_url(final):
+        return "ok"
+    roots = [source.get("home_url", ""), *source.get("start_urls", [])]
+    if not urlparse(final).path.strip("/") or any(canonical_url(final) == canonical_url(x) for x in roots if x):
+        return "redirect_to_front_or_listing"
+    return "redirect"
+
+
+def sample_links(sources, items, day, full=False):
+    """Roterende stikprøver i baggrundskørsler. Ændrer aldrig det offentlige arkiv."""
+    available = {s["name"]: [] for s in sources if not source_is_retired(s)}
+    for item in items:
+        if item.source in available and item.url.startswith("https://"):
+            available[item.source].append(item)
+    groups = sorted(name for name, rows in available.items() if rows)
+    checks = []
+    if not groups:
+        return checks
+    width = len(groups) if full else min(8, len(groups))
+    lookup = {s["name"]:s for s in sources}
+    with create_session(fast=True) as session:
+        for k in range(width):
+            pos = day.toordinal()*width+k
+            name = groups[pos % len(groups)]
+            rows = sorted(available[name], key=lambda x:x.published, reverse=True)
+            index = pos // len(groups)
+            item = rows[(index//2) % len(rows) if index % 2 else 0]
+            check = dict(source=name, url=item.url, result="inconclusive")
+            try:
+                with session.get(item.url, timeout=(3, 5), stream=True) as response:
+                    check.update(code=response.status_code, final=response.url,
+                                 result=link_verdict(item.url, response.url, response.status_code, lookup[name]))
+            except (requests.RequestException, ValueError):
+                pass
+            checks.append(check)
+    return checks
+
+
+
 def build_rss(
     entries: Iterable[DisplayEntry],
     site_url: str,
@@ -5185,6 +5316,9 @@ def build_rss(
         # RSS-kilde kræver selve originalfeedets URL. Kilden står allerede
         # i titel og kategori; det offentlige artikellink hører kun til i link.
         description = item.description
+        notice = archive_notice(item, source_lookup)
+        if notice:
+            description = notice["notice"] + " " + description
         if entry.also:
             extras = ", ".join(presented_source_name(other, source_lookup) for other in entry.also)
             description = clean_text((description + " " if description else "") + f"Også publiceret på {extras}.")
@@ -5196,6 +5330,7 @@ def build_rss(
 
 
 def fmt_date_da(dt: datetime) -> str:
+    dt = dt.astimezone(ZoneInfo("Europe/Copenhagen"))
     return f"{dt.day}. {MONTH_NAMES[dt.month]} {dt.year}"
 
 
@@ -5228,7 +5363,7 @@ def source_presentation(
     aliases: dict[str, str] = {}
     for transition in ui_config.get("authority_transitions", []):
         effective = datetime.fromisoformat(transition["effective_from"]).date()
-        if today < effective:
+        if today < datetime.fromisoformat(transition.get("group_from", transition["effective_from"])).date():
             continue
         members = transition["sources"]
         if members and not any(member in lookup for member in members):
@@ -5294,6 +5429,9 @@ def display_entry_payload(entry: DisplayEntry, source_lookup: dict[str, dict]) -
         "aliases": " ".join(browser_seen_alias_ids(item.url)),
         "published": item.published.isoformat(),
         "first_seen": first_seen,
+        "day": item.published.astimezone(DK).date().isoformat(),
+        "order": int(display_order(entry)[1]*1000),
+        **archive_notice(item, source_lookup),
         "sources": "|".join(source.casefold() for source in filter_sources),
         "search": " ".join([*searchable_sources, responsible_ministry, item.title, description, article_type]).casefold(),
         "source": presented_source_name(item, source_lookup),
@@ -5319,6 +5457,12 @@ def render_display_card(payload: dict) -> str:
     description = clean_text(str(payload.get("description", "")))
     title = clean_text(str(payload.get("title", "")))
     url = clean_text(str(payload.get("url", "")))
+    if payload.get("notice"):
+        return f'''<article class="card" data-id="{esc(payload['id'])}" data-seen-aliases="{esc(payload['aliases'])}" data-published="{esc(payload['published'])}" data-first-seen="{esc(payload['first_seen'])}" data-sources="{esc(payload['sources'])}" data-search="{esc(payload['search'])}" data-original="{esc(url)}">
+  <div class="meta"><span class="source-name">{esc(payload['source'])}</span>{type_html}<time datetime="{esc(payload['published'])}">{esc(payload['date'])}</time><span class="new-badge">Ny siden sidst</span></div>
+  <h2>{esc(title)}</h2><p>{esc(description)}</p>
+  <div class="card-footer"><div class="card-actions"><span class="historic">{esc(payload['notice'])}</span><a class="more" target="_blank" rel="noopener noreferrer" href="{esc(payload['replacement'])}">Nyhedsarkiv hos Digital Sundhed Danmark</a></div>{also_html}</div>
+</article>'''
     return f'''<article class="card" data-id="{esc(str(payload.get('id', '')))}" data-seen-aliases="{esc(str(payload.get('aliases', '')))}" data-published="{esc(str(payload.get('published', '')))}" data-first-seen="{esc(str(payload.get('first_seen', '')))}" data-sources="{esc(str(payload.get('sources', '')))}" data-search="{esc(str(payload.get('search', '')))}">
   <div class="meta"><span class="source-name">{esc(str(payload.get('source', '')))}</span>{type_html}<time datetime="{esc(str(payload.get('published', '')))}">{esc(str(payload.get('date', '')))}</time><span class="new-badge">Ny siden sidst</span></div>
   <h2><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h2>
@@ -5336,8 +5480,8 @@ def write_archive_shards(
     archive_dir = site_dir / "archive"
     archive_dir.mkdir(parents=True, exist_ok=True)
     grouped: dict[int, list[dict]] = {}
-    for entry in sorted(entries, key=lambda row: row.primary.published, reverse=True):
-        grouped.setdefault(entry.primary.published.year, []).append(display_entry_payload(entry, source_lookup))
+    for entry in sorted(entries, key=display_order, reverse=True):
+        grouped.setdefault(entry.primary.published.astimezone(DK).year, []).append(display_entry_payload(entry, source_lookup))
     manifest: list[dict] = []
     for year in sorted(grouped, reverse=True):
         items = grouped[year]
@@ -5445,11 +5589,11 @@ def build_html(
             'og kilderne prøves igen automatisk.</p>'
         )
 
-    entries = sorted(entries, key=lambda entry: entry.primary.published, reverse=True)
+    entries = sorted(entries, key=display_order, reverse=True)
     archive_shards = archive_shards or []
     initial_entries = entries[:initial_html_cards] if archive_shards else entries
     cards = [render_display_card(display_entry_payload(entry, source_lookup)) for entry in initial_entries]
-    available_years = sorted({entry.primary.published.year for entry in entries}, reverse=True)
+    available_years = sorted({entry.primary.published.astimezone(DK).year for entry in entries}, reverse=True)
     year_buttons = ['<button class="year-button" type="button" data-year="" aria-pressed="true">Alle</button>'] + [
         f'<button class="year-button" type="button" data-year="{year}" aria-pressed="false">{year}</button>'
         for year in available_years
@@ -5814,6 +5958,13 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
       id: card.dataset.id || '', aliases: card.dataset.seenAliases || '',
       published: card.dataset.published || '', first_seen: card.dataset.firstSeen || '',
       sources: card.dataset.sources || '', search: card.dataset.search || '',
+      source: card.querySelector('.source-name').textContent,
+      title: card.querySelector('h2').textContent,
+      type: card.querySelector('.type-badge')?.textContent || '',
+      description: card.querySelector('p')?.textContent || '',
+      url: card.dataset.original || card.querySelector('h2 a')?.href,
+      notice: card.querySelector('.historic')?.textContent || '',
+      also: [...card.querySelectorAll('.also-published a')].map(a=>({source:a.textContent,url:a.href})),
       element: card, isNew: card.classList.contains('is-new')
     };
   }
@@ -5877,7 +6028,8 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     card.appendChild(meta);
 
     const heading = document.createElement('h2');
-    heading.appendChild(makeLink(record.url, record.title));
+    if (record.notice) heading.textContent = record.title;
+    else heading.appendChild(makeLink(record.url, record.title));
     card.appendChild(heading);
     if (record.description) {
       const description = document.createElement('p');
@@ -5888,6 +6040,12 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     footer.className = 'card-footer';
     const actions = document.createElement('div');
     actions.className = 'card-actions';
+    if (record.notice) {
+      const note = document.createElement('span');
+      note.className = 'historic';
+      note.textContent = record.notice;
+      actions.append(note, makeLink(record.replacement, 'Nyhedsarkiv hos Digital Sundhed Danmark', 'more'));
+    } else {
     actions.appendChild(makeLink(record.url, 'Læs hos kilden', 'more'));
     const copy = document.createElement('button');
     copy.className = 'copy-link';
@@ -5903,6 +6061,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     share.setAttribute('aria-label', 'Del artikel: ' + record.title);
     share.textContent = 'Del';
     actions.appendChild(share);
+    }
     footer.appendChild(actions);
     if (Array.isArray(record.also) && record.also.length) {
       const also = document.createElement('span');
@@ -5919,13 +6078,14 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     return card;
   }
 
-  let records = cards.map(recordFromCard);
+  /* reader */
+  let records = cards.map(recordFromCard).map(indexRecord);
 
   function sortRecords() {
     records.sort((a, b) => {
       const newDifference = Number(Boolean(b.isNew)) - Number(Boolean(a.isNew));
       if (newDifference !== 0) return newDifference;
-      return (Date.parse(b.published || '') || 0) - (Date.parse(a.published || '') || 0);
+      return compareRecords(a,b);
     });
   }
   sortRecords();
@@ -5959,7 +6119,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
             if (!data || data.year !== shard.year || !Array.isArray(data.items) ||
                 !data.items.length || data.items.length !== data.count ||
                 new Set(data.items.map(r => r.id)).size !== data.count ||
-                !data.items.every(r => r.id && r.title && r.sources && r.search && validLink(r.url) && Number.isFinite(Date.parse(r.published)) &&
+                !data.items.every(r => r.id && r.title && r.sources && r.search && validLink(r.url) && (!r.notice || validLink(r.replacement)) && Number.isFinite(Date.parse(r.published)) &&
                   (!r.also || r.also.every(other => validLink(other.url))))) throw new Error('Ugyldigt arkiv');
             if (response.headers.get('X-Saved-Archive') || data.count < shard.count) savedArchive = true;
             return data;
@@ -5974,7 +6134,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
             if (!record || !record.id || known.has(record.id)) continue;
             record.isNew = recordIsNew(record);
             if (record.isNew) addedNew++;
-            known.set(record.id, record);
+            known.set(record.id, indexRecord(record));
           }
         }
         records = [...known.values()];
@@ -6075,7 +6235,11 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 
   function updateNewSummary() {
     newSummary.disabled = true;
-    if (!previousIds) {
+    if (both.checked && otherRecords) {
+      const total = combinedNewCount();
+      newSummary.disabled = !total;
+      newSummary.textContent = total ? 'Nye i begge arkiver: '+total+' – vis dem' : 'Ingen nye markeret i de to arkiver.';
+    } else if (!previousIds) {
       newSummary.textContent = 'Nye artikler markeres fra dit næste besøg.';
     } else if (newCount === 0) {
       newSummary.textContent = 'Ingen nye artikler siden dit sidste besøg.';
@@ -6137,13 +6301,13 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   function syncMobile() {
     if (mobileNew) {
       mobileNew.classList.toggle('active', newOnly.getAttribute('aria-pressed') === 'true');
-      mobileNew.querySelector('span').textContent = newCount ? 'Nye ' + newCount : 'Nye';
+      mobileNew.querySelector('span').textContent = combinedNewCount() ? 'Nye ' + combinedNewCount() : 'Nye';
     }
     if (mobileFavorites) mobileFavorites.classList.toggle('active', mineOnly.getAttribute('aria-pressed') === 'true');
   }
 
   function recordSources(record) {
-    return (record.sources || '').split('|').filter(Boolean);
+    return record.names || (record.sources || '').split('|').filter(Boolean);
   }
 
   const dayFormat = new Intl.DateTimeFormat('en-GB', {
@@ -6160,7 +6324,8 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   async function applyFilters(resetLimit = false) {
     const thisRun = ++filterRun;
     if (resetLimit) visibleLimit = PAGE_SIZE;
-    const filterRequested = Boolean(
+    const extra = extraFilters();
+    const filterRequested = Boolean(extra ||
       norm(search.value) || norm(sourceSelect.value) ||
       newOnly.getAttribute('aria-pressed') === 'true' ||
       mineOnly.getAttribute('aria-pressed') === 'true' ||
@@ -6169,13 +6334,20 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     const inlineCoversPeriod = periodDays && Number.isFinite(oldestInline) && (periodDays === 'today'
       ? copenhagenDateKey(oldestInline) < copenhagenDateKey(new Date())
       : oldestInline < Date.now() - Number(periodDays) * 86400000);
-    const needsArchive = !inlineCoversPeriod && (filterRequested || visibleLimit > records.length);
+    const needsArchive = (both.checked || !inlineCoversPeriod) && (filterRequested || visibleLimit > records.length);
     if (!needsArchive && !savedArchive) archiveNotice.hidden = true;
+    const parallel = both.checked ? otherArchive() : null;
     if (!fullArchiveLoaded && needsArchive) {
       await ensureFullArchive();
       if (thisRun !== filterRun) return;
     }
+    if (both.checked) {
+      await parallel;
+      if (thisRun !== filterRun) return;
+    }
     const query = norm(search.value);
+    const terms = readTerms(query);
+    syncCrossSources();
     const selected = norm(sourceSelect.value);
     const onlyNew = newOnly.getAttribute('aria-pressed') === 'true';
     const onlyMine = mineOnly.getAttribute('aria-pressed') === 'true';
@@ -6183,27 +6355,34 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     const todayKey = periodDays === 'today' ? copenhagenDateKey(new Date()) : '';
     const cutoff = periodDays && periodDays !== 'today' ? Date.now() - Number(periodDays) * 86400000 : 0;
     const matching = [];
-    for (const record of records) {
+    const pool = both.checked ? mergedRecords() : records;
+    for (const record of pool) {
+      if ((fromDay.value && record.day < fromDay.value) || (toDay.value && record.day > toDay.value) ||
+          (genre.value && genre.value !== record.type) || (savedOnly.checked && !saved.has(record.key))) continue;
       const sources = recordSources(record);
       const matchSource = !selected || sources.includes(selected);
       const matchMine = !onlyMine || sources.some(source => favorites.has(source));
       const matchTopics = !onlyTopics || topics.some(topic => (record.search || '').includes(topic));
-      const published = Date.parse(record.published || '') || 0;
+      const published = record.ms;
       const matchPeriod = periodDays === 'today'
-        ? copenhagenDateKey(published) === todayKey
+        ? record.day === todayKey
         : (!cutoff || published >= cutoff);
-      const matchYear = !selectedYear || String(new Date(published).getUTCFullYear()) === selectedYear;
-      const match = (!query || (record.search || '').includes(query)) && matchSource && matchMine && matchTopics &&
+      const matchYear = !selectedYear || record.day.slice(0,4) === selectedYear;
+      const match = terms.every(t=>record.search.includes(t.word) !== t.exclude) && matchSource && matchMine && matchTopics &&
         matchPeriod && matchYear && (!onlyNew || record.isNew);
       if (match) matching.push(record);
     }
-    const hasFilters = Boolean(query || selected || onlyNew || onlyMine || onlyTopics || periodDays || selectedYear);
+    const hasFilters = Boolean(extra || query || selected || onlyNew || onlyMine || onlyTopics || periodDays || selectedYear);
     resetView.hidden = !hasFilters;
-    const partial = needsArchive && !fullArchiveLoaded;
+    const partial = (needsArchive && !fullArchiveLoaded) || (both.checked && !otherRecords);
+    results = matching;
+    byId('csv').disabled = !!(partial || savedArchive || !matching.length);
+    updateControls();
+    updateNewSummary();
     const totalMatching = (!hasFilters && !fullArchiveLoaded) ? ARCHIVE_TOTAL : matching.length;
     const shown = Math.min(visibleLimit, matching.length);
     const fragment = document.createDocumentFragment();
-    for (const record of matching.slice(0, shown)) fragment.appendChild(createCard(record));
+    for (const record of matching.slice(0, shown)) fragment.appendChild(draw(record, terms));
     list.replaceChildren(fragment);
     const remaining = Math.max(0, totalMatching - shown);
     if (totalMatching === 0) count.textContent = hasFilters ? '0 resultater' : '0 artikler';
@@ -6258,6 +6437,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   }
 
   const params = new URLSearchParams(location.search);
+  restoreExtra(params);
   const validFavoriteValues = new Set(favoriteBoxes.map(box => box.value));
   const sharedFavorites = params.getAll('favorit').map(currentSource).filter(value => validFavoriteValues.has(value));
   const sharedTopics = [...new Set(params.getAll('emne').map(norm).filter(Boolean))].slice(0, 20);
@@ -6281,6 +6461,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     applyFilters(false);
   });
   resetView.addEventListener('click', () => {
+    clearExtra();
     search.value = sourceSelect.value = periodDays = selectedYear = '';
     for (const button of [newOnly, mineOnly, topicsOnly]) button.setAttribute('aria-pressed', 'false');
     syncPeriods(); syncYears(); syncFavoritesUI(); syncTopicsUI();
@@ -6291,7 +6472,8 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   findFavorite.addEventListener('input', () => {
     for (const box of favoriteBoxes) box.closest('label').hidden = !norm(box.dataset.label).includes(norm(findFavorite.value));
   });
-  search.addEventListener('input', () => applyFilters(true));
+  let typing;
+  search.addEventListener('input', () => {clearTimeout(typing);typing=setTimeout(()=>applyFilters(true),100);});
   sourceSelect.addEventListener('change', () => {
     mineOnly.setAttribute('aria-pressed', 'false');
     syncFavoritesUI();
@@ -6316,10 +6498,12 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     applyFilters(true);
   });
   periodButtons.forEach(button => button.addEventListener('click', () => {
+    fromDay.value = toDay.value = '';
     periodDays = button.dataset.days || '';
     applyFilters(true);
   }));
   yearButtons.forEach(button => button.addEventListener('click', () => {
+    fromDay.value = toDay.value = '';
     selectedYear = button.dataset.year || '';
     applyFilters(true);
   }));
@@ -6338,7 +6522,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     applyFilters(true);
   });
   newSummary.addEventListener('click', () => {
-    if (newCount > 0) {
+    if (combinedNewCount() > 0) {
       newOnly.setAttribute('aria-pressed', 'true');
       applyFilters(true);
       window.scrollTo({top: document.querySelector('main').offsetTop - 10, behavior: 'smooth'});
@@ -6385,6 +6569,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   });
 
   function addFilters(url, query, selected, onlyNew, onlyMine, onlyTopics) {
+    extraParams(url);
     query ? url.searchParams.set('q', search.value.trim()) : url.searchParams.delete('q');
     selected ? url.searchParams.set('kilde', sourceSelect.value) : url.searchParams.delete('kilde');
     onlyNew ? url.searchParams.set('nye', '1') : url.searchParams.delete('nye');
@@ -6448,7 +6633,8 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     url.search = url.hash = '';
     addFilters(url, norm(search.value), sourceSelect.value, false,
       mineOnly.getAttribute('aria-pressed') === 'true', topicsOnly.getAttribute('aria-pressed') === 'true');
-    const notes = [];
+    const notes = extraNotes();
+    if (savedOnly.checked) notes.push('Gemte artikler er personlige og deles ikke');
     if (url.searchParams.has('q')) notes.push('Søgning: ' + search.value.trim());
     if (sourceSelect.value) notes.push(sourceSelect.selectedOptions[0].textContent);
     if (periodDays) notes.push(periodDays === 'today' ? 'I dag' : periodDays + ' dage');
@@ -6472,6 +6658,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 
   document.addEventListener('keydown', event => {
     const target = event.target;
+    if (document.querySelector('dialog[open]')) return;
     const editable = target instanceof HTMLElement &&
       (target.matches('input, textarea, select') || target.isContentEditable);
     if (event.key === '/' && !editable && !event.ctrlKey && !event.metaKey && !event.altKey) {
@@ -6540,6 +6727,8 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   applyFilters(true);
 })();
 '''
+    reader_style = Path(__file__).with_name("redaktion.css").read_text(encoding="utf-8")
+    script = script.replace("/* reader */", Path(__file__).with_name("redaktion.js").read_text(encoding="utf-8"))
     script = (script
         .replace('{page_size}', str(page_size))
         .replace('{late_discovery_grace_days}', str(late_discovery_grace_days))
@@ -6557,6 +6746,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v9.0</strong><ul><li>Søg i begge arkiver med flere ord, fraser, fravalg, datoer og type. Gem artikler og eksportér resultater til Excel.</li><li>Personlige RSS-valg, frivillige beskeder i åbne faner og mørkt tema. Forbedret kildekontrol og sortering.</li></ul>'
         '<strong>v8.4</strong><ul><li>Del et direkte link til en officiel artikel eller en filtreret visning via e-mail, LinkedIn eller enhedens delingsmenu.</li><li>Begge visninger har fået nye delingsbilleder og tydeligere sidetitler.</li></ul>'
         '<strong>v8.3.1</strong><ul><li>Ved gentagne forbindelsesfejl prøver vi de berørte kilder fra et andet netværk, også når kun få kilder er ramt.</li></ul>'
         '<strong>v8.3</strong><ul><li>Styrelsesnyt har fået nyheder fra NSK, Digital Sundhed Danmark og Institut for Menneskerettigheder samt pressemeddelelser fra Danmarks Nationalbank.</li><li>Kildelisten tæller aktive myndigheder og samler fra 1. januar 2027 Sundhedsdatastyrelsen med Digital Sundhed Danmark. Tidligere artikler beholder deres afsender.</li></ul>'
@@ -6607,6 +6797,9 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
         '<strong>v6.3</strong>',
         1,
     )
+    reader_html = '<div class="workbench">\n<div class="tools">\n<button id="filters9" type="button" aria-expanded="false" aria-controls="options9">Filtre</button>\n<label class="choice"><input type="checkbox" id="both" aria-label="Begge arkiver"><span>Begge<span class="wide9"> arkiver</span></span></label>\n<label class="choice"><input type="checkbox" id="saved-only"><span id="save-count">Gemte</span></label>\n<button id="tools9" type="button" aria-expanded="false" aria-controls="reader9" aria-label="Mere: værktøjer, RSS og tema"><span class="wide9">Værktøjer</span><span class="short9">Mere</span></button>\n</div>\n<section id="options9" hidden aria-label="Flere søgefiltre">\n<div class="tools"><label>Fra og med <input type="date" id="from-day" min="2026-01-01"></label>\n<label>Til og med <input type="date" id="to-day" min="2026-01-01"></label>\n<label>Type <select id="genre"><option value="">Alle typer</option><option>Nyhed</option><option>Pressemeddelelse</option><option>Rapport</option></select></label></div>\n<p id="search-tip">Alle ord skal være med, uanset rækkefølge. Brug “dansk økonomi” for en præcis frase og -skat for at udelade et ord.</p>\n</section>\n<section id="reader9" hidden aria-label="Værktøjer">\n<div class="tools"><button id="csv" type="button">Hent resultater som CSV</button>\n<label>Tema <select id="theme"><option value="auto">Følg enheden</option><option value="light">Lyst</option><option value="dark">Mørkt</option></select></label></div>\n<p>Gemte artikler, emner og valg gemmes kun i denne browser. CSV-filen indeholder alle match, også dem du ikke har foldet ud.</p>\n<h3>Følg med via RSS</h3>\n<div class="tools"><select id="rss-pick" aria-label="Vælg RSS-kilde eller emne"><option value="feed.xml">Hele denne visning</option></select>\n<a href="feed.xml" id="rss-url" target="_blank" rel="noopener">Åbn RSS</a>\n<button id="copy-rss" type="button">Kopiér RSS-link</button><button type="button" id="opml">Hent mine kilder (OPML)</button></div>\n<p>Vælg en kilde eller et fast emne fra denne visning. Importér OPML i din RSS-læser for at følge alle dine favoritkilder herfra.</p>\n<h3>Beskeder i browseren</h3>\n<button id="notify9" type="button" aria-pressed="false">Slå beskeder til</button>\n<p id="notify-info">Få besked om nye artikler fra dine valgte favoritter eller om dine gemte emner, mens denne visning er åben. Kræver browserens tilladelse. Enheder i dvale kan forsinke beskeder.</p>\n</section>\n<p hidden id="cross-hint">Kilder fra begge arkiver vises. Samme historie kan optræde i begge. Mine favoritter gælder denne visning.</p><p id="setting-status" role="status"></p><p id="cross-status" role="status"></p>\n</div>\n'
+    token = str(ui_config.get("google_site_verification", "")).strip()
+    verification = f'<meta name="google-site-verification" content="{token}">' if re.fullmatch(r"[a-zA-Z0-9_-]{10,256}", token) else ""
     ministry_active = " active" if not agency_mode else ""
     agency_active = " active" if agency_mode else ""
     ministry_current = ' aria-current="page"' if not agency_mode else ""
@@ -6618,11 +6811,11 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
         '</nav>'
     )
     return f'''<!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{robots_meta}<meta name="description" content="{esc(page_description)}">{social_meta}<meta name="theme-color" content="#5f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>{esc(page_title)}</title><link rel="alternate" type="application/rss+xml" title="{esc(site_name)} RSS" href="{feed_href}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<style>{style}</style><noscript><style>.controls,.period-row,.year-row,.mobile-dock,.copy-link,.share-article,#share-view,#new-summary,#about-contact-open{{display:none!important}}</style></noscript></head><body>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{robots_meta}{verification}<meta name="description" content="{esc(page_description)}">{social_meta}<meta name="theme-color" content="#5f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>{esc(page_title)}</title><link rel="alternate" type="application/rss+xml" title="{esc(site_name)} RSS" href="{feed_href}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<style>{style}{reader_style}</style><noscript><style>.workbench,.controls,.period-row,.year-row,.mobile-dock,.copy-link,.share-article,#share-view,#new-summary,#about-contact-open{{display:none!important}}</style></noscript></head><body>
 <div class="top"><div class="wrap">{brand_navigation}<div class="top-actions"><button id="install-app" class="install-app" type="button" hidden>Installér app</button></div></div></div>
-<header class="hero"><div class="wrap"><h1>{esc(page_heading)}</h1><div class="run-status"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Opdateret {esc(fmt_datetime_da(updated))}</span><span id="outage-status" class="outage-status" aria-live="polite" hidden></span><button type="button" class="text-button" id="reload-view" hidden>Genindlæs</button></div><div class="controls" role="search"><div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg fx klima, økonomi eller sundhed" aria-label="Søg i nyheder" autocomplete="off"></div><div><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div><div class="quick-actions"><button id="new-only" class="filter-button" type="button" aria-pressed="false">Kun nye</button><details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><input type="search" id="find-favorite" aria-label="Søg blandt kilder" placeholder="Søg blandt kilder"><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details><button id="share-view" aria-haspopup="dialog" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button></div></div><div class="period-row" role="group" aria-label="Tidsperiode"><span>Periode:</span><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div><div class="year-row" {'hidden' if len(available_years) < 2 else ''} role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div></div></header>
-<main class="wrap"><noscript><p>JavaScript er slået fra. Du kan læse de indlæste nyheder og åbne <a href="{feed_href}">hele RSS-feedet</a>.</p></noscript><div class="head"><div class="head-left"><h2>Nyhedsarkiv</h2><button id="new-summary" class="new-summary" type="button" disabled aria-live="polite"></button></div><div class="head-tools"><button type="button" class="text-button" id="reset-view" hidden>Nulstil filtre</button><p id="count" aria-live="polite" aria-atomic="true">{len(entries)} artikler</p></div></div><div class="coverage-notice" id="archive-notice" role="status" hidden><span></span> <button type="button" id="retry-archive" class="text-button">Prøv igen</button></div><section class="list" id="list">{''.join(cards)}</section><button id="load-more" class="load-more" type="button" hidden>Vis flere nyheder</button><div class="empty" id="empty">Ingen nyheder matcher dit filter.</div><details class="sources" id="sources"><summary>Kilder og dækning <span class="source-count">({esc(source_count_label)}{esc(source_warning_label)})</span></summary><div class="sources-content">{incident_html}<p>{esc(dedup_explanation)} Kolonnen “Indhold” viser de artikeltyper, der findes i arkivet. “OK” betyder, at kilden kunne hentes. “Gemt” og “Afventer” viser seneste vellykkede hentning, hvis tidspunktet kendes. “Forsinket” og “Bemærkning” angiver vedvarende eller væsentlige problemer. “Arkiv” er en ophørt kilde.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th>{source_table_parent_header}<th>Indhold</th><th>Artikler</th><th>Status</th><th>Fundet via</th><th>Bemærkning</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div></div></details></main>
+<header class="hero"><div class="wrap"><h1>{esc(page_heading)}</h1><div class="run-status"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Opdateret {esc(fmt_datetime_da(updated))}</span><span id="outage-status" class="outage-status" aria-live="polite" hidden></span><button type="button" class="text-button" id="reload-view" hidden>Genindlæs</button></div><div class="controls" role="search"><div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg i nyheder" aria-describedby="search-tip" aria-label="Søg i nyheder" autocomplete="off"></div><div><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div><div class="quick-actions"><button id="new-only" class="filter-button" type="button" aria-pressed="false">Kun nye</button><details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><input type="search" id="find-favorite" aria-label="Søg blandt kilder" placeholder="Søg blandt kilder"><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details><button id="share-view" aria-haspopup="dialog" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button></div></div><div class="period-row" role="group" aria-label="Tidsperiode"><span>Periode:</span><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div><div class="year-row" {'hidden' if len(available_years) < 2 else ''} role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div></div></header>
+<main class="wrap"><noscript><p>JavaScript er slået fra. Du kan læse de indlæste nyheder og åbne <a href="{feed_href}">hele RSS-feedet</a>.</p></noscript><div class="head"><div class="head-left"><h2>Nyhedsarkiv</h2><button id="new-summary" class="new-summary" type="button" disabled aria-live="polite"></button></div><div class="head-tools"><button type="button" class="text-button" id="reset-view" hidden>Nulstil filtre</button><p id="count" aria-live="polite" aria-atomic="true">{len(entries)} artikler</p></div></div>{reader_html}<div class="coverage-notice" id="archive-notice" role="status" hidden><span></span> <button type="button" id="retry-archive" class="text-button">Prøv igen</button></div><section class="list" id="list">{''.join(cards)}</section><button id="load-more" class="load-more" type="button" hidden>Vis flere nyheder</button><div class="empty" id="empty">Ingen nyheder matcher dit filter.</div><details class="sources" id="sources"><summary>Kilder og dækning <span class="source-count">({esc(source_count_label)}{esc(source_warning_label)})</span></summary><div class="sources-content">{incident_html}<p>{esc(dedup_explanation)} Kolonnen “Indhold” viser de artikeltyper, der findes i arkivet. “OK” betyder, at kilden kunne hentes. “Gemt” og “Afventer” viser seneste vellykkede hentning, hvis tidspunktet kendes. “Forsinket” og “Bemærkning” angiver vedvarende eller væsentlige problemer. “Arkiv” er en ophørt kilde.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th>{source_table_parent_header}<th>Indhold</th><th>Artikler</th><th>Status</th><th>Fundet via</th><th>Bemærkning</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div></div></details></main>
 <footer><div class="wrap"><div class="footer-row footer-about"><span class="footer-about-long">{esc(footer_about)}</span><span class="footer-about-short">{esc(footer_about_mobile)}</span></div><div class="footer-row footer-meta"><a href="{feed_href}">RSS-feed</a><span class="footer-sep" aria-hidden="true">·</span>{about_contact_button}<span class="footer-sep" aria-hidden="true">·</span>{changelog_html}{visit_counter_html}</div></div></footer>
 {about_contact_dialog}
 <dialog id="share-dialog" aria-labelledby="share-heading" aria-describedby="share-detail">
@@ -6949,6 +7142,10 @@ async function networkFirst(request, key, year) {
     return Response.error();
   }
 }
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(self.registration.scope));
+});
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
@@ -7054,7 +7251,15 @@ def network_targets(payload: dict) -> set[str]:
               for r in active if r.get("crawl_ok") is False]
     dns = {s.name for s in failed if needs_dns_recovery(s)}
     network = dns | {s.name for s in failed if connection_timeout(s)}
-    if broad_failure(len(network), len(active)):
+    # Flere uafhængige værter tyder på et fælles netproblem på runneren.
+    hosts = set()
+    for failure in failed:
+        if failure.name in network:
+            match = re.search(r"host=['\"]([^'\"]+)", " ".join(failure.errors or []))
+            host = match[1] if match else urlparse(failure.home_url).hostname
+            if host:
+                hosts.add(host.lower().removeprefix("www."))
+    if len(hosts) >= 4 or broad_failure(len(network), len(active)):
         return network
     # Små grupper kan være utilgængelige i timevis fra ét net. Tæl forskellige
     # opdateringstidspunkter, ikke genforsøg inden for samme tidsrum.
@@ -7222,6 +7427,7 @@ def main() -> int:
     data_updated_at = datetime.fromisoformat(health["updated_at"])
     rss_output.write_bytes(build_rss(display_entries, args.site_url, args.feed_url, display_lookup, config, updated_at=data_updated_at))
     archive_shards = write_archive_shards(html_output.parent, display_entries, display_lookup)
+    write_reader_assets(html_output.parent, display_entries, display_lookup, archive_shards, args.site_url, config, data_updated_at)
     html_output.write_text(
         build_html(
             display_entries, args.feed_url or "feed.xml", sources, statuses,
@@ -7261,6 +7467,19 @@ def main() -> int:
         except Exception:
             audit = current_audit
     site_name = clean_text(str(config.get("site_name", "Ministerienyt"))) or "Ministerienyt"
+    if not args.fast:
+        # Teknisk sammenligning: en afvigelse kan også være en legitim frasortering.
+        published_urls = {canonical_url(it.url) for it in merged}
+        comparisons = []
+        for st in statuses:
+            sample = st.listing_sample or []
+            if sample or st.quality_flags or st.unexpected_redirects or not source_crawl_ok(st):
+                comparisons.append(dict(source=st.name, sampled=len(sample),
+                    not_in_archive=[u for u in sample if canonical_url(u) not in published_urls],
+                    checks=[*(st.quality_flags or []), *(st.unexpected_redirects or []), *(st.self_test_notes or [])]))
+        audit["monitoring"] = dict(checked_at=presentation_at.isoformat(), coverage=comparisons,
+                                   links=sample_links(sources, merged, presentation_at.astimezone(DK).date(), args.full_audit))
+        source_audit_output.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     diagnostics_html = build_diagnostics_html(diagnostics, alerts, audit)
     if site_name != "Ministerienyt":
         diagnostics_html = diagnostics_html.replace("Ministerienyt", site_name)

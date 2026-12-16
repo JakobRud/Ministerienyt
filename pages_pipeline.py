@@ -16,7 +16,7 @@ from datetime import datetime
 from pathlib import Path
 
 import ministerier_nyheder as news
-from update_gate import STATE_BRANCH, VIEW_PATHS, INDEPENDENT_RUNNER, ALTERNATE_RUNNER
+from update_gate import public_base_url, STATE_BRANCH, VIEW_PATHS, INDEPENDENT_RUNNER, ALTERNATE_RUNNER
 
 DATA_FILES = (
     "archive.json", "health.json", "source_state.json", "source_audit.json",
@@ -180,6 +180,18 @@ def validate_public(public: Path) -> dict:
             raise ValueError("Uoverensstemmelse mellem årsarkiv, status og RSS.")
         if f'data-updated="{updated.isoformat()}"' not in (public / "index.html").read_text(encoding="utf-8"):
             raise ValueError("Uoverensstemmelse mellem sidens og statusfilens tidsstempel.")
+    if status.get("version") == "9.0" or (public / "reader.json").exists():
+        reader = read_json(public / "reader.json")
+        recent = read_json(public / "recent.json")
+        if not reader.get("feeds") or not recent.get("items") or recent.get("updated") != updated.isoformat():
+            raise ValueError("Den personlige nyhedsoversigt er ufuldstændig.")
+        if {s["url"]: s["count"] for s in reader["shards"]} != {
+                "archive/"+p.name: read_json(p)["count"] for p in (public/"archive").glob("20[0-9][0-9].json")}:
+            raise ValueError("Krydsarkivet matcher ikke årsarkiverne.")
+        for row in reader["feeds"]:
+            path = row["path"]
+            if not re.fullmatch(r"feeds/[0-9a-f]{16}\.xml", path) or news.SafeET.parse(public/path).find("channel/title") is None:
+                raise ValueError("Ugyldigt RSS-feed.")
     return status
 
 
@@ -203,6 +215,7 @@ def bootstrap_view(repo: Path, view: str, target: Path, base: str) -> None:
     display = news.deduplicate_for_display(items)
     archive_shards = news.write_archive_shards(public, display, lookup)
     url = base + VIEW_PATHS[view]
+    news.write_reader_assets(public, display, lookup, archive_shards, url, config, updated)
     (public / "index.html").write_text(news.build_html(
         display, url + "feed.xml", sources, statuses, site_url=url,
         noindex=bool(config.get("noindex")), goatcounter_code=str(config.get("goatcounter_code", "")),
@@ -310,7 +323,7 @@ def main() -> int:
     view = os.environ["VIEW"]
     if view not in VIEW_PATHS:
         raise ValueError("Ukendt visning.")
-    base = os.environ["PAGES_URL"].rstrip("/") + "/"
+    base = public_base_url()
     if args.command == "recover":
         before = validate_public(args.result / "public")
         run_collector(repo, args.result, view, "fast", base, recover=True)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -125,7 +126,7 @@ def schedule_decision(payload: dict | None, now: datetime, slot: datetime) -> tu
 def read_public_status(base_url: str, view: str, now: datetime) -> dict:
     suffix = VIEW_PATHS[view] + "status.json"
     request = Request(f"{base_url.rstrip('/')}/{suffix}?t={int(now.timestamp())}",
-                      headers={"User-Agent": "Ministerienyt-update-check/8.4", "Cache-Control": "no-cache"})
+                      headers={"User-Agent": "Ministerienyt-update-check/9.0", "Cache-Control": "no-cache"})
     with urlopen(request, timeout=15) as response:
         payload = json.load(response)
     if not isinstance(payload, dict):
@@ -159,6 +160,19 @@ def latest_runner_status(published: dict | None, failure: dict | None) -> list[d
     return [max(candidates, key=lambda x: x[0])[1]] if candidates else []
 
 
+def public_base_url() -> str:
+    """Benyt først et eventuelt eget domæne, når det er konfigureret i Pages."""
+    base = os.environ["PAGES_URL"].rstrip("/") + "/"
+    config = Path(__file__).with_name("site_config.json")
+    if config.exists():
+        override = json.loads(config.read_text(encoding="utf-8")).get("public_base_url")
+        if override:
+            if not re.fullmatch(r"https://(?:[a-z0-9-]+\.)+[a-z]{2,63}/?", override):
+                raise ValueError("public_base_url skal være en HTTPS-adresse til eget domæne.")
+            base = override.rstrip("/") + "/"
+    return base
+
+
 def main() -> int:
     if "MODE" not in os.environ and "UPDATE_EVENT" in os.environ:
         # Under manuel upload kan 8.0.8's workflow nå at indlæse denne fil,
@@ -177,7 +191,7 @@ def main() -> int:
     run, retry = True, False
     payload = None
     try:
-        payload = read_public_status(os.environ["PAGES_URL"], view, now)
+        payload = read_public_status(public_base_url(), view, now)
         if mode == "fast" and not force:
             run, retry = schedule_decision(payload, now, slot)
         print("Opdatering nødvendig." if run else "Visningen er allerede udgivet for dette tidsrum.")

@@ -1,0 +1,56 @@
+
+/* Redaktionelle værktøjer. Ingen eksterne skrifter eller ikonbiblioteker. */
+.workbench{margin:0 0 12px;color:var(--ink);font-size:.9rem}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.workbench section{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.workbench p{margin:9px 0 0;line-height:1.55}.workbench p:empty{display:none}
+.workbench h3{margin:14px 0 7px;font:inherit;font-weight:750}
+.workbench label{display:flex;align-items:center;gap:6px;max-width:100%}
+.workbench :is(button,input:not([type=checkbox]),select,.choice),#rss-url{font:inherit;font-weight:600;max-width:100%;width:auto;min-width:0;padding:7px 10px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--brand);cursor:pointer}
+.workbench input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#7d1b2a}
+.workbench :is(button:hover,button[aria-expanded=true],.choice:has(:checked)){border-color:var(--brand)}
+.workbench button:disabled{color:var(--muted);cursor:default}
+.workbench #rss-pick{max-width:min(100%,380px)}
+.view-label,.historic{font-weight:550;color:var(--muted);font-size:.85rem}
+.save9{background:none;border:none;color:var(--brand);font:inherit;font-size:.87rem;font-weight:700;cursor:pointer;min-height:28px;padding:2px 0}
+.card-actions{flex-wrap:wrap}.card-actions>*{overflow-wrap:anywhere;max-width:100%}
+mark{background:#ffedab;color:#301900;border-radius:2px}
+:focus-visible{outline:3px solid #0074b8;outline-offset:3px}
+.top :focus-visible{outline-color:#fff}
+html[data-theme=dark]{color-scheme:dark;--ink:#f3f5f7;--muted:#c0cdd6;--line:#465562;--bg:#111820;--paper:#1c2732;--brand:#ffb4bc;--brand2:#ffc5cb;--new:#392f20;--ok:#9ae6b4;--warn:#ffd18d}
+[data-theme=dark] :is(body,main,footer){background:var(--bg);color:var(--ink)}
+[data-theme=dark] :is(.hero,.card,dialog,.favorites-panel,.changelog-panel,.sources,.sources-content,.mobile-dock,th,.table-wrap,.empty,.head,input,select,.filter-button,.period-button,.year-button,.favorites-menu summary,.load-more,.back-to-top,.new-summary,.coverage-notice,button:not(.install-app),.share-actions a){background:var(--paper);color:var(--ink);border-color:var(--line)}
+[data-theme=dark] :is(.card.is-new,.card:hover,.favorite-option:hover,tr:hover td,.favorite-option:has(:checked),.type-badge,.health-link,.new-badge,.topics-preview,.workbench .choice,#rss-url,.outage-status,.updated-status){background:#2c3b49;color:var(--ink)}
+[data-theme=dark] :is(.top,.top button){background:#501222;color:white}
+[data-theme=dark] :is(button[aria-pressed=true],button[aria-expanded=true],.favorites-menu[open] summary){background:#772335;color:#fff}
+[data-theme=dark] :is(h1,h2,h3,p,label,summary,th,td,.card h2 a,.about-contact-content,.footer-about,.sources .source-note,.changelog-panel li){color:var(--ink)}
+[data-theme=dark] :is(.card-actions a,.card-actions button,.source-name,footer a,td a,.also-published a,dialog a,.text-button){color:var(--brand);background:transparent}
+[data-theme=dark] :is(.meta,time,#count,.period-row,.year-row,.topics-preview,.visit-counter,.footer-meta,.favorites-help,.source-count){color:var(--muted)}
+[data-theme=dark] input::placeholder{color:var(--muted)}
+[data-theme=dark] :focus-visible{outline-color:#87cbff}
+@media(max-width:650px){.workbench>.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.workbench .choice{justify-content:center}.workbench :is(.choice,button){min-height:42px;padding:6px;font-size:.84rem}.workbench section .tools>label{justify-content:space-between;width:100%}.workbench section select,.workbench input[type=date]{font-size:16px}.card-actions{gap:6px 14px}.card-actions>*{min-height:32px;display:inline-flex;align-items:center}}
+
+
+.workbench .choice{margin:0;line-height:1.15}
+.workbench>.tools>*{height:40px}
+.workbench #cross-hint{font-size:.86rem;color:var(--muted)}
+[data-theme=dark] .controls{background:var(--bg);border-color:var(--line)}
+[data-theme=dark] :is(.head,.updated-status,.new-summary:not(:hover),.card-actions button){background:transparent}
+[data-theme=dark] .card-footer{border-color:var(--line)}
+:is(.filter-button,.favorites-menu>summary,.period-button,input,select){transition:border-color .15s ease,box-shadow .15s ease}
+@media(min-width:355px) and (max-width:650px){
+ .workbench>.tools{display:flex;flex-flow:row nowrap;justify-content:space-between;gap:4px}
+ .workbench>.tools>*{padding:4px 6px;font-size:.81rem;flex:auto;min-width:0}
+ .workbench>.tools .choice{gap:4px}
+ .workbench>.tools input[type=checkbox]{width:14px;height:14px}
+ .workbench>.tools #save-count{overflow-wrap:anywhere}
+}
+
+
+.short9{display:none}
+@media(min-width:355px) and (max-width:470px){
+ .wide9{display:none}.short9{display:inline}
+ .workbench>.tools>*{white-space:nowrap;line-height:1.15;min-height:42px}
+ .workbench>.tools{flex-wrap:wrap}
+ .workbench>.tools .choice{min-width:max-content}
+}
