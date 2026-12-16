@@ -125,7 +125,7 @@ def schedule_decision(payload: dict | None, now: datetime, slot: datetime) -> tu
 def read_public_status(base_url: str, view: str, now: datetime) -> dict:
     suffix = VIEW_PATHS[view] + "status.json"
     request = Request(f"{base_url.rstrip('/')}/{suffix}?t={int(now.timestamp())}",
-                      headers={"User-Agent": "Ministerienyt-update-check/8.3.1", "Cache-Control": "no-cache"})
+                      headers={"User-Agent": "Ministerienyt-update-check/8.4", "Cache-Control": "no-cache"})
     with urlopen(request, timeout=15) as response:
         payload = json.load(response)
     if not isinstance(payload, dict):

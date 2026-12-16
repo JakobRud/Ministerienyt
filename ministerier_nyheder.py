@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "8.3.1"
+APP_VERSION = "8.4"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -5323,7 +5323,7 @@ def render_display_card(payload: dict) -> str:
   <div class="meta"><span class="source-name">{esc(str(payload.get('source', '')))}</span>{type_html}<time datetime="{esc(str(payload.get('published', '')))}">{esc(str(payload.get('date', '')))}</time><span class="new-badge">Ny siden sidst</span></div>
   <h2><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h2>
   {f'<p>{esc(description)}</p>' if description else ''}
-  <div class="card-footer"><div class="card-actions"><a class="more" href="{esc(url)}" target="_blank" rel="noopener noreferrer">Læs hos kilden</a><button class="copy-link" type="button" data-copy-url="{esc(url)}" aria-label="Kopiér link til {esc(title)}">Kopiér link</button></div>{also_html}</div>
+  <div class="card-footer"><div class="card-actions"><a class="more" href="{esc(url)}" target="_blank" rel="noopener noreferrer">Læs hos kilden</a><button class="copy-link" type="button" data-copy-url="{esc(url)}" aria-label="Kopiér link til {esc(title)}">Kopiér link</button><button type="button" class="share-article" aria-haspopup="dialog" aria-label="Del artikel: {esc(title)}">Del</button></div>{also_html}</div>
 </article>'''
 
 
@@ -5376,12 +5376,6 @@ def build_html(
     page_heading = clean_text(str(ui_config.get(
         "page_heading",
         "Nyheder fra danske styrelser og myndigheder" if agency_mode else "Nyheder fra danske ministerier",
-    )))
-    page_description = clean_text(str(ui_config.get(
-        "page_description",
-        "Samlet arkiv over officielle nyheder fra danske styrelser og myndigheder siden 1. januar 2026."
-        if agency_mode else
-        "Samlet arkiv over officielle nyheder fra danske ministerier og Regeringen.dk siden 1. januar 2026.",
     )))
     favorites_label = clean_text(str(ui_config.get(
         "favorites_label", "Mine myndigheder" if agency_mode else "Mine ministerier"
@@ -5537,13 +5531,29 @@ def build_html(
     if canonical_url_value:
         canonical_url_value = canonical_url_value.rstrip("/") + "/"
     canonical_href = esc(canonical_url_value)
-    social_image = esc(urljoin(canonical_url_value, "icon-512.png")) if canonical_url_value else "icon-512.png"
+    page_title = f"{site_name} – {page_heading}"
+    scope = "danske styrelser og myndigheder" if agency_mode else "danske ministerier og Regeringen.dk"
+    page_description = clean_text(str(ui_config.get("seo_description") or (
+        f"Find nyheder og pressemeddelelser fra {scope}. "
+        "Søg i arkivet fra 2026, filtrér efter kilde og dato, og læs hos den officielle afsender."
+    )))
+    preview_url = urljoin(canonical_url_value, "deling.png")
+    social_image = esc(preview_url)
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": page_title,
+              "description": page_description, "url": canonical_url_value, "inLanguage": "da",
+              "image": preview_url, "isPartOf": {"@type": "WebSite", "name": "Ministerienyt",
+              "url": urljoin(canonical_url_value, "../" if agency_mode else "./")}}
+    encoded = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+    structured_data = f'<script type="application/ld+json">{encoded}</script>' if canonical_url_value and not noindex else ""
     social_meta = (
         f'<link rel="canonical" href="{canonical_href}">'
         f'<meta property="og:type" content="website"><meta property="og:locale" content="da_DK">'
         f'<meta property="og:title" content="{esc(site_name)}"><meta property="og:description" content="{esc(page_description)}">'
         f'<meta property="og:url" content="{canonical_href}"><meta property="og:image" content="{social_image}">'
-        f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(site_name)}">'
+        f'<meta property="og:site_name" content="Ministerienyt"><meta property="og:image:type" content="image/png">'
+        f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        f'<meta property="og:image:alt" content="{esc(page_title)}"><meta name="twitter:image:alt" content="{esc(page_title)}">'
+        f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(site_name)}">'
         f'<meta name="twitter:description" content="{esc(page_description)}"><meta name="twitter:image" content="{social_image}">'
         if canonical_url_value else ""
     )
@@ -5660,6 +5670,25 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .favorites-panel{bottom:calc(68px + env(safe-area-inset-bottom));max-height:calc(90vh - 70px)}
 }
+
+.share-article{border:0;background:none;color:var(--brand);font-weight:700;font-size:.84rem;min-height:36px;padding:0 4px;cursor:pointer}
+.share-article:hover{text-decoration:underline}
+#share-dialog:not([open]){display:none}
+#share-dialog{width:min(440px,calc(100vw - 28px));padding:20px;max-height:85vh;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:white;margin:auto;box-shadow:0 15px 65px #18222c33}
+#share-dialog::backdrop{background:#14202f75}
+#share-dialog form{display:flex;justify-content:space-between;align-items:center}
+#share-dialog h2{margin:0;font-size:1.28rem}
+#share-dialog form button{background:none;border:none;color:var(--brand);cursor:pointer;padding:9px;font-weight:bold}
+#share-detail{font-size:.94rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;margin:12px 0}
+#share-address{width:100%;padding:10px;border:1px solid #abb8c0;border-radius:6px;color:#42505d;background:#f6f8fa;font-size:16px}
+.share-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+.share-options :is(a,button){border:1px solid var(--line);background:white;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;cursor:pointer;min-height:44px;color:var(--brand2);font:inherit;font-weight:bold;font-size:.9rem;text-decoration:none}
+.share-options :is(a,button):hover{border-color:var(--brand)}
+#share-copy{color:white;background:var(--brand)}
+#share-device[hidden]{display:none}
+#share-copy:has(+ [hidden]){grid-column:1/-1}
+#share-message:not(:empty){margin-top:12px;color:var(--ink)}
+@media(max-width:420px){.card-actions{gap:4px 12px}.share-article,.copy-link,.card-actions .more{min-height:40px}}
 """
     script = r'''
 (() => {
@@ -5867,6 +5896,13 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     copy.setAttribute('aria-label', 'Kopiér link til ' + (record.title || 'artikel'));
     copy.textContent = 'Kopiér link';
     actions.appendChild(copy);
+    const share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'share-article';
+    share.setAttribute('aria-haspopup', 'dialog');
+    share.setAttribute('aria-label', 'Del artikel: ' + record.title);
+    share.textContent = 'Del';
+    actions.appendChild(share);
     footer.appendChild(actions);
     if (Array.isArray(record.also) && record.also.length) {
       const also = document.createElement('span');
@@ -6182,21 +6218,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
       loadMore.textContent = remaining <= PAGE_SIZE ? 'Vis de sidste ' + remaining + ' nyheder' : 'Vis ' + next + ' flere nyheder';
     }
     const url = new URL(location);
-    query ? url.searchParams.set('q', search.value.trim()) : url.searchParams.delete('q');
-    selected ? url.searchParams.set('kilde', sourceSelect.value) : url.searchParams.delete('kilde');
-    onlyNew ? url.searchParams.set('nye', '1') : url.searchParams.delete('nye');
-    onlyMine ? url.searchParams.set('mine', '1') : url.searchParams.delete('mine');
-    url.searchParams.delete('favorit');
-    if (onlyMine) {
-      for (const favorite of [...favorites].sort()) url.searchParams.append('favorit', favorite);
-    }
-    onlyTopics ? url.searchParams.set('emner', '1') : url.searchParams.delete('emner');
-    url.searchParams.delete('emne');
-    if (onlyTopics) {
-      for (const topic of topics) url.searchParams.append('emne', topic);
-    }
-    periodDays ? url.searchParams.set('periode', periodDays) : url.searchParams.delete('periode');
-    selectedYear ? url.searchParams.set('aar', selectedYear) : url.searchParams.delete('aar');
+    addFilters(url, query, selected, onlyNew, onlyMine, onlyTopics);
     try { history.replaceState(null, '', url); } catch (error) { /* Nogle browsere begrænser hurtige URL-skift. */ }
     syncPeriods();
     syncYears();
@@ -6339,7 +6361,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     area.setAttribute('readonly', '');
     area.style.position = 'fixed';
     area.style.opacity = '0';
-    document.body.appendChild(area);
+    (document.querySelector('dialog[open]') || document.body).appendChild(area);
     area.select();
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (error) {}
@@ -6362,23 +6384,80 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     }
   });
 
-  if (shareView) shareView.addEventListener('click', async () => {
-    const original = 'Del visning';
-    const shareURL = new URL(location.href);
-    shareURL.searchParams.delete('nye');
-    const url = shareURL.href;
-    try {
-      if (navigator.share && window.matchMedia('(max-width: 650px)').matches) {
-        await navigator.share({title: SITE_NAME, url});
-        return;
-      }
-      const ok = await copyText(url);
-      shareView.textContent = ok ? 'Link kopieret ✓' : original;
-      if (ok) setTimeout(() => { shareView.textContent = original; }, 1800);
-    } catch (error) {
-      if (error && error.name === 'AbortError') return;
-      shareView.textContent = original;
+  function addFilters(url, query, selected, onlyNew, onlyMine, onlyTopics) {
+    query ? url.searchParams.set('q', search.value.trim()) : url.searchParams.delete('q');
+    selected ? url.searchParams.set('kilde', sourceSelect.value) : url.searchParams.delete('kilde');
+    onlyNew ? url.searchParams.set('nye', '1') : url.searchParams.delete('nye');
+    onlyMine ? url.searchParams.set('mine', '1') : url.searchParams.delete('mine');
+    url.searchParams.delete('favorit');
+    if (onlyMine) {
+      for (const favorite of [...favorites].sort()) url.searchParams.append('favorit', favorite);
     }
+    onlyTopics ? url.searchParams.set('emner', '1') : url.searchParams.delete('emner');
+    url.searchParams.delete('emne');
+    if (onlyTopics) {
+      for (const topic of topics) url.searchParams.append('emne', topic);
+    }
+    periodDays ? url.searchParams.set('periode', periodDays) : url.searchParams.delete('periode');
+    selectedYear ? url.searchParams.set('aar', selectedYear) : url.searchParams.delete('aar');
+  }
+
+  const shareDialog = document.getElementById('share-dialog');
+  const address = document.getElementById('share-address');
+  const device = document.getElementById('share-device');
+  const message = document.getElementById('share-message');
+  let shareData;
+  function openShare(title, url, heading, detail) {
+    if (!shareDialog || !shareDialog.showModal) {
+      window.prompt('Kopiér linket her:', url);
+      return;
+    }
+    shareData = {title, url};
+    document.getElementById('share-heading').textContent = heading;
+    document.getElementById('share-detail').textContent = detail;
+    address.value = url;
+    message.textContent = '';
+    device.hidden = typeof navigator.share !== 'function';
+    document.getElementById('share-email').href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(title + '\r\n\r\n' + url);
+    document.getElementById('share-linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
+    shareDialog.showModal();
+  }
+  address.addEventListener('click', () => address.select());
+  document.getElementById('share-copy').addEventListener('click', async () => {
+    const data = shareData;
+    const ok = await copyText(data.url);
+    if (shareData === data) message.textContent = ok ? 'Link kopieret ✓' : 'Markér og kopiér linket i feltet.';
+  });
+  device.addEventListener('click', async () => {
+    const data = shareData;
+    try {
+      await navigator.share(data);
+      if (shareData === data) shareDialog.close();
+    } catch (error) {
+      if (shareData === data && error.name !== 'AbortError') message.textContent = 'Kunne ikke åbne deling. Kopiér linket i stedet.';
+    }
+  });
+  list.addEventListener('click', event => {
+    const button = event.target.closest('.share-article');
+    if (!button) return;
+    const link = button.closest('article').querySelector('h2 a');
+    openShare(link.textContent, link.href, 'Del artikel', link.textContent + '\nDirekte link til ' + link.hostname);
+  });
+  if (shareView) shareView.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.search = url.hash = '';
+    addFilters(url, norm(search.value), sourceSelect.value, false,
+      mineOnly.getAttribute('aria-pressed') === 'true', topicsOnly.getAttribute('aria-pressed') === 'true');
+    const notes = [];
+    if (url.searchParams.has('q')) notes.push('Søgning: ' + search.value.trim());
+    if (sourceSelect.value) notes.push(sourceSelect.selectedOptions[0].textContent);
+    if (periodDays) notes.push(periodDays === 'today' ? 'I dag' : periodDays + ' dage');
+    if (selectedYear) notes.push(selectedYear);
+    if (url.searchParams.has('favorit')) notes.push('Favoritter: ' + url.searchParams.getAll('favorit').join(', '));
+    if (url.searchParams.has('emne')) notes.push('Emner: ' + url.searchParams.getAll('emne').join(', '));
+    const details = notes.length ? 'Linket indeholder:\n' + notes.join(' · ') : 'Linket åbner ' + SITE_NAME + ' uden filtre.';
+    openShare(SITE_NAME, url.href, 'Del visning', details +
+      (newOnly.getAttribute('aria-pressed') === 'true' ? '\n“Nye siden sidst” er personligt og deles ikke.' : ''));
   });
 
   if (aboutContactOpen && aboutContactDialog) {
@@ -6478,6 +6557,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v8.4</strong><ul><li>Del et direkte link til en officiel artikel eller en filtreret visning via e-mail, LinkedIn eller enhedens delingsmenu.</li><li>Begge visninger har fået nye delingsbilleder og tydeligere sidetitler.</li></ul>'
         '<strong>v8.3.1</strong><ul><li>Ved gentagne forbindelsesfejl prøver vi de berørte kilder fra et andet netværk, også når kun få kilder er ramt.</li></ul>'
         '<strong>v8.3</strong><ul><li>Styrelsesnyt har fået nyheder fra NSK, Digital Sundhed Danmark og Institut for Menneskerettigheder samt pressemeddelelser fra Danmarks Nationalbank.</li><li>Kildelisten tæller aktive myndigheder og samler fra 1. januar 2027 Sundhedsdatastyrelsen med Digital Sundhed Danmark. Tidligere artikler beholder deres afsender.</li></ul>'
         '<strong>v8.2.2</strong><ul><li>Ved fælles forbindelsesfejl prøver vi de berørte kilder fra et andet netværk før udgivelse. Vellykkede hentninger bevares.</li></ul>'
@@ -6538,16 +6618,25 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
         '</nav>'
     )
     return f'''<!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{robots_meta}<meta name="description" content="{esc(page_description)}">{social_meta}<meta name="theme-color" content="#5f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>{esc(site_name)}</title><link rel="alternate" type="application/rss+xml" title="{esc(site_name)} RSS" href="{feed_href}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<style>{style}</style><noscript><style>.controls,.period-row,.year-row,.mobile-dock,.copy-link,#new-summary,#about-contact-open{{display:none!important}}</style></noscript></head><body>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{robots_meta}<meta name="description" content="{esc(page_description)}">{social_meta}<meta name="theme-color" content="#5f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>{esc(page_title)}</title><link rel="alternate" type="application/rss+xml" title="{esc(site_name)} RSS" href="{feed_href}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<style>{style}</style><noscript><style>.controls,.period-row,.year-row,.mobile-dock,.copy-link,.share-article,#share-view,#new-summary,#about-contact-open{{display:none!important}}</style></noscript></head><body>
 <div class="top"><div class="wrap">{brand_navigation}<div class="top-actions"><button id="install-app" class="install-app" type="button" hidden>Installér app</button></div></div></div>
-<header class="hero"><div class="wrap"><h1>{esc(page_heading)}</h1><div class="run-status"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Opdateret {esc(fmt_datetime_da(updated))}</span><span id="outage-status" class="outage-status" aria-live="polite" hidden></span><button type="button" class="text-button" id="reload-view" hidden>Genindlæs</button></div><div class="controls" role="search"><div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg fx klima, økonomi eller sundhed" aria-label="Søg i nyheder" autocomplete="off"></div><div><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div><div class="quick-actions"><button id="new-only" class="filter-button" type="button" aria-pressed="false">Kun nye</button><details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><input type="search" id="find-favorite" aria-label="Søg blandt kilder" placeholder="Søg blandt kilder"><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details><button id="share-view" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button></div></div><div class="period-row" role="group" aria-label="Tidsperiode"><span>Periode:</span><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div><div class="year-row" {'hidden' if len(available_years) < 2 else ''} role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div></div></header>
+<header class="hero"><div class="wrap"><h1>{esc(page_heading)}</h1><div class="run-status"><span id="updated-status" class="updated-status" data-updated="{esc(updated.isoformat())}" title="Senest opdateret {esc(fmt_datetime_da(updated))}">Opdateret {esc(fmt_datetime_da(updated))}</span><span id="outage-status" class="outage-status" aria-live="polite" hidden></span><button type="button" class="text-button" id="reload-view" hidden>Genindlæs</button></div><div class="controls" role="search"><div class="search-field"><label class="sr-only" for="search">Søg i nyheder</label><input id="search" type="search" placeholder="Søg fx klima, økonomi eller sundhed" aria-label="Søg i nyheder" autocomplete="off"></div><div><label class="sr-only" for="source">Kilde</label><select id="source">{''.join(options)}</select></div><div class="quick-actions"><button id="new-only" class="filter-button" type="button" aria-pressed="false">Kun nye</button><details id="favorites-menu" class="favorites-menu"><summary id="favorites-summary">★ {esc(favorites_label)}</summary><div class="favorites-panel"><p class="favorites-help">{esc(favorites_help)}</p><button id="mine-only" class="filter-button mine-filter" type="button" aria-pressed="false">Vis kun mine</button><input type="search" id="find-favorite" aria-label="Søg blandt kilder" placeholder="Søg blandt kilder"><div class="favorites-grid">{favorite_checks}</div><div class="favorites-footer"><span id="favorites-count">0 valgt</span><button id="clear-favorites" class="text-button" type="button">Ryd valg</button></div></div></details><details id="topics-menu" class="favorites-menu topics-menu"><summary id="topics-summary">Mine emner</summary><div class="favorites-panel"><p class="favorites-help">Gem op til 20 emner adskilt med komma. De samme emner bruges på Ministerienyt og Styrelsesnyt.</p><form id="topics-form" class="topics-form"><label class="sr-only" for="topics-input">Mine emner</label><input id="topics-input" type="text" placeholder="Fx klima, Ukraine, arbejdsmiljø" autocomplete="off"><button class="filter-button" type="submit">Gem</button></form><div class="topics-actions"><button id="topics-only" class="filter-button" type="button" aria-pressed="false">Vis mine emner</button><button id="clear-topics" class="text-button" type="button">Ryd emner</button></div><div id="topics-preview" class="topics-preview" aria-live="polite">Ingen emner gemt</div></div></details><button id="share-view" aria-haspopup="dialog" class="filter-button share-view" type="button" title="Del eller kopiér den aktuelle filtrerede visning">Del visning</button></div></div><div class="period-row" role="group" aria-label="Tidsperiode"><span>Periode:</span><button class="period-button" type="button" data-days="" aria-pressed="true">Alle</button><button class="period-button" type="button" data-days="today" aria-pressed="false">I dag</button><button class="period-button" type="button" data-days="3" aria-pressed="false">3 dage</button><button class="period-button" type="button" data-days="7" aria-pressed="false">7 dage</button><button class="period-button" type="button" data-days="30" aria-pressed="false">30 dage</button></div><div class="year-row" {'hidden' if len(available_years) < 2 else ''} role="group" aria-label="År"><span>År:</span>{''.join(year_buttons)}</div></div></header>
 <main class="wrap"><noscript><p>JavaScript er slået fra. Du kan læse de indlæste nyheder og åbne <a href="{feed_href}">hele RSS-feedet</a>.</p></noscript><div class="head"><div class="head-left"><h2>Nyhedsarkiv</h2><button id="new-summary" class="new-summary" type="button" disabled aria-live="polite"></button></div><div class="head-tools"><button type="button" class="text-button" id="reset-view" hidden>Nulstil filtre</button><p id="count" aria-live="polite" aria-atomic="true">{len(entries)} artikler</p></div></div><div class="coverage-notice" id="archive-notice" role="status" hidden><span></span> <button type="button" id="retry-archive" class="text-button">Prøv igen</button></div><section class="list" id="list">{''.join(cards)}</section><button id="load-more" class="load-more" type="button" hidden>Vis flere nyheder</button><div class="empty" id="empty">Ingen nyheder matcher dit filter.</div><details class="sources" id="sources"><summary>Kilder og dækning <span class="source-count">({esc(source_count_label)}{esc(source_warning_label)})</span></summary><div class="sources-content">{incident_html}<p>{esc(dedup_explanation)} Kolonnen “Indhold” viser de artikeltyper, der findes i arkivet. “OK” betyder, at kilden kunne hentes. “Gemt” og “Afventer” viser seneste vellykkede hentning, hvis tidspunktet kendes. “Forsinket” og “Bemærkning” angiver vedvarende eller væsentlige problemer. “Arkiv” er en ophørt kilde.</p><div class="table-wrap"><table><thead><tr><th>Kilde</th>{source_table_parent_header}<th>Indhold</th><th>Artikler</th><th>Status</th><th>Fundet via</th><th>Bemærkning</th></tr></thead><tbody>{''.join(source_rows)}</tbody></table></div></div></details></main>
 <footer><div class="wrap"><div class="footer-row footer-about"><span class="footer-about-long">{esc(footer_about)}</span><span class="footer-about-short">{esc(footer_about_mobile)}</span></div><div class="footer-row footer-meta"><a href="{feed_href}">RSS-feed</a><span class="footer-sep" aria-hidden="true">·</span>{about_contact_button}<span class="footer-sep" aria-hidden="true">·</span>{changelog_html}{visit_counter_html}</div></div></footer>
 {about_contact_dialog}
+<dialog id="share-dialog" aria-labelledby="share-heading" aria-describedby="share-detail">
+<form method="dialog"><h2 id="share-heading">Del</h2><button aria-label="Luk deling">Luk</button></form>
+<p id="share-detail"></p>
+<input id="share-address" type="text" readonly aria-label="Link til deling">
+<div class="share-options">
+<button type="button" id="share-copy">Kopiér link</button><button type="button" id="share-device" hidden>Del via enhed</button>
+<a id="share-email">E-mail</a><a id="share-linkedin" aria-label="Del på LinkedIn (åbner i ny fane)" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</div><div role="status" id="share-message"></div></dialog>
 <button id="back-to-top" class="back-to-top" type="button" aria-label="Til toppen" title="Til toppen" hidden>↑</button>
 <nav class="mobile-dock" aria-label="Hurtige handlinger"><button id="mobile-search" type="button"><span>⌕</span>Søg</button><button id="mobile-new" type="button"><span>Nye</span>Kun nye</button><button id="mobile-favorites" type="button"><span>★</span>Mine</button></nav>
 <script>{script}</script>
+{structured_data}
 {goatcounter_html}
 </body></html>'''
 
@@ -6794,6 +6883,8 @@ def generate_pwa_assets(site_dir: Path, ui_config: dict | None = None) -> None:
         r"[^a-z0-9-]+", "-", str(ui_config.get("storage_namespace", site_name)).casefold()
     ).strip("-") or "ministerienyt"
     site_dir.mkdir(parents=True, exist_ok=True)
+    asset = "styrelsesnyt-deling.png" if ui_config.get("site_kind") == "agencies" else "ministerienyt-deling.png"
+    (site_dir / "deling.png").write_bytes(Path(__file__).with_name(asset).read_bytes())
     manifest = {
         "name": site_name,
         "short_name": site_name,

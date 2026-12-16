@@ -5,9 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+from xml.etree import ElementTree as ET
+from bs4 import BeautifulSoup
 from dataclasses import fields
 from datetime import datetime
 from pathlib import Path
@@ -214,6 +217,40 @@ def bootstrap_view(repo: Path, view: str, target: Path, base: str) -> None:
     validate_public(public)
 
 
+def write_sitemap(site: Path, base: str) -> None:
+    # Begge visninger udgives uafhængigt. Brug de faktiske sider, ikke filtrerede URL'er.
+    # GitHub bruger kontonavnets store/små bogstaver. Normalisér som canonical,
+    # men bevar stiens store M i /Ministerienyt/.
+    base = news.normalize_url(base, keep_query=False)
+    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for suffix in VIEW_PATHS.values():
+        head = (site / suffix / "index.html").read_text(encoding="utf-8").partition("</head>")[0]
+        doc = BeautifulSoup(head, "html.parser")
+        canonical = doc.select_one('link[rel="canonical"]')
+        robots = doc.select_one('meta[name="robots"]')
+        url = base.rstrip("/") + "/" + suffix
+        if canonical and canonical.get("href") == url and not (robots and "noindex" in robots.get("content", "").lower()):
+            ET.SubElement(ET.SubElement(root, "url"), "loc").text = url
+    target = site / "sitemap.xml"
+    if len(root):
+        ET.ElementTree(root).write(target, encoding="utf-8", xml_declaration=True)
+        with (site / "robots.txt").open("a", encoding="utf-8") as file:
+            file.write("\nSitemap: " + base.rstrip("/") + "/sitemap.xml\n")
+    else:
+        target.unlink(missing_ok=True)
+
+
+def publish_google_verification(repo: Path, site: Path) -> None:
+    """Medtag kun Googles uændrede bekræftelsesfiler fra main i det færdige site."""
+    for src in repo.glob("google*.html"):
+        if (not re.fullmatch(r"google[a-zA-Z0-9_-]+\.html", src.name)
+                or src.is_symlink() or not src.is_file() or src.stat().st_size > 512):
+            continue
+        data = src.read_bytes()
+        if data.strip() == ("google-site-verification: " + src.name).encode("ascii"):
+            (site / src.name).write_bytes(data)
+
+
 def receive_live(repo: Path, state: Path, result: Path, site: Path, view: str, base: str) -> bool:
     candidate = validate_public(result / "public")
     target = state / view
@@ -245,6 +282,8 @@ def receive_live(repo: Path, state: Path, result: Path, site: Path, view: str, b
     # Kopiér roden først, så dens filer aldrig kan overskrive underpunktet.
     for name, suffix in VIEW_PATHS.items():
         shutil.copytree(state / name / "public", site / suffix)
+    write_sitemap(site, base)
+    publish_google_verification(repo, site)
     work_failure.unlink(missing_ok=True)
     return True
 

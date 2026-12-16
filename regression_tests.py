@@ -3102,7 +3102,7 @@ class IdentityAndSafetyTests(unittest.TestCase):
             site_url="https://example.dk/ministerienyt/styrelsesnyt/", ui_config=config,
         )
         soup = BeautifulSoup(html, "html.parser")
-        self.assertEqual(soup.title.get_text(strip=True), "Styrelsesnyt")
+        self.assertEqual(soup.title.get_text(strip=True), "Styrelsesnyt – Nyheder fra danske styrelser og myndigheder")
         self.assertEqual(soup.select_one("h1").get_text(strip=True), "Nyheder fra danske styrelser og myndigheder")
         self.assertEqual(soup.select_one(".brand-nav .brand-link.active").get_text(strip=True), "Styrelsesnyt")
         self.assertEqual(soup.select_one(".brand-nav a[href='../']").get_text(strip=True), "Ministerienyt")
@@ -3457,6 +3457,54 @@ class PublicationPolicyTests(unittest.TestCase):
                     pipe.validate_public(root)
             pipe.write_json(path, {"count": 1, "items": [row], "year": 2026})
             self.assertEqual(pipe.validate_public(root)["updated_at"], stamp)
+
+
+class SearchAndSharingTests(unittest.TestCase):
+    def test_google_file_published_unchanged_only_for_matching_token(self):
+        import pages_pipeline as pipe
+        with TemporaryDirectory() as work:
+            repo = Path(work)
+            site = repo / "site"
+            site.mkdir()
+            valid = repo / "google0123456789abcdef.html"
+            valid.write_bytes(b"google-site-verification: google0123456789abcdef.html\r\n")
+            (repo/"googlebad.html").write_bytes(valid.read_bytes())
+            (repo/"googleother.html").write_text("<html>Other</html>")
+            pipe.publish_google_verification(repo, site)
+            self.assertEqual(list(site.iterdir()), [site / valid.name])
+            self.assertEqual((site / valid.name).read_bytes(), valid.read_bytes())
+
+    def test_sitemap_tracks_visible_pages_and_preview_urls(self):
+        import pages_pipeline as pipe
+        import struct
+        from xml.etree import ElementTree as ET
+        base = "https://example.dk/Ministerienyt/"
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            (folder / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+            for view, suffix in gate.VIEW_PATHS.items():
+                target = folder / suffix
+                cfg = pipe.view_config(Path("."), view)
+                m.generate_pwa_assets(target, cfg)
+                html = m.build_html([], "feed.xml", [], [], site_url=base+suffix, ui_config=cfg)
+                (target / "index.html").write_text(html, encoding="utf-8")
+                doc = BeautifulSoup(html, "html.parser")
+                self.assertIn(cfg["page_heading"], doc.title.text)
+                schema = json.loads(doc.select_one('script[type="application/ld+json"]').string)
+                self.assertEqual(schema["url"], base+suffix)
+                self.assertEqual(schema["isPartOf"]["url"], base)
+                self.assertEqual(doc.select_one('meta[property="og:image"]')["content"], base+suffix+"deling.png")
+                self.assertEqual(struct.unpack(">II", (target/"deling.png").read_bytes()[16:24]), (1200,630))
+            pipe.write_sitemap(folder, "https://Example.DK/Ministerienyt/")
+            self.assertIn("Sitemap: " + base + "sitemap.xml", (folder / "robots.txt").read_text())
+            def urls():
+                return [e.text for e in ET.parse(folder / "sitemap.xml").findall(".//{*}loc")]
+            self.assertEqual(urls(), [base, base+"styrelsesnyt/"])
+            hidden = m.build_html([], "feed.xml", [], [], site_url=base+"styrelsesnyt/", noindex=True)
+            (folder/"styrelsesnyt/index.html").write_text(hidden, encoding="utf-8")
+            self.assertNotIn("application/ld+json", hidden)
+            pipe.write_sitemap(folder, base)
+            self.assertEqual(urls(), [base])
 
 
 if __name__ == "__main__":
