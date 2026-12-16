@@ -1,6 +1,83 @@
 {
-  "generated_at": "2026-12-15T23:44:08.058800+00:00",
+  "generated_at": "2026-12-16T00:13:35.651845+00:00",
   "threshold": 3,
-  "active_alerts": 0,
-  "alerts": []
+  "active_alerts": 8,
+  "alerts": [
+    {
+      "source": "Styrelsen for International Rekruttering og Integration",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Ny i Danmarks officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='www.nyidanmark.dk', port=443): Max retries exceeded with url: /api/news/getNews?newsTypeTag=all (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.nyidanmark.dk', port=443) at 0xffba9aea8ec0>, 'Connection to www.nyidanmark.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://www.nyidanmark.dk/da/Nyheder: Connect timeout: www.nyidanmark.dk blev allerede forsøgt i denne kildehentning."
+      ]
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Ny i Danmarks officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='www.nyidanmark.dk', port=443): Max retries exceeded with url: /api/news/getNews?newsTypeTag=all (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.nyidanmark.dk', port=443) at 0xffba9afc00e0>, 'Connection to www.nyidanmark.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://www.nyidanmark.dk/da/Nyheder: Connect timeout: www.nyidanmark.dk blev allerede forsøgt i denne kildehentning."
+      ]
+    },
+    {
+      "source": "Arbejdstilsynet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://at.dk/nyheder/: HTTPSConnectionPool(host='at.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='at.dk', port=443) at 0xffba9a93c9b0>, 'Connection to at.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Styrelsen for Arbejdsmarked og Rekruttering",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://star.dk/om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering: HTTPSConnectionPool(host='star.dk', port=443): Max retries exceeded with url: /om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering (Caused by ConnectTimeoutError(<HTTPSConnection(host='star.dk', port=443) at 0xffba9a5af680>, 'Connection to st"
+      ]
+    },
+    {
+      "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://nfa.dk/nyt/: HTTPSConnectionPool(host='nfa.dk', port=443): Max retries exceeded with url: /nyt/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='nfa.dk', port=443) at 0xffba9b136c30>, 'Connection to nfa.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Naturstyrelsen",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Officielt MST-nyheds-API kunne ikke forberedes: HTTPSConnectionPool(host='naturstyrelsen.dk', port=443): Max retries exceeded with url: /nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='naturstyrelsen.dk', port=443) at 0xffba9ae55730>, 'Connection to naturstyrelsen.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://naturstyrelsen.dk/nyheder: Connect timeout: naturstyrelsen.dk blev allerede forsøgt i denne kildehentning."
+      ]
+    },
+    {
+      "source": "Rigsarkivet",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://www.rigsarkivet.dk/nyheder/: HTTPSConnectionPool(host='www.rigsarkivet.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.rigsarkivet.dk', port=443) at 0xffba9a95ce30>, 'Connection to www.rigsarkivet.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Miljøstyrelsen",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Officielt MST-nyheds-API kunne ikke forberedes: HTTPSConnectionPool(host='mst.dk', port=443): Max retries exceeded with url: /nyheder (Caused by ConnectTimeoutError(<HTTPSConnection(host='mst.dk', port=443) at 0xffba9b043230>, 'Connection to mst.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://mst.dk/nyheder: Connect timeout: mst.dk blev allerede forsøgt i denne kildehentning."
+      ]
+    }
+  ]
 }
