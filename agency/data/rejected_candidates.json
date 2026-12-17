@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T14:11:39.140199+00:00",
+  "generated_at": "2026-12-17T14:42:01.125054+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 479,
+  "total_rejected": 477,
   "summary_by_reason": {
-    "before_archive_start": 463,
+    "before_archive_start": 461,
     "missing_safe_publication_date": 3,
     "source_filter_mismatch": 13
   },
@@ -17,15 +17,6 @@
       "discovered_by": "Sitemap",
       "detail": "",
       "detected_date": "2025-12-01T00:00:00+00:00"
-    },
-    {
-      "source": "Beredskabsstyrelsen",
-      "title": "Nu kan Danmark og Tyskland hurtigere udveksle beredskabsassistance",
-      "url": "https://www.brs.dk/da/nyheder/2025/nu-kan-danmark-og-tyskland-hurtigere-udveksle-beredskabsassistance/",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "Officiel ListPage API",
-      "detail": ""
     },
     {
       "source": "Beredskabsstyrelsen",
@@ -3713,16 +3704,6 @@
       "discovered_by": "RSS/Atom",
       "detail": "",
       "detected_date": "2025-08-07T00:00:00+00:00"
-    },
-    {
-      "source": "Statens Administration",
-      "title": "Ændring af blanketten ”Ny sygdom” for covid-19-relateret fravær",
-      "url": "https://statens-adm.dk/nyheder/nyhedsarkiv/2022/januar/aendring-af-blanketten-ny-sygdom-for-covid-19-relateret-fravaer/",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "RSS/Atom",
-      "detail": "",
-      "detected_date": "2022-01-27T00:00:00+00:00"
     },
     {
       "source": "Statens It",
