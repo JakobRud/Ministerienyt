@@ -459,5 +459,161 @@
       "unexpected_redirects": [],
       "errors": []
     }
-  ]
+  ],
+  "monitoring": {
+    "checked_at": "2026-12-17T08:43:37.794983+00:00",
+    "coverage": [
+      {
+        "source": "Økonomi- og Indenrigsministeriet",
+        "sampled": 23,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Erhvervsministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Finansministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Justitsministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
+        "sampled": 24,
+        "not_in_archive": [
+          "https://fudm.dk/aktuelt/nyheder/2022/juni/uddannelses-og-forskningsmoedet-2023-afholdes-den-30-31-marts-2023/",
+          "https://fudm.dk/aktuelt/nyheder/2021/oktober/uddannelses-og-forskningsmoedet-2022-afholdes-den-7-8-april-2022/"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Klima-, Energi- og Forsyningsministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "By-, Land- og Transportministeriet",
+        "sampled": 3,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Udlændinge- og Integrationsministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Undervisningsministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Beskæftigelses- og Ligestillingsministeriet",
+        "sampled": 10,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Sundheds- og Kirkeministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Ministeriet for Natur og Dyrevelfærd",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Kulturministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Børne-, Ældre- og Boligministeriet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Socialministeriet",
+        "sampled": 18,
+        "not_in_archive": [],
+        "checks": []
+      }
+    ],
+    "links": [
+      {
+        "source": "Undervisningsministeriet",
+        "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261012-ny-aftale-saadan-bliver-danmarks-nye-gymnasieuddannelse-epx/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://uvm.dk/aktuelt/nyheder/2026/december/261012-ny-aftale-saadan-bliver-danmarks-nye-gymnasieuddannelse-epx/"
+      },
+      {
+        "source": "Økonomi- og Indenrigsministeriet",
+        "url": "https://oem.dk/nyheder/nyhedsarkiv/2026/december/regeringen-udvider-det-faglige-arbejde-med-kommunernes-finansiering-og-udligning/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://oem.dk/nyheder/nyhedsarkiv/2026/december/regeringen-udvider-det-faglige-arbejde-med-kommunernes-finansiering-og-udligning/"
+      },
+      {
+        "source": "Beskæftigelses- og Ligestillingsministeriet",
+        "url": "https://bm.dk/nyheder/nyheder/2026/12/overgangsalders-betydning-for-arbejdslivet-skal-undersoeges-i-nyt-forskningsprojekt",
+        "result": "ok",
+        "code": 200,
+        "final": "https://bm.dk/nyheder/nyheder/2026/12/overgangsalders-betydning-for-arbejdslivet-skal-undersoeges-i-nyt-forskningsprojekt"
+      },
+      {
+        "source": "By-, Land- og Transportministeriet",
+        "url": "https://www.bltm.dk/nyheder/2026/den-nationale-landdistriktspuljes-anden-ansoegningsrunde-for-2026-er-nu-aaben",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.bltm.dk/nyheder/2026/den-nationale-landdistriktspuljes-anden-ansoegningsrunde-for-2026-er-nu-aaben"
+      },
+      {
+        "source": "Børne-, Ældre- og Boligministeriet",
+        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/ekspertgruppe-tager-hul-paa-arbejdet-med-kvalitet-i-dagtilbud",
+        "result": "ok",
+        "code": 200,
+        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/ekspertgruppe-tager-hul-paa-arbejdet-med-kvalitet-i-dagtilbud"
+      },
+      {
+        "source": "Erhvervsministeriet",
+        "url": "https://www.em.dk/aktuelt/nyheder/2026/sep/nye-regler-skal-styrke-tilliden-til-groenne-valg",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.em.dk/aktuelt/nyheder/2026/sep/nye-regler-skal-styrke-tilliden-til-groenne-valg"
+      },
+      {
+        "source": "Finansministeriet",
+        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/januar/regeringen-har-indledt-forhandlinger-om-foedevarepriser/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/januar/regeringen-har-indledt-forhandlinger-om-foedevarepriser/"
+      },
+      {
+        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
+        "url": "https://fudm.dk/aktuelt/pressemeddelelser/2026/august/pressemeddelelse-om-forskningskommunikationsprisen-2026/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://fudm.dk/aktuelt/pressemeddelelser/2026/august/pressemeddelelse-om-forskningskommunikationsprisen-2026/"
+      }
+    ]
+  }
 }
