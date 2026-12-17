@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T07:11:51.489822+00:00",
+  "generated_at": "2026-12-17T07:45:10.324289+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 479,
+  "total_rejected": 478,
   "summary_by_reason": {
-    "before_archive_start": 464,
+    "before_archive_start": 463,
     "missing_safe_publication_date": 2,
     "source_filter_mismatch": 13
   },
@@ -17,15 +17,6 @@
       "discovered_by": "Sitemap",
       "detail": "",
       "detected_date": "2025-12-01T00:00:00+00:00"
-    },
-    {
-      "source": "Beredskabsstyrelsen",
-      "title": "Beredskabsstyrelsen og politiet tester sirener i Skagen",
-      "url": "https://www.brs.dk/da/nyheder/2025/beredskabsstyrelsen-og-politiet-tester-sirener-i-skagen/",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "Officiel ListPage API",
-      "detail": ""
     },
     {
       "source": "Beredskabsstyrelsen",
