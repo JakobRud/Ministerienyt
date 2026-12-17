@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T10:39:45.001560+00:00",
+  "generated_at": "2026-12-17T11:09:38.332338+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 896,
+  "total_rejected": 897,
   "summary_by_reason": {
-    "before_archive_start": 896
+    "before_archive_start": 897
   },
   "rejected": [
     {
@@ -1048,6 +1048,16 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2015-07-02T10:00:00+00:00"
+    },
+    {
+      "source": "Justitsministeriet",
+      "title": "Martin Ruby bliver særlig rådgiver for justitsministeren",
+      "url": "https://www.justitsministeriet.dk/pressemeddelelse/martin-ruby-bliver-saerlig-raadgiver-for-justitsministeren/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2015-07-08T11:21:32+00:00"
     },
     {
       "source": "Justitsministeriet",
