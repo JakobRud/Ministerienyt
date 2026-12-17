@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-17T11:45:32.623761+00:00",
+  "generated_at": "2026-12-17T12:15:00.789659+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 478,
+  "total_rejected": 479,
   "summary_by_reason": {
     "before_archive_start": 463,
-    "missing_safe_publication_date": 2,
+    "missing_safe_publication_date": 3,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -4464,9 +4464,9 @@
       "url": "https://tet.dk/udloebet-tet-soeger-en-samfundsvidenskabelig-fuldmaegtig/",
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "HTML",
+      "discovered_by": "RSS/Atom+HTML",
       "detail": "",
-      "detected_date": "2024-09-09T09:43:00+00:00"
+      "detected_date": "2024-09-09T00:00:00+00:00"
     },
     {
       "source": "Tilsynet med Efterretningstjenesterne",
@@ -4534,9 +4534,9 @@
       "url": "https://tet.dk/tet-offentliggoer-redegoerelser-for-2024/",
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "HTML",
+      "discovered_by": "RSS/Atom+HTML",
       "detail": "",
-      "detected_date": "2025-04-08T09:40:00+00:00"
+      "detected_date": "2025-04-08T00:00:00+00:00"
     },
     {
       "source": "Tilsynet med Efterretningstjenesterne",
@@ -4574,9 +4574,9 @@
       "url": "https://tet.dk/oekonomiske-aarsrapport-for-2024/",
       "reason": "before_archive_start",
       "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "HTML",
+      "discovered_by": "RSS/Atom+HTML",
       "detail": "",
-      "detected_date": "2025-03-24T11:26:00+00:00"
+      "detected_date": "2025-03-24T00:00:00+00:00"
     },
     {
       "source": "Den Uafhængige Politiklagemyndighed",
@@ -4585,6 +4585,15 @@
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
+      "detail": ""
+    },
+    {
+      "source": "Finanstilsynet",
+      "title": "Nyt fra kapitalmarkedsområdet – december 2026",
+      "url": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/dec/nyt-fra-kapitalmarkedsomraadet-december-2026",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "GoBasic API",
       "detail": ""
     },
     {
