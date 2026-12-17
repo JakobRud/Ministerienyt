@@ -1416,5 +1416,553 @@
       "unexpected_redirects": [],
       "errors": []
     }
-  ]
+  ],
+  "monitoring": {
+    "checked_at": "2026-12-17T09:20:59.067766+00:00",
+    "coverage": [
+      {
+        "source": "Erhvervsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Konkurrence- og Forbrugerstyrelsen",
+        "sampled": 3,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Patent- og Varemærkestyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Søfartsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Nævnenes Hus",
+        "sampled": 15,
+        "not_in_archive": [
+          "https://naevneneshus.dk/information-fra-naevnenes-hus/?pageNumber=3",
+          "https://naevneneshus.dk/information-fra-naevnenes-hus/?pageNumber=4",
+          "https://naevneneshus.dk/information-fra-naevnenes-hus/?pageNumber=5"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Fødevarestyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 30 dage; normal tærskel er 16 dage."
+        ]
+      },
+      {
+        "source": "Økonomistyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Medarbejder- og Kompetencestyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Statens It",
+        "sampled": 7,
+        "not_in_archive": [
+          "https://statens-it.dk/nyhedsarkiv/2022/maj-1/netvaerksnedbrud-hos-statens-it-d-12-maj-2022/"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Statens Administration",
+        "sampled": 16,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "DREAM",
+        "sampled": 18,
+        "not_in_archive": [
+          "https://dreamgruppen.dk/nyheder/2025/december/opdateret-version-af-makro-2025-december"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Anklagemyndigheden",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Datatilsynet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Danmarks Domstole/Domstolsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Danmarks Fængsler",
+        "sampled": 10,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "PET",
+        "sampled": 3,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Den Uafhængige Politiklagemyndighed",
+        "sampled": 21,
+        "not_in_archive": [
+          "https://politiklagemyndigheden.dk/afgoerelser/"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Civilstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Tilsynet med Efterretningstjenesterne",
+        "sampled": 4,
+        "not_in_archive": [
+          "https://tet.dk/job/"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Folketingets Ombudsmand",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Rigsrevisionen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Uddannelses- og Forskningsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Digitaliseringsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Danmarks Statistik",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "CPR",
+        "sampled": 8,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Energistyrelsen",
+        "sampled": 1,
+        "not_in_archive": [
+          "https://ens.dk/presse/nyheder-og-pressemeddelelser"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Geodatastyrelsen",
+        "sampled": 11,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Klimadatastyrelsen",
+        "sampled": 16,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Forsyningstilsynet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "GEUS",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "DMI",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": [
+          "En senere listeside kunne ikke hentes; den aktuelle forside blev hentet, og arkivet blev bevaret."
+        ]
+      },
+      {
+        "source": "Banedanmark",
+        "sampled": 24,
+        "not_in_archive": [
+          "https://www.bane.dk/Presse/Pressemeddelelser/Nu-koerer-togene-mellem-Ringsted-og-Naestved-paa-digitalt-signalsystem",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Banedanmark-tager-det-nye-signalsystem-i-brug-mellem-Ringsted-og-Naestved",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Ny-koerestroem-til-S_banen-mellem-Jaegersborg-og-Holte",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Flytning-af-Herlev-Station-er-nu-vedtaget",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Laengere-rejsetid-paa-tvaers-af-landet-fortsaetter",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Stor-interesse-for-elektrificeringen-af-jernbanen-i-Aarhus",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/De-store-tal-praegede-ombygningen-af-Aarhus-H",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Faerre-tog-mellem-Koebenhavn-og-Fredericia-grundet-hastighedsnedsaettelser",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Kom-til-infomoede-om-elektrificeringen-af-jernbanen-i-Aarhus",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Aarhusianerne-glaeder-sig-til-en-groennere-jernbane",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Den-store-organisator-bag-Aarhus-H_ombygningen-takker-af",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Stoerre-maskiner_-faerre-folk-i-sporet",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Vaer-med-til-at-fejre-den-nyrenoverede-hovedbanegaard-i-Aarhus",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Nu-koerer-Svendborgbanen-paa-digitalt-signalsystem",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Ny-gangbro-aabnet-paa-Hilleroed-Station",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Faerre-tog-paa-Vestfyn-efter-brand-i-teknikhytte",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Skinnetype-er-aarsag-til-fejl-paa-Koebenhavn-_-Ringsted",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Banedanmark-er-gaaet-i-gang-med-at-elektrificere-jernbanebroen-over-Limfjorden",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Fynske-overkoersler-fornys-i-forbindelse-med-nyt-signalsystem",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Den-nye-gangbro-ankommer-til-Hilleroed-Station",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Kaempestoevsugeren-baner-vejen-for-elektrificering-i-Aarhus",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Cykelparkeringsbroen-er-genaabnet-for-de-tohjulede",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Togtrafikken-paa-Svendborgbanen-indstilles_-naar-Banedanmark-udruller-nyt-signalsystem",
+          "https://www.bane.dk/Presse/Pressemeddelelser/Nedrevne-koereledninger-giver-forsinkelser-og-aflysninger"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Bygningsstyrelsen",
+        "sampled": 20,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Færdselsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Plan- og Landdistriktsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Trafikstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Hjemrejsestyrelsen",
+        "sampled": 3,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Styrelsen for International Rekruttering og Integration",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 76.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Udlændingestyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 76.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Styrelsen for It og Læring",
+        "sampled": 9,
+        "not_in_archive": [
+          "https://stil.dk/aktuelt/2025/juni/250604-edup-forlaenges-til-den-12-februar-2026/"
+        ],
+        "checks": []
+      },
+      {
+        "source": "Arbejdstilsynet",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 39.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Styrelsen for Arbejdsmarked og Rekruttering",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 10.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 10.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Forsvaret/Forsvarskommandoen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Hjemmeværnet",
+        "sampled": 10,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Forsvarets Efterretningstjeneste",
+        "sampled": 8,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Forsvarsministeriets Auditørkorps",
+        "sampled": 4,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Vurderingsstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 15 dage; normal tærskel er 12 dage."
+        ]
+      },
+      {
+        "source": "Motorstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 21 dage; normal tærskel er 21 dage."
+        ]
+      },
+      {
+        "source": "Finanstilsynet",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Lægemiddelstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Styrelsen for Patientsikkerhed",
+        "sampled": 8,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Sundhedsdatastyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Statens Serum Institut",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Styrelsen for Patientklager",
+        "sampled": 7,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Naturstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 64.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Slots- og Kulturstyrelsen",
+        "sampled": 7,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Rigsarkivet",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 93.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Dansk Sprognævn",
+        "sampled": 19,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Styrelsen for Samfundssikkerhed",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Beredskabsstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Dansk Dekommissionering",
+        "sampled": 12,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Ankestyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Social- og Boligstyrelsen",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Familieretshuset",
+        "sampled": 10,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Miljøstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 199.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Digital Sundhed Danmark",
+        "sampled": 3,
+        "not_in_archive": [],
+        "checks": []
+      },
+      {
+        "source": "Danmarks Nationalbank",
+        "sampled": 24,
+        "not_in_archive": [],
+        "checks": []
+      }
+    ],
+    "links": [
+      {
+        "source": "Trafikstyrelsen",
+        "url": "https://www.trafikstyrelsen.dk/nyheder/2026/nov/det-er-fortsat-meget-sikkert-at-koere-i-tog",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.trafikstyrelsen.dk/nyheder/2026/nov/det-er-fortsat-meget-sikkert-at-koere-i-tog"
+      },
+      {
+        "source": "Uddannelses- og Forskningsstyrelsen",
+        "url": "https://ufsn.dk/aktuelt/nyheder/2026/januar/ny-hub-skal-bringe-danske-studerende-taettere-paa-rummet/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://ufsn.dk/aktuelt/nyheder/2026/januar/ny-hub-skal-bringe-danske-studerende-taettere-paa-rummet/"
+      },
+      {
+        "source": "Udlændingestyrelsen",
+        "url": "https://www.nyidanmark.dk/da/Nyheder/2026/05/%C3%85bningstider-uge-22",
+        "result": "inconclusive"
+      },
+      {
+        "source": "Udviklings- og Forenklingsstyrelsen",
+        "url": "https://ufst.dk/nyheder/udviklings-og-forenklingsstyrelsen-tager-kritik-af-behandlingstid-for-indsigtsanmodninger-til-efterretning",
+        "result": "ok",
+        "code": 200,
+        "final": "https://ufst.dk/nyheder/udviklings-og-forenklingsstyrelsen-tager-kritik-af-behandlingstid-for-indsigtsanmodninger-til-efterretning"
+      },
+      {
+        "source": "VIVE",
+        "url": "https://www.vive.dk/da/nyheder-og-debat/2026/nyt-afsnit-af-podcasten-hjernestarter-skam-skyld-og-stilhed-om-tiden-efter-voldtaegt/",
+        "result": "redirect",
+        "code": 200,
+        "final": "https://www.vive.dk/da/podcast/#block-74a70c15-c919-42ed-9b6c-0fefb29e8eb1"
+      },
+      {
+        "source": "Vejdirektoratet",
+        "url": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/vejdirektoratet-optimerer-den-nordlige-afslutning-af-midtjyske-motorvej",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/vejdirektoratet-optimerer-den-nordlige-afslutning-af-midtjyske-motorvej"
+      },
+      {
+        "source": "Vurderingsstyrelsen",
+        "url": "https://vurdst.dk/nyheder/pressemeddelelse-landets-boligejere-faar-snart-adgang-til-boligskatten-for-2027",
+        "result": "ok",
+        "code": 200,
+        "final": "https://vurdst.dk/nyheder/pressemeddelelse-landets-boligejere-faar-snart-adgang-til-boligskatten-for-2027"
+      },
+      {
+        "source": "Økonomistyrelsen",
+        "url": "https://oes.dk/nyheder/nyhedsarkiv/2026/oktober/statens-faelles-ai-assistent-rulles-ud/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://oes.dk/nyheder/nyhedsarkiv/2026/oktober/statens-faelles-ai-assistent-rulles-ud/"
+      }
+    ]
+  }
 }
