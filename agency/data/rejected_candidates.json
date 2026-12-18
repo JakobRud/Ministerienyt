@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T12:42:10.755852+00:00",
+  "generated_at": "2026-12-18T13:11:36.900493+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 478,
+  "total_rejected": 477,
   "summary_by_reason": {
     "before_archive_start": 460,
-    "missing_safe_publication_date": 5,
-    "source_filter_mismatch": 13
+    "missing_safe_publication_date": 3,
+    "source_filter_mismatch": 14
   },
   "rejected": [
     {
@@ -4569,30 +4569,12 @@
       "detail": ""
     },
     {
-      "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "Opdateret lønstatistik med virkning for ansøgninger indgivet fra 1. januar 2027",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Updated-income-statistics-1-January-2027",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
-      "detail": ""
-    },
-    {
       "source": "Tilsynet med Efterretningstjenesterne",
       "title": "Job hos TET",
       "url": "https://tet.dk/job/",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
-      "detail": ""
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Opdateret lønstatistik med virkning for ansøgninger indgivet fra 1. januar 2027",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Updated-income-statistics-1-January-2027",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
       "detail": ""
     },
     {
@@ -4714,6 +4696,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "Opdateret lønstatistik med virkning for ansøgninger indgivet fra 1. januar 2027",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Updated-income-statistics-1-January-2027",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2026-12-18T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
