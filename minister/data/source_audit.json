@@ -461,11 +461,11 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-17T08:43:37.794983+00:00",
+    "checked_at": "2026-12-18T08:36:27.600482+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
-        "sampled": 23,
+        "sampled": 24,
         "not_in_archive": [],
         "checks": []
       },
@@ -504,7 +504,7 @@
       },
       {
         "source": "By-, Land- og Transportministeriet",
-        "sampled": 3,
+        "sampled": 5,
         "not_in_archive": [],
         "checks": []
       },
@@ -552,67 +552,67 @@
       },
       {
         "source": "Socialministeriet",
-        "sampled": 18,
+        "sampled": 20,
         "not_in_archive": [],
         "checks": []
       }
     ],
     "links": [
       {
-        "source": "Undervisningsministeriet",
-        "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261012-ny-aftale-saadan-bliver-danmarks-nye-gymnasieuddannelse-epx/",
+        "source": "Forsvarsministeriet",
+        "url": "https://www.fmn.dk/da/nyheder/2026/forsvarsministeriet-undersoger-mulighed-for-brug-af-rammeanlagslov-i-horsholm/",
         "result": "ok",
         "code": 200,
-        "final": "https://uvm.dk/aktuelt/nyheder/2026/december/261012-ny-aftale-saadan-bliver-danmarks-nye-gymnasieuddannelse-epx/"
+        "final": "https://www.fmn.dk/da/nyheder/2026/forsvarsministeriet-undersoger-mulighed-for-brug-af-rammeanlagslov-i-horsholm/"
       },
       {
-        "source": "Økonomi- og Indenrigsministeriet",
-        "url": "https://oem.dk/nyheder/nyhedsarkiv/2026/december/regeringen-udvider-det-faglige-arbejde-med-kommunernes-finansiering-og-udligning/",
+        "source": "Justitsministeriet",
+        "url": "https://www.justitsministeriet.dk/pressemeddelelse/justitsminister-nicolai-wammen-vil-styrke-kontrollen-af-dyrevelfaerd-markant/",
         "result": "ok",
         "code": 200,
-        "final": "https://oem.dk/nyheder/nyhedsarkiv/2026/december/regeringen-udvider-det-faglige-arbejde-med-kommunernes-finansiering-og-udligning/"
+        "final": "https://www.justitsministeriet.dk/pressemeddelelse/justitsminister-nicolai-wammen-vil-styrke-kontrollen-af-dyrevelfaerd-markant/"
       },
       {
-        "source": "Beskæftigelses- og Ligestillingsministeriet",
-        "url": "https://bm.dk/nyheder/nyheder/2026/12/overgangsalders-betydning-for-arbejdslivet-skal-undersoeges-i-nyt-forskningsprojekt",
+        "source": "Klima-, Energi- og Forsyningsministeriet",
+        "url": "https://www.kefm.dk/aktuelt/nyheder/2026/mar/danmark-frigiver-olie-fra-de-danske-olieberedskabslagre",
         "result": "ok",
         "code": 200,
-        "final": "https://bm.dk/nyheder/nyheder/2026/12/overgangsalders-betydning-for-arbejdslivet-skal-undersoeges-i-nyt-forskningsprojekt"
+        "final": "https://www.kefm.dk/aktuelt/nyheder/2026/mar/danmark-frigiver-olie-fra-de-danske-olieberedskabslagre"
       },
       {
-        "source": "By-, Land- og Transportministeriet",
-        "url": "https://www.bltm.dk/nyheder/2026/den-nationale-landdistriktspuljes-anden-ansoegningsrunde-for-2026-er-nu-aaben",
+        "source": "Kulturministeriet",
+        "url": "https://kum.dk/aktuelt/nyheder/aarets-vindere-af-kulturministeriets-priser-til-boerne-og-ungdomsboeger-er-fundet-2",
         "result": "ok",
         "code": 200,
-        "final": "https://www.bltm.dk/nyheder/2026/den-nationale-landdistriktspuljes-anden-ansoegningsrunde-for-2026-er-nu-aaben"
+        "final": "https://kum.dk/aktuelt/nyheder/aarets-vindere-af-kulturministeriets-priser-til-boerne-og-ungdomsboeger-er-fundet-2"
       },
       {
-        "source": "Børne-, Ældre- og Boligministeriet",
-        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/ekspertgruppe-tager-hul-paa-arbejdet-med-kvalitet-i-dagtilbud",
+        "source": "Miljøministeriet",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15322937/miljominister-foreslar-nyt-forbud-mod-fiskeri-med-bundslaebende-redskaber-pa-ubeskyttede-stenrev?lang=da&publisherId=13560422",
         "result": "ok",
         "code": 200,
-        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/ekspertgruppe-tager-hul-paa-arbejdet-med-kvalitet-i-dagtilbud"
+        "final": "https://via.ritzau.dk/pressemeddelelse/15322937/miljominister-foreslar-nyt-forbud-mod-fiskeri-med-bundslaebende-redskaber-pa-ubeskyttede-stenrev?lang=da&publisherId=13560422"
       },
       {
-        "source": "Erhvervsministeriet",
-        "url": "https://www.em.dk/aktuelt/nyheder/2026/sep/nye-regler-skal-styrke-tilliden-til-groenne-valg",
+        "source": "Ministeriet for Natur og Dyrevelfærd",
+        "url": "https://www.mndv.dk/nyheder/2026/aug/termiske-droner-saettes-ind-mod-ulven",
         "result": "ok",
         "code": 200,
-        "final": "https://www.em.dk/aktuelt/nyheder/2026/sep/nye-regler-skal-styrke-tilliden-til-groenne-valg"
+        "final": "https://www.mndv.dk/nyheder/2026/aug/termiske-droner-saettes-ind-mod-ulven"
       },
       {
-        "source": "Finansministeriet",
-        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/januar/regeringen-har-indledt-forhandlinger-om-foedevarepriser/",
+        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
+        "url": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/minister-loefter-beredskabsstyrelsen-og-varsler-forhandlinger-af-ny-beredskabsaftale/",
         "result": "ok",
         "code": 200,
-        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/januar/regeringen-har-indledt-forhandlinger-om-foedevarepriser/"
+        "final": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/minister-loefter-beredskabsstyrelsen-og-varsler-forhandlinger-af-ny-beredskabsaftale/"
       },
       {
-        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
-        "url": "https://fudm.dk/aktuelt/pressemeddelelser/2026/august/pressemeddelelse-om-forskningskommunikationsprisen-2026/",
+        "source": "Regeringen.dk",
+        "url": "https://regeringen.dk/aktuelt/nyheder/2026/nu-kan-du-brevstemme-til-folketingsvalget-den-24-marts-2026/",
         "result": "ok",
         "code": 200,
-        "final": "https://fudm.dk/aktuelt/pressemeddelelser/2026/august/pressemeddelelse-om-forskningskommunikationsprisen-2026/"
+        "final": "https://regeringen.dk/aktuelt/nyheder/2026/nu-kan-du-brevstemme-til-folketingsvalget-den-24-marts-2026/"
       }
     ]
   }
