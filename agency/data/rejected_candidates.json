@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T13:11:36.900493+00:00",
+  "generated_at": "2026-12-18T13:42:18.835646+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 477,
+  "total_rejected": 476,
   "summary_by_reason": {
     "before_archive_start": 460,
     "missing_safe_publication_date": 3,
-    "source_filter_mismatch": 14
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4696,16 +4696,6 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Opdateret lønstatistik med virkning for ansøgninger indgivet fra 1. januar 2027",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Updated-income-statistics-1-January-2027",
-      "reason": "source_filter_mismatch",
-      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
-      "discovered_by": "Ny i Danmark API",
-      "detail": "",
-      "detected_date": "2026-12-18T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
