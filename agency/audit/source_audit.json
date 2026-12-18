@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-17T09:20:59.067766+00:00",
+    "checked_at": "2026-12-18T08:38:26.105713+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1458,9 +1458,7 @@
         "source": "Fødevarestyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 30 dage; normal tærskel er 16 dage."
-        ]
+        "checks": []
       },
       {
         "source": "Økonomistyrelsen",
@@ -1471,7 +1469,9 @@
       {
         "source": "Medarbejder- og Kompetencestyrelsen",
         "sampled": 24,
-        "not_in_archive": [],
+        "not_in_archive": [
+          "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-satsregulering-pr-1-januar-2027-for-tjenesterejser/"
+        ],
         "checks": []
       },
       {
@@ -1484,7 +1484,7 @@
       },
       {
         "source": "Statens Administration",
-        "sampled": 16,
+        "sampled": 17,
         "not_in_archive": [],
         "checks": []
       },
@@ -1686,24 +1686,6 @@
         "checks": []
       },
       {
-        "source": "Styrelsen for International Rekruttering og Integration",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 76.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
-      },
-      {
-        "source": "Udlændingestyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 76.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
-      },
-      {
         "source": "Styrelsen for It og Læring",
         "sampled": 9,
         "not_in_archive": [
@@ -1712,31 +1694,16 @@
         "checks": []
       },
       {
-        "source": "Arbejdstilsynet",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 39.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
-      },
-      {
         "source": "Styrelsen for Arbejdsmarked og Rekruttering",
-        "sampled": 0,
+        "sampled": 10,
         "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 10.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "checks": []
       },
       {
         "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
-        "sampled": 0,
+        "sampled": 10,
         "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 10.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "checks": []
       },
       {
         "source": "Forsvaret/Forsvarskommandoen",
@@ -1752,7 +1719,7 @@
       },
       {
         "source": "Forsvarets Efterretningstjeneste",
-        "sampled": 8,
+        "sampled": 9,
         "not_in_archive": [],
         "checks": []
       },
@@ -1773,21 +1740,15 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 12 dage."
-        ]
-      },
-      {
-        "source": "Motorstyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 21 dage; normal tærskel er 21 dage."
+          "Ingen artikel i 16 dage; normal tærskel er 12 dage."
         ]
       },
       {
         "source": "Finanstilsynet",
         "sampled": 24,
-        "not_in_archive": [],
+        "not_in_archive": [
+          "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/dec/nyt-fra-kapitalmarkedsomraadet-december-2026"
+        ],
         "checks": []
       },
       {
@@ -1821,15 +1782,6 @@
         "checks": []
       },
       {
-        "source": "Naturstyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 64.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
-      },
-      {
         "source": "Slots- og Kulturstyrelsen",
         "sampled": 7,
         "not_in_archive": [],
@@ -1837,12 +1789,9 @@
       },
       {
         "source": "Rigsarkivet",
-        "sampled": 0,
+        "sampled": 24,
         "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 93.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "checks": []
       },
       {
         "source": "Dansk Sprognævn",
@@ -1891,13 +1840,12 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 199.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
         ]
       },
       {
         "source": "Digital Sundhed Danmark",
-        "sampled": 3,
+        "sampled": 4,
         "not_in_archive": [],
         "checks": []
       },
@@ -1910,58 +1858,60 @@
     ],
     "links": [
       {
-        "source": "Trafikstyrelsen",
-        "url": "https://www.trafikstyrelsen.dk/nyheder/2026/nov/det-er-fortsat-meget-sikkert-at-koere-i-tog",
+        "source": "Ankestyrelsen",
+        "url": "https://www.ast.dk/nyhedsarkiv/2026/dec/fra-jura-til-praksis-det-siger-deltagerne-om-aarets-temadage",
         "result": "ok",
         "code": 200,
-        "final": "https://www.trafikstyrelsen.dk/nyheder/2026/nov/det-er-fortsat-meget-sikkert-at-koere-i-tog"
+        "final": "https://www.ast.dk/nyhedsarkiv/2026/dec/fra-jura-til-praksis-det-siger-deltagerne-om-aarets-temadage"
       },
       {
-        "source": "Uddannelses- og Forskningsstyrelsen",
-        "url": "https://ufsn.dk/aktuelt/nyheder/2026/januar/ny-hub-skal-bringe-danske-studerende-taettere-paa-rummet/",
+        "source": "Anklagemyndigheden",
+        "url": "https://anklagemyndigheden.dk/21-aarig-mand-tiltalt-for-fremme-af-terror/",
         "result": "ok",
         "code": 200,
-        "final": "https://ufsn.dk/aktuelt/nyheder/2026/januar/ny-hub-skal-bringe-danske-studerende-taettere-paa-rummet/"
+        "final": "https://anklagemyndigheden.dk/21-aarig-mand-tiltalt-for-fremme-af-terror/"
       },
       {
-        "source": "Udlændingestyrelsen",
-        "url": "https://www.nyidanmark.dk/da/Nyheder/2026/05/%C3%85bningstider-uge-22",
-        "result": "inconclusive"
-      },
-      {
-        "source": "Udviklings- og Forenklingsstyrelsen",
-        "url": "https://ufst.dk/nyheder/udviklings-og-forenklingsstyrelsen-tager-kritik-af-behandlingstid-for-indsigtsanmodninger-til-efterretning",
+        "source": "Arbejdstilsynet",
+        "url": "https://at.dk/nyheder/2026/12/arbejdsmiljoeforskningsfonden-uddeler-midler-til-7-ansoegninger/",
         "result": "ok",
         "code": 200,
-        "final": "https://ufst.dk/nyheder/udviklings-og-forenklingsstyrelsen-tager-kritik-af-behandlingstid-for-indsigtsanmodninger-til-efterretning"
+        "final": "https://at.dk/nyheder/2026/12/arbejdsmiljoeforskningsfonden-uddeler-midler-til-7-ansoegninger/"
       },
       {
-        "source": "VIVE",
-        "url": "https://www.vive.dk/da/nyheder-og-debat/2026/nyt-afsnit-af-podcasten-hjernestarter-skam-skyld-og-stilhed-om-tiden-efter-voldtaegt/",
+        "source": "Banedanmark",
+        "url": "https://www.bane.dk/da/Presse/Pressemeddelelser/Nu-koerer-togene-mellem-Ringsted-og-Naestved-paa-digitalt-signalsystem",
         "result": "redirect",
         "code": 200,
-        "final": "https://www.vive.dk/da/podcast/#block-74a70c15-c919-42ed-9b6c-0fefb29e8eb1"
+        "final": "https://www.bane.dk/Presse/Pressemeddelelser/Nu-koerer-togene-mellem-Ringsted-og-Naestved-paa-digitalt-signalsystem"
       },
       {
-        "source": "Vejdirektoratet",
-        "url": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/vejdirektoratet-optimerer-den-nordlige-afslutning-af-midtjyske-motorvej",
+        "source": "Beredskabsstyrelsen",
+        "url": "https://www.brs.dk/da/nyheder/2026/analyse-udenlandske-brande/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/vejdirektoratet-optimerer-den-nordlige-afslutning-af-midtjyske-motorvej"
+        "final": "https://www.brs.dk/da/nyheder/2026/analyse-udenlandske-brande/"
       },
       {
-        "source": "Vurderingsstyrelsen",
-        "url": "https://vurdst.dk/nyheder/pressemeddelelse-landets-boligejere-faar-snart-adgang-til-boligskatten-for-2027",
+        "source": "Bygningsstyrelsen",
+        "url": "https://bygst.dk/nyheder/2026/december/bygst-nyheder/",
         "result": "ok",
         "code": 200,
-        "final": "https://vurdst.dk/nyheder/pressemeddelelse-landets-boligejere-faar-snart-adgang-til-boligskatten-for-2027"
+        "final": "https://bygst.dk/nyheder/2026/december/bygst-nyheder/"
       },
       {
-        "source": "Økonomistyrelsen",
-        "url": "https://oes.dk/nyheder/nyhedsarkiv/2026/oktober/statens-faelles-ai-assistent-rulles-ud/",
+        "source": "CPR",
+        "url": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/dec/cprs-aabningstider-i-julen-2026",
         "result": "ok",
         "code": 200,
-        "final": "https://oes.dk/nyheder/nyhedsarkiv/2026/oktober/statens-faelles-ai-assistent-rulles-ud/"
+        "final": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/dec/cprs-aabningstider-i-julen-2026"
+      },
+      {
+        "source": "Civilstyrelsen",
+        "url": "https://www.civilstyrelsen.dk/nyheder/2026/dec/nye-regnskabsvejledninger-til-indsamlere-med-en-indsamlingstilladelse-efter-indsamlingslovens-§-3",
+        "result": "redirect",
+        "code": 200,
+        "final": "https://www.civilstyrelsen.dk/nyheder/2026/dec/nye-regnskabsvejledninger-til-indsamlere-med-en-indsamlingstilladelse-efter-indsamlingslovens-%C2%A7-3"
       }
     ]
   }
