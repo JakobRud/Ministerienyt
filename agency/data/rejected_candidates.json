@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T00:12:17.290871+00:00",
+  "generated_at": "2026-12-18T00:41:46.249619+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 478,
+  "total_rejected": 477,
   "summary_by_reason": {
     "before_archive_start": 461,
     "missing_safe_publication_date": 3,
-    "source_filter_mismatch": 14
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4595,16 +4595,6 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-09-17T00:00:00+00:00"
-    },
-    {
-      "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "Den nationale sanktionsliste opdateret",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret_2",
-      "reason": "source_filter_mismatch",
-      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
-      "discovered_by": "Ny i Danmark API",
-      "detail": "",
-      "detected_date": "2026-12-18T00:00:00+00:00"
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
