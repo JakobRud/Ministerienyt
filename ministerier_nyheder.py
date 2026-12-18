@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "9.0.1"
+APP_VERSION = "9.0.2"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -496,11 +496,22 @@ def with_item_identity(item: Item, *, first_seen_at: datetime | None = None, art
     return Item(item.source, item.title, item.url, item.published, item.description, ident, seen)
 
 
+def ritzau_release_id(url: str) -> str:
+    parsed = urlparse(url)
+    if parsed.hostname != "via.ritzau.dk":
+        return ""
+    match = re.match(r"^/(?:pressemeddelelse|release)/([0-9]+)(?:/|$)", parsed.path)
+    return match.group(1) if match else ""
+
+
 def same_source_article_identity(a: Item, b: Item) -> bool:
     if a.source != b.source:
         return False
     if abs((a.published - b.published).total_seconds()) > 2 * 86400:
         return False
+    release_a, release_b = ritzau_release_id(a.url), ritzau_release_id(b.url)
+    if release_a and release_b:
+        return release_a == release_b
     left, right = identity_title_key(a.title), identity_title_key(b.title)
     if not left or not right:
         return False
@@ -4584,6 +4595,17 @@ def merge_archive(existing: Iterable[Item], fresh: Iterable[Item]) -> list[Item]
     id_to_key: dict[str, str] = {}
     source_day_keys: dict[tuple[str, str], list[str]] = {}
 
+    def resolve_collision(item: Item) -> Item:
+        # Behold den første posts ID. Samme rubrik og dato kan dække to møder.
+        key = id_to_key.get(item.article_id)
+        if key is not None:
+            previous = ritzau_release_id(merged[key].url)
+            current = ritzau_release_id(item.url)
+            if previous and current and previous != current:
+                basis = f"{item.article_id}|ritzau|{current}"
+                return replace(item, article_id="a6-" + hashlib.sha256(basis.encode()).hexdigest()[:32])
+        return item
+
     def add(item: Item, *, prefer_existing_identity: Item | None = None) -> None:
         if item.published < ARCHIVE_START:
             return
@@ -4592,6 +4614,7 @@ def merge_archive(existing: Iterable[Item], fresh: Iterable[Item]) -> list[Item]
             article_id=(prefer_existing_identity.article_id if prefer_existing_identity else item.article_id),
             first_seen_at=(prefer_existing_identity.first_seen_at if prefer_existing_identity else item.first_seen_at),
         )
+        item = resolve_collision(item)
         existing_id_key = id_to_key.get(item.article_id)
         if existing_id_key and existing_id_key in merged:
             merged[existing_id_key] = better_item(merged[existing_id_key], item)
@@ -4615,6 +4638,7 @@ def merge_archive(existing: Iterable[Item], fresh: Iterable[Item]) -> list[Item]
         if canonical and canonical in merged:
             merged[canonical] = better_item(merged[canonical], item)
             continue
+        item = resolve_collision(item)
         existing_key = id_to_key.get(item.article_id)
         if existing_key and existing_key in merged:
             merged[existing_key] = better_item(merged[existing_key], item)
@@ -6751,6 +6775,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v9.0.2</strong><ul><li>Forskellige pressemeddelelser fra Via Ritzau vises hver for sig, selv når overskrift og dato er ens.</li></ul>'
         '<strong>v9.0.1</strong><ul><li>Kompakt topbjælke med opdateringstid, perioder og filtre. Vælg “Kun overskrifter” under Mere for et tættere overblik.</li></ul>'
         '<strong>v9.0</strong><ul><li>Søg i begge arkiver med flere ord, fraser, fravalg, datoer og type. Gem artikler og eksportér resultater til Excel.</li><li>Personlige RSS-valg, frivillige beskeder i åbne faner og mørkt tema. Forbedret kildekontrol og sortering.</li></ul>'
         '<strong>v8.4</strong><ul><li>Del et direkte link til en officiel artikel eller en filtreret visning via e-mail, LinkedIn eller enhedens delingsmenu.</li><li>Begge visninger har fået nye delingsbilleder og tydeligere sidetitler.</li></ul>'

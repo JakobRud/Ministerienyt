@@ -50,6 +50,27 @@ class ArticleTextEncodingTests(unittest.TestCase):
 
 
 class CoverageRecoveryTests(unittest.TestCase):
+    def test_separate_ritzau_meetings_with_identical_headlines(self):
+        stamp = datetime(2026, 10, 7, 7, 30, tzinfo=timezone.utc)
+        releases = [
+            m.with_item_identity(m.Item(
+                "Udenrigsministeriet", "Møde i Det Udenrigspolitiske Nævn",
+                f"https://via.ritzau.dk/pressemeddelelse/{number}/moede",
+                stamp, f"Møde kl. {hour}.00."
+            )) for number, hour in [(15209497, 14), (15209517, 15)]
+        ]
+        for first, second in (releases, releases[::-1]):
+            merged = m.merge_archive([first], [second])
+            self.assertEqual(len({x.article_id for x in merged}), 2)
+            self.assertIn(first, merged)
+            self.assertEqual({x.url: x.description for x in merged},
+                             {x.url: x.description for x in releases})
+            self.assertEqual(len(m.deduplicate_for_display(merged)), 2)
+            self.assertEqual(m.merge_archive(merged, [second, first]), merged)
+            self.assertEqual(m.merge_archive([], [first, second]), merged)
+            revised = m.replace(second, url=second.url + "-nyt")
+            self.assertEqual(len(m.merge_archive(merged, [revised])), 2)
+
     def test_pressroom_backup_does_not_replace_matched_official_archive_link(self):
         published = datetime(2026, 12, 9, 8, tzinfo=timezone.utc)
         item = m.with_item_identity(m.Item("Kilde", "Puljen giver tilskud til bredbånd i hele landet",
