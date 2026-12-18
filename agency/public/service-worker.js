@@ -1,4 +1,4 @@
-const CACHE = 'styrelsesnyt-v9.0.1';
+const CACHE = 'styrelsesnyt-v9.0.2';
 const CACHE_PREFIX = 'styrelsesnyt-v';
 const ROOT = new URL(self.registration.scope).pathname;
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
