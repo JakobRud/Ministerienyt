@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-18T08:38:26.105713+00:00",
+    "checked_at": "2026-12-19T08:19:31.753703+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1470,7 +1470,7 @@
         "source": "Medarbejder- og Kompetencestyrelsen",
         "sampled": 24,
         "not_in_archive": [
-          "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-satsregulering-pr-1-januar-2027-for-tjenesterejser/"
+          "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-satsregulering-pr-1-januar-2027-for-tjenesterejser-1/"
         ],
         "checks": []
       },
@@ -1687,7 +1687,7 @@
       },
       {
         "source": "Styrelsen for It og Læring",
-        "sampled": 9,
+        "sampled": 10,
         "not_in_archive": [
           "https://stil.dk/aktuelt/2025/juni/250604-edup-forlaenges-til-den-12-februar-2026/"
         ],
@@ -1736,14 +1736,6 @@
         "checks": []
       },
       {
-        "source": "Vurderingsstyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 16 dage; normal tærskel er 12 dage."
-        ]
-      },
-      {
         "source": "Finanstilsynet",
         "sampled": 24,
         "not_in_archive": [
@@ -1777,9 +1769,17 @@
       },
       {
         "source": "Styrelsen for Patientklager",
-        "sampled": 7,
+        "sampled": 8,
         "not_in_archive": [],
         "checks": []
+      },
+      {
+        "source": "Naturstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Slots- og Kulturstyrelsen",
@@ -1840,12 +1840,12 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
         "source": "Digital Sundhed Danmark",
-        "sampled": 4,
+        "sampled": 5,
         "not_in_archive": [],
         "checks": []
       },
@@ -1858,60 +1858,60 @@
     ],
     "links": [
       {
-        "source": "Ankestyrelsen",
-        "url": "https://www.ast.dk/nyhedsarkiv/2026/dec/fra-jura-til-praksis-det-siger-deltagerne-om-aarets-temadage",
+        "source": "DMI",
+        "url": "https://www.dmi.dk/nyheder/2026/voldsomme-naturbrande-gav-verdens-laveste-udledning-i-24-aar",
         "result": "ok",
         "code": 200,
-        "final": "https://www.ast.dk/nyhedsarkiv/2026/dec/fra-jura-til-praksis-det-siger-deltagerne-om-aarets-temadage"
+        "final": "https://www.dmi.dk/nyheder/2026/voldsomme-naturbrande-gav-verdens-laveste-udledning-i-24-aar"
       },
       {
-        "source": "Anklagemyndigheden",
-        "url": "https://anklagemyndigheden.dk/21-aarig-mand-tiltalt-for-fremme-af-terror/",
+        "source": "DREAM",
+        "url": "https://dreamgruppen.dk/nyheder/2026/december/landbrugsfremskrivning-2027-er-udarbejdet-fuldt-ud-i-groenreform",
         "result": "ok",
         "code": 200,
-        "final": "https://anklagemyndigheden.dk/21-aarig-mand-tiltalt-for-fremme-af-terror/"
+        "final": "https://dreamgruppen.dk/nyheder/2026/december/landbrugsfremskrivning-2027-er-udarbejdet-fuldt-ud-i-groenreform"
       },
       {
-        "source": "Arbejdstilsynet",
-        "url": "https://at.dk/nyheder/2026/12/arbejdsmiljoeforskningsfonden-uddeler-midler-til-7-ansoegninger/",
+        "source": "Danmarks Domstole/Domstolsstyrelsen",
+        "url": "https://www.domstol.dk/aktuelt/2026/12/dommerudnaevnelser-december-2026/",
+        "result": "inconclusive",
+        "code": 403,
+        "final": "https://www.domstol.dk/aktuelt/2026/12/dommerudnaevnelser-december-2026/"
+      },
+      {
+        "source": "Danmarks Fængsler",
+        "url": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/digital-adgang-styrker-loesladtes-vej-mod-et-kriminalitetsfrit-liv/",
         "result": "ok",
         "code": 200,
-        "final": "https://at.dk/nyheder/2026/12/arbejdsmiljoeforskningsfonden-uddeler-midler-til-7-ansoegninger/"
+        "final": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/digital-adgang-styrker-loesladtes-vej-mod-et-kriminalitetsfrit-liv/"
       },
       {
-        "source": "Banedanmark",
-        "url": "https://www.bane.dk/da/Presse/Pressemeddelelser/Nu-koerer-togene-mellem-Ringsted-og-Naestved-paa-digitalt-signalsystem",
+        "source": "Danmarks Nationalbank",
+        "url": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/renteforhoejelse-17-12-2026",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/renteforhoejelse-17-12-2026"
+      },
+      {
+        "source": "Danmarks Statistik",
+        "url": "https://www.dst.dk/nyt/52982",
         "result": "redirect",
         "code": 200,
-        "final": "https://www.bane.dk/Presse/Pressemeddelelser/Nu-koerer-togene-mellem-Ringsted-og-Naestved-paa-digitalt-signalsystem"
+        "final": "https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=52982"
       },
       {
-        "source": "Beredskabsstyrelsen",
-        "url": "https://www.brs.dk/da/nyheder/2026/analyse-udenlandske-brande/",
+        "source": "Dansk Dekommissionering",
+        "url": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.brs.dk/da/nyheder/2026/analyse-udenlandske-brande/"
+        "final": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/"
       },
       {
-        "source": "Bygningsstyrelsen",
-        "url": "https://bygst.dk/nyheder/2026/december/bygst-nyheder/",
+        "source": "Dansk Sprognævn",
+        "url": "https://dsn.dk/nyheder-og-arrangementer/pressemeddelelse-dansk-klart-og-godt/",
         "result": "ok",
         "code": 200,
-        "final": "https://bygst.dk/nyheder/2026/december/bygst-nyheder/"
-      },
-      {
-        "source": "CPR",
-        "url": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/dec/cprs-aabningstider-i-julen-2026",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/dec/cprs-aabningstider-i-julen-2026"
-      },
-      {
-        "source": "Civilstyrelsen",
-        "url": "https://www.civilstyrelsen.dk/nyheder/2026/dec/nye-regnskabsvejledninger-til-indsamlere-med-en-indsamlingstilladelse-efter-indsamlingslovens-§-3",
-        "result": "redirect",
-        "code": 200,
-        "final": "https://www.civilstyrelsen.dk/nyheder/2026/dec/nye-regnskabsvejledninger-til-indsamlere-med-en-indsamlingstilladelse-efter-indsamlingslovens-%C2%A7-3"
+        "final": "https://dsn.dk/nyheder-og-arrangementer/pressemeddelelse-dansk-klart-og-godt/"
       }
     ]
   }
