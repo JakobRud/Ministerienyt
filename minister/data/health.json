@@ -1,6 +1,6 @@
 {
   "version": "9.0.2",
-  "updated_at": "2026-12-19T06:11:32.523615+00:00",
+  "updated_at": "2026-12-19T06:41:01.502758+00:00",
   "archive_start": "2026-01-01",
   "total_archive_items": 1283,
   "display_items_after_deduplication": 1248,
@@ -10,7 +10,7 @@
   "unreachable_sources": 4,
   "coverage_degraded": false,
   "crawl_runner": "ubuntu-latest",
-  "crawl_slot": "2026-12-19T06:07:00+00:00",
+  "crawl_slot": "2026-12-19T06:37:00+00:00",
   "crawl_slot_retry": false,
   "retired_source_count": 0,
   "unusually_silent_sources": 0,
@@ -20,7 +20,7 @@
       "home_url": "https://stm.dk/",
       "fresh_items": 0,
       "archived_items": 55,
-      "listing_pages": 1,
+      "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
       "article_fetches": 0,
@@ -33,18 +33,18 @@
       "pagination_limited": false,
       "sitemap_skipped_by_cache": false,
       "sitemap_scan_performed": true,
-      "self_test": "warn",
+      "self_test": "fail",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "issue_slots": 2,
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [
-        "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret."
+        "Ingen teknisk vellykket hentemetode i denne kørsel."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 12.009,
+      "crawl_seconds": 12.742,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 5.0,
@@ -55,17 +55,17 @@
       "expected_articles_30_days": 6.7,
       "quality_flags": [],
       "methods": [],
-      "errors": [],
-      "recovery_errors": [
+      "errors": [
         "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/: 406 Client Error: Not Acceptable for url: https://stm.dk/presse/pressemeddelelser/"
       ],
+      "recovery_errors": null,
       "retired_from": "",
       "public_site_warning": "",
       "recovery_outcome": "",
       "listing_sample": null,
-      "crawl_ok": true,
-      "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
+      "crawl_ok": false,
+      "ok": false,
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
       "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
     },
     {
@@ -89,15 +89,15 @@
       "self_test": "warn",
       "public_warning": true,
       "issue_since": "2026-12-18T09:09:31.975867+00:00",
-      "issue_slots": 41,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "issue_slots": 42,
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [
         "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 11.077,
+      "crawl_seconds": 10.156,
       "last_published_at": "2026-12-17T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 10.0,
@@ -120,8 +120,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Udenrigsministeriet",
@@ -145,12 +145,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 16.64,
+      "crawl_seconds": 13.032,
       "last_published_at": "2026-12-18T09:30:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.0,
@@ -171,8 +171,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Erhvervsministeriet",
@@ -196,12 +196,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.929,
+      "crawl_seconds": 2.989,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 4,
       "median_publication_gap_days": 4.0,
@@ -223,15 +223,15 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Finansministeriet",
       "home_url": "https://fm.dk/",
       "fresh_items": 0,
       "archived_items": 40,
-      "listing_pages": 1,
+      "listing_pages": 0,
       "sitemap_files": 0,
       "article_candidates": 0,
       "article_fetches": 0,
@@ -244,18 +244,18 @@
       "pagination_limited": false,
       "sitemap_skipped_by_cache": false,
       "sitemap_scan_performed": true,
-      "self_test": "warn",
+      "self_test": "fail",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "issue_slots": 2,
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [
-        "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret."
+        "Ingen teknisk vellykket hentemetode i denne kørsel."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 13.013,
+      "crawl_seconds": 9.258,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 5.5,
@@ -266,17 +266,17 @@
       "expected_articles_30_days": 5.7,
       "quality_flags": [],
       "methods": [],
-      "errors": [],
-      "recovery_errors": [
+      "errors": [
         "Liste kunne ikke hentes: https://fm.dk/nyheder/nyhedsarkiv/: 406 Client Error: Not Acceptable for url: https://fm.dk/nyheder/nyhedsarkiv/"
       ],
+      "recovery_errors": null,
       "retired_from": "",
       "public_site_warning": "",
       "recovery_outcome": "",
       "listing_sample": null,
-      "crawl_ok": true,
-      "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
+      "crawl_ok": false,
+      "ok": false,
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
       "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
     },
     {
@@ -301,12 +301,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.345,
+      "crawl_seconds": 4.311,
       "last_published_at": "2026-12-17T11:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 4.0,
@@ -327,8 +327,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
@@ -351,15 +351,15 @@
       "self_test": "warn",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "issue_slots": 2,
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [
         "Kildens webarkiv kunne ikke hentes. Officielle pressemeddelelser hentes via Ritzau; øvrige nyheder kan mangle."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 10.143,
+      "crawl_seconds": 6.725,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.5,
@@ -382,8 +382,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Klima-, Energi- og Forsyningsministeriet",
@@ -407,12 +407,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.927,
+      "crawl_seconds": 4.46,
       "last_published_at": "2026-12-17T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
@@ -435,8 +435,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "By-, Land- og Transportministeriet",
@@ -460,12 +460,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.756,
+      "crawl_seconds": 4.713,
       "last_published_at": "2026-12-17T11:08:03+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 2.0,
@@ -486,8 +486,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Udlændinge- og Integrationsministeriet",
@@ -510,7 +510,7 @@
       "self_test": "fail",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
+      "issue_slots": 2,
       "last_good": "2026-12-19T05:39:22.167260+00:00",
       "self_test_notes": [
         "Ingen teknisk vellykket hentemetode i denne kørsel."
@@ -518,7 +518,7 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 12.92,
+      "crawl_seconds": 10.704,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 4.0,
@@ -539,7 +539,7 @@
       "listing_sample": null,
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
       "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
@@ -563,7 +563,7 @@
       "self_test": "fail",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
+      "issue_slots": 2,
       "last_good": "2026-12-19T05:39:22.167260+00:00",
       "self_test_notes": [
         "Ingen teknisk vellykket hentemetode i denne kørsel."
@@ -571,7 +571,7 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 11.388,
+      "crawl_seconds": 9.373,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 1.0,
@@ -592,7 +592,7 @@
       "listing_sample": null,
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
       "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
@@ -600,54 +600,56 @@
       "home_url": "https://bm.dk/",
       "fresh_items": 0,
       "archived_items": 55,
-      "listing_pages": 0,
+      "listing_pages": 4,
       "sitemap_files": 0,
-      "article_candidates": 0,
+      "article_candidates": 10,
       "article_fetches": 0,
-      "known_candidates_skipped": 0,
+      "known_candidates_skipped": 10,
       "accepted_new": 0,
-      "retry_attempts": 1,
+      "retry_attempts": 0,
       "historical_pages_skipped": 0,
       "historical_scan_performed": false,
       "fast_mode": true,
-      "pagination_limited": false,
-      "sitemap_skipped_by_cache": false,
-      "sitemap_scan_performed": true,
-      "self_test": "fail",
+      "pagination_limited": true,
+      "sitemap_skipped_by_cache": true,
+      "sitemap_scan_performed": false,
+      "self_test": "pass",
       "public_warning": false,
-      "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
+      "issue_since": "",
+      "issue_slots": 0,
       "last_good": "2026-12-19T05:39:22.167260+00:00",
-      "self_test_notes": [
-        "Ingen teknisk vellykket hentemetode i denne kørsel."
-      ],
+      "self_test_notes": [],
       "date_pattern_warning": "",
-      "redirects": [],
+      "redirects": [
+        "https://bm.dk/soeg/?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate -> https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate"
+      ],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.08,
+      "crawl_seconds": 4.338,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.0,
       "silence_threshold_days": 10,
       "silence_warning": false,
       "expected_candidate_count": 10.0,
-      "candidate_volume_ratio": 0.0,
+      "candidate_volume_ratio": 1.0,
       "expected_articles_30_days": 12.0,
       "quality_flags": [],
-      "methods": [],
-      "errors": [
-        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0x7f7daa97bb60>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
+      "methods": [
+        "HTML"
+      ],
+      "errors": [],
+      "recovery_errors": [
+        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0x7f337fee7bc0>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate: Connect timeout: bm.dk blev allerede forsøgt i denne kildehentning."
       ],
-      "recovery_errors": null,
       "retired_from": "",
       "public_site_warning": "",
-      "recovery_outcome": "",
+      "recovery_outcome": "recovered",
       "listing_sample": null,
-      "crawl_ok": false,
-      "ok": false,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
+      "crawl_ok": true,
+      "ok": true,
+      "last_checked_at": "2026-12-19T06:41:29.766270+00:00",
+      "last_successful_at": "2026-12-19T06:41:29.766270+00:00"
     },
     {
       "name": "Forsvarsministeriet",
@@ -671,12 +673,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.376,
+      "crawl_seconds": 3.236,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 4.0,
@@ -697,8 +699,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Skatte- og Vækstministeriet",
@@ -722,12 +724,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.666,
+      "crawl_seconds": 2.507,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 2.0,
@@ -748,8 +750,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Sundheds- og Kirkeministeriet",
@@ -773,12 +775,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 6.107,
+      "crawl_seconds": 6.059,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.0,
@@ -801,8 +803,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Ministeriet for Natur og Dyrevelfærd",
@@ -826,12 +828,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.977,
+      "crawl_seconds": 2.435,
       "last_published_at": "2026-12-17T09:51:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 4.0,
@@ -853,8 +855,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Kulturministeriet",
@@ -878,12 +880,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 8.762,
+      "crawl_seconds": 8.942,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 2.0,
@@ -904,15 +906,15 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Ministeriet for Samfundssikkerhed og Beredskab",
       "home_url": "https://mssb.dk/",
       "fresh_items": 0,
       "archived_items": 52,
-      "listing_pages": 0,
+      "listing_pages": 1,
       "sitemap_files": 0,
       "article_candidates": 0,
       "article_fetches": 0,
@@ -925,18 +927,18 @@
       "pagination_limited": false,
       "sitemap_skipped_by_cache": false,
       "sitemap_scan_performed": true,
-      "self_test": "fail",
+      "self_test": "warn",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
+      "issue_slots": 2,
       "last_good": "2026-12-19T05:39:22.167260+00:00",
       "self_test_notes": [
-        "Ingen teknisk vellykket hentemetode i denne kørsel."
+        "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 11.782,
+      "crawl_seconds": 9.714,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 2.0,
@@ -947,18 +949,18 @@
       "expected_articles_30_days": 9.7,
       "quality_flags": [],
       "methods": [],
-      "errors": [
+      "errors": [],
+      "recovery_errors": [
         "Liste kunne ikke hentes: https://mssb.dk/nyheder/: 406 Client Error: Not Acceptable for url: https://mssb.dk/nyheder/"
       ],
-      "recovery_errors": null,
       "retired_from": "",
       "public_site_warning": "",
       "recovery_outcome": "",
       "listing_sample": null,
-      "crawl_ok": false,
-      "ok": false,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
+      "crawl_ok": true,
+      "ok": true,
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Børne-, Ældre- og Boligministeriet",
@@ -982,12 +984,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.133,
+      "crawl_seconds": 2.536,
       "last_published_at": "2026-12-17T15:09:03+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
@@ -1009,8 +1011,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Socialministeriet",
@@ -1034,14 +1036,14 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [
         "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.633,
+      "crawl_seconds": 1.867,
       "last_published_at": "2026-12-17T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
@@ -1064,8 +1066,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Miljøministeriet",
@@ -1088,15 +1090,15 @@
       "self_test": "warn",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "issue_slots": 2,
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [
         "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 27.058,
+      "crawl_seconds": 26.281,
       "last_published_at": "2026-12-17T06:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 2.0,
@@ -1110,9 +1112,9 @@
         "Via Ritzau API"
       ],
       "errors": [
-        "Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7f7daa97a570>, 'Connection to mim.dk timed out. (connect timeout=12)'))",
+        "Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7f337fee69f0>, 'Connection to mim.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://mim.dk/nyheder: Connect timeout: mim.dk blev allerede forsøgt i denne kildehentning.",
-        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7f7daa8890a0>, 'Connection to mim.dk timed out. (connect timeout=12)'))"
+        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7f337fe11550>, 'Connection to mim.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -1121,8 +1123,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     },
     {
       "name": "Regeringen.dk",
@@ -1145,15 +1147,15 @@
       "self_test": "warn",
       "public_warning": false,
       "issue_since": "2026-12-19T06:11:32.523075+00:00",
-      "issue_slots": 1,
-      "last_good": "2026-12-19T05:39:22.167260+00:00",
+      "issue_slots": 2,
+      "last_good": "2026-12-19T06:11:33.779522+00:00",
       "self_test_notes": [
         "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 14.005,
+      "crawl_seconds": 10.789,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 4,
       "median_publication_gap_days": 9.0,
@@ -1174,8 +1176,12 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T06:11:32.523615+00:00",
-      "last_successful_at": "2026-12-19T06:11:32.523615+00:00"
+      "last_checked_at": "2026-12-19T06:41:01.502758+00:00",
+      "last_successful_at": "2026-12-19T06:41:01.502758+00:00"
     }
+  ],
+  "recovery_runner": "macos-15-intel",
+  "network_recovered": [
+    "Beskæftigelses- og Ligestillingsministeriet"
   ]
 }
