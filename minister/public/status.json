@@ -1,6 +1,6 @@
 {
   "version": "9.0.2",
-  "updated_at": "2026-12-19T05:09:33.328028+00:00",
+  "updated_at": "2026-12-19T05:39:20.710570+00:00",
   "archive_start": "2026-01-01",
   "total_archive_items": 1283,
   "display_items_after_deduplication": 1248,
@@ -10,7 +10,7 @@
   "unreachable_sources": 0,
   "coverage_degraded": false,
   "crawl_runner": "ubuntu-latest",
-  "crawl_slot": "2026-12-19T05:07:00+00:00",
+  "crawl_slot": "2026-12-19T05:37:00+00:00",
   "crawl_slot_retry": false,
   "retired_source_count": 0,
   "unusually_silent_sources": 0,
@@ -37,12 +37,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 8.803,
+      "crawl_seconds": 7.559,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 5.0,
@@ -63,8 +63,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Økonomi- og Indenrigsministeriet",
@@ -87,15 +87,15 @@
       "self_test": "warn",
       "public_warning": true,
       "issue_since": "2026-12-18T09:09:31.975867+00:00",
-      "issue_slots": 39,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "issue_slots": 40,
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [
         "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 11.302,
+      "crawl_seconds": 10.319,
       "last_published_at": "2026-12-17T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 10.0,
@@ -118,8 +118,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Udenrigsministeriet",
@@ -143,12 +143,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 14.484,
+      "crawl_seconds": 13.263,
       "last_published_at": "2026-12-18T09:30:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.0,
@@ -169,8 +169,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Erhvervsministeriet",
@@ -194,12 +194,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.803,
+      "crawl_seconds": 3.001,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 4,
       "median_publication_gap_days": 4.0,
@@ -221,8 +221,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Finansministeriet",
@@ -246,12 +246,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.461,
+      "crawl_seconds": 4.001,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 5.5,
@@ -273,8 +273,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Justitsministeriet",
@@ -298,12 +298,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.603,
+      "crawl_seconds": 3.186,
       "last_published_at": "2026-12-17T11:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 4.0,
@@ -324,8 +324,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
@@ -349,12 +349,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.488,
+      "crawl_seconds": 4.603,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.5,
@@ -375,8 +375,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Klima-, Energi- og Forsyningsministeriet",
@@ -400,12 +400,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.304,
+      "crawl_seconds": 4.206,
       "last_published_at": "2026-12-17T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
@@ -428,8 +428,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "By-, Land- og Transportministeriet",
@@ -453,12 +453,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.782,
+      "crawl_seconds": 5.457,
       "last_published_at": "2026-12-17T11:08:03+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 2.0,
@@ -479,8 +479,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Udlændinge- og Integrationsministeriet",
@@ -504,12 +504,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.936,
+      "crawl_seconds": 2.895,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 4.0,
@@ -530,8 +530,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Undervisningsministeriet",
@@ -555,12 +555,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.047,
+      "crawl_seconds": 2.937,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 1.0,
@@ -582,8 +582,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Beskæftigelses- og Ligestillingsministeriet",
@@ -607,14 +607,14 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [
         "https://bm.dk/soeg/?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate -> https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate"
       ],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.402,
+      "crawl_seconds": 3.348,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.0,
@@ -635,8 +635,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Forsvarsministeriet",
@@ -660,12 +660,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.721,
+      "crawl_seconds": 4.338,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 4.0,
@@ -686,8 +686,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Skatte- og Vækstministeriet",
@@ -711,12 +711,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.01,
+      "crawl_seconds": 2.748,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 2.0,
@@ -737,8 +737,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Sundheds- og Kirkeministeriet",
@@ -762,12 +762,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 6.534,
+      "crawl_seconds": 5.316,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 3.0,
@@ -790,8 +790,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Ministeriet for Natur og Dyrevelfærd",
@@ -815,12 +815,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.613,
+      "crawl_seconds": 1.881,
       "last_published_at": "2026-12-17T09:51:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 4.0,
@@ -842,8 +842,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Kulturministeriet",
@@ -867,12 +867,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 9.481,
+      "crawl_seconds": 9.047,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 2.0,
@@ -893,8 +893,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Ministeriet for Samfundssikkerhed og Beredskab",
@@ -918,12 +918,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.593,
+      "crawl_seconds": 2.698,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 2.0,
@@ -944,8 +944,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Børne-, Ældre- og Boligministeriet",
@@ -969,12 +969,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.046,
+      "crawl_seconds": 3.071,
       "last_published_at": "2026-12-17T15:09:03+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
@@ -996,8 +996,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Socialministeriet",
@@ -1021,12 +1021,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.122,
+      "crawl_seconds": 3.952,
       "last_published_at": "2026-12-17T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 3.0,
@@ -1048,8 +1048,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Miljøministeriet",
@@ -1073,12 +1073,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.262,
+      "crawl_seconds": 4.299,
       "last_published_at": "2026-12-17T06:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 2.0,
@@ -1099,8 +1099,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     },
     {
       "name": "Regeringen.dk",
@@ -1124,12 +1124,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2026-12-19T04:39:10.394580+00:00",
+      "last_good": "2026-12-19T05:09:35.308854+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.974,
+      "crawl_seconds": 4.053,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 4,
       "median_publication_gap_days": 9.0,
@@ -1150,8 +1150,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2026-12-19T05:09:33.328028+00:00",
-      "last_successful_at": "2026-12-19T05:09:33.328028+00:00"
+      "last_checked_at": "2026-12-19T05:39:20.710570+00:00",
+      "last_successful_at": "2026-12-19T05:39:20.710570+00:00"
     }
   ]
 }
