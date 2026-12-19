@@ -461,13 +461,16 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-18T08:36:27.600482+00:00",
+    "checked_at": "2026-12-19T08:15:33.536524+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
-        "sampled": 24,
+        "sampled": 0,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 87.",
+          "Kandidatantal faldt fra 89 til 0; arkivet bevares uændret som sikkerhedsnet."
+        ]
       },
       {
         "source": "Erhvervsministeriet",
@@ -552,67 +555,67 @@
       },
       {
         "source": "Socialministeriet",
-        "sampled": 20,
+        "sampled": 19,
         "not_in_archive": [],
         "checks": []
       }
     ],
     "links": [
       {
-        "source": "Forsvarsministeriet",
-        "url": "https://www.fmn.dk/da/nyheder/2026/forsvarsministeriet-undersoger-mulighed-for-brug-af-rammeanlagslov-i-horsholm/",
+        "source": "Skatte- og Vækstministeriet",
+        "url": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/invitation-til-doorstep-om-moede-med-detailbranchen-om-differentieret-moms-paa-foedevarer",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fmn.dk/da/nyheder/2026/forsvarsministeriet-undersoger-mulighed-for-brug-af-rammeanlagslov-i-horsholm/"
+        "final": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/invitation-til-doorstep-om-moede-med-detailbranchen-om-differentieret-moms-paa-foedevarer"
       },
       {
-        "source": "Justitsministeriet",
-        "url": "https://www.justitsministeriet.dk/pressemeddelelse/justitsminister-nicolai-wammen-vil-styrke-kontrollen-af-dyrevelfaerd-markant/",
+        "source": "Socialministeriet",
+        "url": "https://sm.dk/nyheder/2026/november/socialminister-monika-rubin-vil-goere-det-muligt-at-tvinge-visse-kommuner-til-at-samarbejde-paa-boerneomraadet/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.justitsministeriet.dk/pressemeddelelse/justitsminister-nicolai-wammen-vil-styrke-kontrollen-af-dyrevelfaerd-markant/"
+        "final": "https://sm.dk/nyheder/2026/november/socialminister-monika-rubin-vil-goere-det-muligt-at-tvinge-visse-kommuner-til-at-samarbejde-paa-boerneomraadet/"
       },
       {
-        "source": "Klima-, Energi- og Forsyningsministeriet",
-        "url": "https://www.kefm.dk/aktuelt/nyheder/2026/mar/danmark-frigiver-olie-fra-de-danske-olieberedskabslagre",
+        "source": "Statsministeriet",
+        "url": "https://stm.dk/presse/pressemeddelelser/2026/presseinvitation-regeringen-inviterer-til-stormoede-om-skolen/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.kefm.dk/aktuelt/nyheder/2026/mar/danmark-frigiver-olie-fra-de-danske-olieberedskabslagre"
+        "final": "https://stm.dk/presse/pressemeddelelser/2026/presseinvitation-regeringen-inviterer-til-stormoede-om-skolen/"
       },
       {
-        "source": "Kulturministeriet",
-        "url": "https://kum.dk/aktuelt/nyheder/aarets-vindere-af-kulturministeriets-priser-til-boerne-og-ungdomsboeger-er-fundet-2",
+        "source": "Sundheds- og Kirkeministeriet",
+        "url": "https://www.skim.dk/nyheder/2026/januar/kommunernes-og-regionernes-budgetter-for-2026-er-opgjort",
         "result": "ok",
         "code": 200,
-        "final": "https://kum.dk/aktuelt/nyheder/aarets-vindere-af-kulturministeriets-priser-til-boerne-og-ungdomsboeger-er-fundet-2"
+        "final": "https://www.skim.dk/nyheder/2026/januar/kommunernes-og-regionernes-budgetter-for-2026-er-opgjort"
       },
       {
-        "source": "Miljøministeriet",
-        "url": "https://via.ritzau.dk/pressemeddelelse/15322937/miljominister-foreslar-nyt-forbud-mod-fiskeri-med-bundslaebende-redskaber-pa-ubeskyttede-stenrev?lang=da&publisherId=13560422",
+        "source": "Udenrigsministeriet",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15141440/danmark-tilbyder-hjaelp-til-adopterede-til-danmark-fra-sydkorea-indien-vietnam-og-libanon?lang=da&publisherId=2012662",
         "result": "ok",
         "code": 200,
-        "final": "https://via.ritzau.dk/pressemeddelelse/15322937/miljominister-foreslar-nyt-forbud-mod-fiskeri-med-bundslaebende-redskaber-pa-ubeskyttede-stenrev?lang=da&publisherId=13560422"
+        "final": "https://via.ritzau.dk/pressemeddelelse/15141440/danmark-tilbyder-hjaelp-til-adopterede-til-danmark-fra-sydkorea-indien-vietnam-og-libanon?lang=da&publisherId=2012662"
       },
       {
-        "source": "Ministeriet for Natur og Dyrevelfærd",
-        "url": "https://www.mndv.dk/nyheder/2026/aug/termiske-droner-saettes-ind-mod-ulven",
+        "source": "Udlændinge- og Integrationsministeriet",
+        "url": "https://uim.dk/nyhedsarkiv/2026/september/boedskov-ekstrem-islamisme-og-aeresrelateret-vold-og-trusler-er-oedelaeggende-for-vores-boligomraader/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.mndv.dk/nyheder/2026/aug/termiske-droner-saettes-ind-mod-ulven"
+        "final": "https://uim.dk/nyhedsarkiv/2026/september/boedskov-ekstrem-islamisme-og-aeresrelateret-vold-og-trusler-er-oedelaeggende-for-vores-boligomraader/"
       },
       {
-        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
-        "url": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/minister-loefter-beredskabsstyrelsen-og-varsler-forhandlinger-af-ny-beredskabsaftale/",
+        "source": "Undervisningsministeriet",
+        "url": "https://uvm.dk/aktuelt/nyheder/2026/september/260928-ordblindeugen-undervisningsministeren-vil-afsaette-midler-til-viden-om-ordblindhed/",
         "result": "ok",
         "code": 200,
-        "final": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/minister-loefter-beredskabsstyrelsen-og-varsler-forhandlinger-af-ny-beredskabsaftale/"
+        "final": "https://uvm.dk/aktuelt/nyheder/2026/september/260928-ordblindeugen-undervisningsministeren-vil-afsaette-midler-til-viden-om-ordblindhed/"
       },
       {
-        "source": "Regeringen.dk",
-        "url": "https://regeringen.dk/aktuelt/nyheder/2026/nu-kan-du-brevstemme-til-folketingsvalget-den-24-marts-2026/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://regeringen.dk/aktuelt/nyheder/2026/nu-kan-du-brevstemme-til-folketingsvalget-den-24-marts-2026/"
+        "source": "Økonomi- og Indenrigsministeriet",
+        "url": "https://oem.dk/nyheder/nyhedsarkiv/2026/august/ny-undersoegelse-viser-stor-tilfredshed-blandt-foraeldre-til-boern-i-dagtilbud/",
+        "result": "missing",
+        "code": 404,
+        "final": "https://www.oim.dk/nyheder/nyhedsarkiv/2026/august/ny-undersoegelse-viser-stor-tilfredshed-blandt-foraeldre-til-boern-i-dagtilbud/"
       }
     ]
   }
