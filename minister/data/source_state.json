@@ -1,30 +1,30 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T16:41:25.790177+00:00",
+  "updated_at": "2026-12-20T17:09:42.429603+00:00",
   "note": "Vedvarende driftsstatus til retry, cache og fejlalarmer. Publiceres ikke på GitHub Pages.",
   "sources": {
     "Statsministeriet": {
-      "consecutive_failures": 1,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "fail",
-      "last_candidate_count": 0,
+      "consecutive_failures": 0,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 61,
       "last_fresh_items": 0,
-      "last_methods": [],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/: 406 Client Error: Not Acceptable for url: https://stm.dk/presse/pressemeddelelser/"
+      "last_methods": [
+        "Sitemap"
       ],
+      "last_errors": [],
       "last_full_candidate_count": 60,
-      "last_success_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
-      "last_sitemap_scan_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_sitemap_scan_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 53.0,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00"
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": ""
     },
     "Økonomi- og Indenrigsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "warn",
       "last_candidate_count": 0,
       "last_fresh_items": 0,
@@ -33,19 +33,19 @@
         "Liste kunne ikke hentes: https://oem.dk/nyheder/nyhedsarkiv/: 404 Client Error: Not Found for url: https://www.oim.dk/nyheder/nyhedsarkiv/"
       ],
       "last_full_candidate_count": 89,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_sitemap_scan_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_sitemap_scan_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 86.9,
       "issue_since": "2026-12-18T09:09:31.975867+00:00",
-      "issue_slots": 110,
-      "issue_slot": "2026-12-20T16:37:00+00:00",
+      "issue_slots": 111,
+      "issue_slot": "2026-12-20T17:07:00+00:00",
       "last_recovery_at": "2026-12-17T13:39:50.111172+00:00",
       "last_recovery_outcome": "recovered",
       "recovered_runs": 1
     },
     "Udenrigsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 90,
       "last_fresh_items": 0,
@@ -54,7 +54,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 83,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 80.7,
       "issue_since": "",
       "issue_slots": 0,
@@ -62,7 +62,7 @@
     },
     "Erhvervsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 30,
       "last_fresh_items": 0,
@@ -72,7 +72,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 50,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 44.7,
@@ -81,26 +81,27 @@
       "issue_slot": ""
     },
     "Finansministeriet": {
-      "consecutive_failures": 1,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "fail",
-      "last_candidate_count": 0,
+      "consecutive_failures": 0,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 30,
       "last_fresh_items": 0,
-      "last_methods": [],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://fm.dk/nyheder/nyhedsarkiv/: 406 Client Error: Not Acceptable for url: https://fm.dk/nyheder/nyhedsarkiv/"
+      "last_methods": [
+        "HTML",
+        "RSS/Atom"
       ],
+      "last_errors": [],
       "last_full_candidate_count": 334,
-      "last_success_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_sitemap_scan_at": "2026-12-19T06:11:33.779522+00:00",
       "expected_candidate_count": 327.1,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00"
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": ""
     },
     "Justitsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 39,
       "last_fresh_items": 0,
@@ -109,7 +110,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 833,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 826.6,
       "issue_since": "",
@@ -118,31 +119,29 @@
     },
     "Forsknings-, Uddannelses- og Digitaliseringsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "warn",
-      "last_candidate_count": 31,
-      "last_fresh_items": 29,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 20,
+      "last_fresh_items": 0,
       "last_methods": [
-        "Via Ritzau API"
+        "HTML"
       ],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder: 406 Client Error: Not Acceptable for url: https://fudm.dk/aktuelt/nyheder"
-      ],
+      "last_errors": [],
       "last_full_candidate_count": 618,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "last_sitemap_scan_at": "2026-12-20T16:41:25.790177+00:00",
       "expected_candidate_count": 450.6,
       "last_recovery_at": "2026-12-16T08:00:28.214210+00:00",
       "last_recovery_outcome": "recovered",
       "recovered_runs": 1,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00"
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": ""
     },
     "Klima-, Energi- og Forsyningsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 30,
       "last_fresh_items": 0,
@@ -153,7 +152,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 60,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 53.5,
@@ -163,7 +162,7 @@
     },
     "By-, Land- og Transportministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 62,
       "last_fresh_items": 0,
@@ -172,9 +171,9 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 47,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
-      "last_sitemap_scan_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_sitemap_scan_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 34.4,
       "issue_since": "",
       "issue_slots": 0,
@@ -182,66 +181,68 @@
     },
     "Udlændinge- og Integrationsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "warn",
-      "last_candidate_count": 0,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 30,
       "last_fresh_items": 0,
-      "last_methods": [],
+      "last_methods": [
+        "HTML"
+      ],
       "last_errors": [],
       "last_full_candidate_count": 694,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_sitemap_scan_at": "2026-12-20T16:41:25.790177+00:00",
       "expected_candidate_count": 686.2,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00",
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": "",
       "last_recovery_at": "2026-12-14T08:44:35.919429+00:00",
       "last_recovery_outcome": "unresolved",
       "recovered_runs": 0
     },
     "Undervisningsministeriet": {
-      "consecutive_failures": 1,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "fail",
-      "last_candidate_count": 0,
+      "consecutive_failures": 0,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 30,
       "last_fresh_items": 0,
-      "last_methods": [],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://uvm.dk/aktuelt/nyheder: 406 Client Error: Not Acceptable for url: https://uvm.dk/aktuelt/nyheder"
+      "last_methods": [
+        "HTML",
+        "RSS/Atom"
       ],
+      "last_errors": [],
       "last_full_candidate_count": 120,
-      "last_success_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 110.9,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00"
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": ""
     },
     "Beskæftigelses- og Ligestillingsministeriet": {
-      "consecutive_failures": 1,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "fail",
-      "last_candidate_count": 0,
+      "consecutive_failures": 0,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 10,
       "last_fresh_items": 0,
-      "last_methods": [],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://bm.dk/nyheder/: HTTPSConnectionPool(host='bm.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='bm.dk', port=443) at 0x7f82326ef860>, 'Connection to bm.dk timed out. (connect timeout=12)'))",
-        "Liste kunne ikke hentes: https://bm.dk/soeg2?ContentTags=Nyhed&ContentTags=Nyhed+-+Ligestilling&ContentTags=Pressemeddelelse&ContentTags=Pressemeddelelse+-+Ligestilling&q=%2A&sort-desc=ManualDate: Connect timeout: bm.dk blev allerede forsøgt i denne kildehentning."
+      "last_methods": [
+        "HTML"
       ],
+      "last_errors": [],
       "last_full_candidate_count": 10,
-      "last_success_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 10.0,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00",
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": "",
       "last_recovery_at": "2026-12-20T02:40:58.909131+00:00",
       "last_recovery_outcome": "recovered",
       "recovered_runs": 3
     },
     "Forsvarsministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 72,
       "last_fresh_items": 0,
@@ -250,9 +251,9 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 61,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
-      "last_sitemap_scan_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_sitemap_scan_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 55.6,
       "issue_since": "",
       "issue_slots": 0,
@@ -260,7 +261,7 @@
     },
     "Skatte- og Vækstministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 200,
       "last_fresh_items": 0,
@@ -269,7 +270,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 961,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-01T21:41:35.068306+00:00",
       "last_sitemap_scan_at": "2026-12-20T14:40:18.007785+00:00",
       "expected_candidate_count": 725.3,
@@ -279,7 +280,7 @@
     },
     "Sundheds- og Kirkeministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 30,
       "last_fresh_items": 0,
@@ -290,7 +291,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 90,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 89.8,
       "issue_since": "",
@@ -299,7 +300,7 @@
     },
     "Ministeriet for Natur og Dyrevelfærd": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 15,
       "last_fresh_items": 0,
@@ -309,7 +310,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 60,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 52.9,
@@ -319,7 +320,7 @@
     },
     "Kulturministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 30,
       "last_fresh_items": 0,
@@ -328,36 +329,36 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 50,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 50.0,
       "issue_since": "",
       "issue_slots": 0,
       "issue_slot": ""
     },
     "Ministeriet for Samfundssikkerhed og Beredskab": {
-      "consecutive_failures": 1,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "fail",
-      "last_candidate_count": 0,
+      "consecutive_failures": 0,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 49,
       "last_fresh_items": 0,
-      "last_methods": [],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://mssb.dk/nyheder/: 406 Client Error: Not Acceptable for url: https://mssb.dk/nyheder/"
+      "last_methods": [
+        "Sitemap"
       ],
+      "last_errors": [],
       "last_full_candidate_count": 42,
-      "last_success_at": "2026-12-20T16:09:24.558194+00:00",
-      "last_sitemap_scan_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_sitemap_scan_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 41.8,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00",
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": "",
       "last_recovery_at": "2026-12-18T04:10:51.098650+00:00",
       "last_recovery_outcome": "recovered",
       "recovered_runs": 1
     },
     "Børne-, Ældre- og Boligministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
       "last_self_test": "pass",
       "last_candidate_count": 20,
       "last_fresh_items": 0,
@@ -367,7 +368,7 @@
       ],
       "last_errors": [],
       "last_full_candidate_count": 75,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 66.5,
@@ -380,18 +381,17 @@
     },
     "Socialministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "warn",
-      "last_candidate_count": 38,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 50,
       "last_fresh_items": 19,
       "last_methods": [
-        "Via Ritzau API"
+        "Via Ritzau API",
+        "HTML"
       ],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://sm.dk/nyheder/: 406 Client Error: Not Acceptable for url: https://sm.dk/nyheder/"
-      ],
+      "last_errors": [],
       "last_full_candidate_count": 31,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 29.6,
@@ -401,47 +401,43 @@
     },
     "Miljøministeriet": {
       "consecutive_failures": 0,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "warn",
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
       "last_candidate_count": 58,
       "last_fresh_items": 0,
       "last_methods": [
         "Via Ritzau API"
       ],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7f82326ee780>, 'Connection to mim.dk timed out. (connect timeout=12)'))",
-        "Liste kunne ikke hentes: https://mim.dk/nyheder: Connect timeout: mim.dk blev allerede forsøgt i denne kildehentning.",
-        "Forbindelsesgenkontrol: Liste kunne ikke hentes: https://mim.dk/nyheder/pressemeddelelser: HTTPSConnectionPool(host='mim.dk', port=443): Max retries exceeded with url: /nyheder/pressemeddelelser (Caused by ConnectTimeoutError(<HTTPSConnection(host='mim.dk', port=443) at 0x7f8232648ce0>, 'Connection to mim.dk timed out. (connect timeout=12)'))"
-      ],
+      "last_errors": [],
       "last_full_candidate_count": 109,
-      "last_success_at": "2026-12-20T16:41:25.790177+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_sitemap_scan_at": "2026-12-09T14:52:32.774209+00:00",
       "expected_candidate_count": 103.8,
       "last_recovery_at": "2026-12-20T16:41:25.790177+00:00",
       "last_recovery_outcome": "unresolved",
       "recovered_runs": 2,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00"
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": ""
     },
     "Regeringen.dk": {
-      "consecutive_failures": 1,
-      "last_attempt_at": "2026-12-20T16:41:25.790177+00:00",
-      "last_self_test": "fail",
-      "last_candidate_count": 0,
+      "consecutive_failures": 0,
+      "last_attempt_at": "2026-12-20T17:09:42.429603+00:00",
+      "last_self_test": "pass",
+      "last_candidate_count": 24,
       "last_fresh_items": 0,
-      "last_methods": [],
-      "last_errors": [
-        "Liste kunne ikke hentes: https://regeringen.dk/aktuelt/nyheder/: 406 Client Error: Not Acceptable for url: https://regeringen.dk/aktuelt/nyheder/"
+      "last_methods": [
+        "Sitemap"
       ],
+      "last_errors": [],
       "last_full_candidate_count": 21,
-      "last_success_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_success_at": "2026-12-20T17:09:42.429603+00:00",
       "last_historical_scan_at": "2026-12-09T14:52:32.774209+00:00",
-      "last_sitemap_scan_at": "2026-12-20T16:09:24.558194+00:00",
+      "last_sitemap_scan_at": "2026-12-20T17:09:42.429603+00:00",
       "expected_candidate_count": 20.8,
-      "issue_since": "2026-12-20T16:41:24.531196+00:00",
-      "issue_slots": 1,
-      "issue_slot": "2026-12-20T16:37:00+00:00"
+      "issue_since": "",
+      "issue_slots": 0,
+      "issue_slot": ""
     }
   }
 }
