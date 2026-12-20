@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-19T08:19:31.753703+00:00",
+    "checked_at": "2026-12-20T08:35:31.826677+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1778,7 +1778,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1840,7 +1840,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1858,60 +1858,60 @@
     ],
     "links": [
       {
-        "source": "DMI",
-        "url": "https://www.dmi.dk/nyheder/2026/voldsomme-naturbrande-gav-verdens-laveste-udledning-i-24-aar",
+        "source": "Datatilsynet",
+        "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/dec/flere-sikkerhedsbrud-kalder-paa-en-styrket-indsats",
         "result": "ok",
         "code": 200,
-        "final": "https://www.dmi.dk/nyheder/2026/voldsomme-naturbrande-gav-verdens-laveste-udledning-i-24-aar"
+        "final": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/dec/flere-sikkerhedsbrud-kalder-paa-en-styrket-indsats"
       },
       {
-        "source": "DREAM",
-        "url": "https://dreamgruppen.dk/nyheder/2026/december/landbrugsfremskrivning-2027-er-udarbejdet-fuldt-ud-i-groenreform",
+        "source": "Den Uafhængige Politiklagemyndighed",
+        "url": "https://politiklagemyndigheden.dk/loebende-offentliggoerelse-af-referater-af-politiklagemyndighedens-sager/",
         "result": "ok",
         "code": 200,
-        "final": "https://dreamgruppen.dk/nyheder/2026/december/landbrugsfremskrivning-2027-er-udarbejdet-fuldt-ud-i-groenreform"
+        "final": "https://politiklagemyndigheden.dk/loebende-offentliggoerelse-af-referater-af-politiklagemyndighedens-sager/"
       },
       {
-        "source": "Danmarks Domstole/Domstolsstyrelsen",
-        "url": "https://www.domstol.dk/aktuelt/2026/12/dommerudnaevnelser-december-2026/",
-        "result": "inconclusive",
-        "code": 403,
-        "final": "https://www.domstol.dk/aktuelt/2026/12/dommerudnaevnelser-december-2026/"
-      },
-      {
-        "source": "Danmarks Fængsler",
-        "url": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/digital-adgang-styrker-loesladtes-vej-mod-et-kriminalitetsfrit-liv/",
+        "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
+        "url": "https://nfa.dk/nyt/nyheder/2026/december/hvad-koster-arbejdsrelateret-stress-sygdomme-og-ulykker-saadan-kan-man-regne-sig-frem-til-det",
         "result": "ok",
         "code": 200,
-        "final": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/digital-adgang-styrker-loesladtes-vej-mod-et-kriminalitetsfrit-liv/"
+        "final": "https://nfa.dk/nyt/nyheder/2026/december/hvad-koster-arbejdsrelateret-stress-sygdomme-og-ulykker-saadan-kan-man-regne-sig-frem-til-det"
       },
       {
-        "source": "Danmarks Nationalbank",
-        "url": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/renteforhoejelse-17-12-2026",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/renteforhoejelse-17-12-2026"
-      },
-      {
-        "source": "Danmarks Statistik",
-        "url": "https://www.dst.dk/nyt/52982",
+        "source": "Digital Sundhed Danmark",
+        "url": "https://digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/nyfoedte-bliver-ammet-laengere/",
         "result": "redirect",
         "code": 200,
-        "final": "https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=52982"
+        "final": "https://www.digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/nyfoedte-bliver-ammet-laengere/"
       },
       {
-        "source": "Dansk Dekommissionering",
-        "url": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/",
+        "source": "Digitaliseringsstyrelsen",
+        "url": "https://digst.dk/nyheder/nyhedsarkiv/2026/december/flere-foretraekker-de-digitale-loesninger/",
         "result": "ok",
         "code": 200,
-        "final": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/"
+        "final": "https://digst.dk/nyheder/nyhedsarkiv/2026/december/flere-foretraekker-de-digitale-loesninger/"
       },
       {
-        "source": "Dansk Sprognævn",
-        "url": "https://dsn.dk/nyheder-og-arrangementer/pressemeddelelse-dansk-klart-og-godt/",
+        "source": "Energistyrelsen",
+        "url": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus",
         "result": "ok",
         "code": 200,
-        "final": "https://dsn.dk/nyheder-og-arrangementer/pressemeddelelse-dansk-klart-og-godt/"
+        "final": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus"
+      },
+      {
+        "source": "Erhvervsstyrelsen",
+        "url": "https://erhvervsstyrelsen.dk/tilmelding-til-deltagelse-i-fase-2-af-projektet-klimakontoplanen-er-nu-aaben",
+        "result": "ok",
+        "code": 200,
+        "final": "https://erhvervsstyrelsen.dk/tilmelding-til-deltagelse-i-fase-2-af-projektet-klimakontoplanen-er-nu-aaben"
+      },
+      {
+        "source": "Familieretshuset",
+        "url": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/"
       }
     ]
   }
