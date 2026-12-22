@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-21T09:23:18.812286+00:00",
+    "checked_at": "2026-12-22T09:22:51.814390+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1470,7 +1470,7 @@
         "source": "Medarbejder- og Kompetencestyrelsen",
         "sampled": 24,
         "not_in_archive": [
-          "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-satsregulering-pr-1-januar-2027-for-tjenesterejser-1/"
+          "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-satsregulering-pr-1-januar-2027-for-tjenesterejser/"
         ],
         "checks": []
       },
@@ -1484,7 +1484,7 @@
       },
       {
         "source": "Statens Administration",
-        "sampled": 17,
+        "sampled": 18,
         "not_in_archive": [],
         "checks": []
       },
@@ -1751,7 +1751,7 @@
       },
       {
         "source": "Styrelsen for Patientsikkerhed",
-        "sampled": 8,
+        "sampled": 9,
         "not_in_archive": [],
         "checks": []
       },
@@ -1778,7 +1778,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1840,7 +1840,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1858,60 +1858,60 @@
     ],
     "links": [
       {
-        "source": "Finanstilsynet",
-        "url": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/dec/danskerne-skal-vaere-forberedt-paa-afbrydelser-af-finansielle-tjenester",
+        "source": "Færdselsstyrelsen",
+        "url": "https://www.fstyr.dk/nyheder/2026/dec/aarlig-regulering-af-forsikringsdaekningsbeloeb",
         "result": "ok",
         "code": 200,
-        "final": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/dec/danskerne-skal-vaere-forberedt-paa-afbrydelser-af-finansielle-tjenester"
+        "final": "https://www.fstyr.dk/nyheder/2026/dec/aarlig-regulering-af-forsikringsdaekningsbeloeb"
       },
       {
-        "source": "Folketingets Ombudsmand",
-        "url": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/manglende-mulighed-for-indsigt-udfordrer-tilliden-til-ejendomsvurderingssystemet",
+        "source": "Fødevarestyrelsen",
+        "url": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/dec/redegoerelsen-om-foedevarestyrelsens-haandtering-af-danish-agro-sagen",
         "result": "ok",
         "code": 200,
-        "final": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/manglende-mulighed-for-indsigt-udfordrer-tilliden-til-ejendomsvurderingssystemet"
+        "final": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/dec/redegoerelsen-om-foedevarestyrelsens-haandtering-af-danish-agro-sagen"
       },
       {
-        "source": "Forbrugerombudsmanden",
-        "url": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20261221-forbrugerombudsmanden-genoptager-tilsyn-med-forbuddet-mod-udstilling-af-tobaksvarer-og-elektroniske-cigaretter-mv-paa-online-salgssteder",
+        "source": "GEUS",
+        "url": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/dec/143-millioner-kroner-til-forskning-i-fjeldskred-og-varme-kilder-i-groenland",
         "result": "ok",
         "code": 200,
-        "final": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20261221-forbrugerombudsmanden-genoptager-tilsyn-med-forbuddet-mod-udstilling-af-tobaksvarer-og-elektroniske-cigaretter-mv-paa-online-salgssteder"
+        "final": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/dec/143-millioner-kroner-til-forskning-i-fjeldskred-og-varme-kilder-i-groenland"
       },
       {
-        "source": "Forsvaret/Forsvarskommandoen",
-        "url": "https://www.forsvaret.dk/da/nyheder/2026/militar-ai-har-brug-for-sin-egen-sorte-boks/",
+        "source": "Geodatastyrelsen",
+        "url": "https://gst.dk/nyheder/2026/historiske-kort-giver-nyt-indblik-i-dit-lokalomraade",
         "result": "ok",
         "code": 200,
-        "final": "https://www.forsvaret.dk/da/nyheder/2026/militar-ai-har-brug-for-sin-egen-sorte-boks/"
+        "final": "https://gst.dk/nyheder/2026/historiske-kort-giver-nyt-indblik-i-dit-lokalomraade"
       },
       {
-        "source": "Forsvarets Efterretningstjeneste",
-        "url": "https://www.fe-ddis.dk/da/nyheder/2026/annual-assessment/",
+        "source": "Gældsstyrelsen",
+        "url": "https://gaeldst.dk/nyheder/gaeldens-demografi-2026",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fe-ddis.dk/da/nyheder/2026/annual-assessment/"
+        "final": "https://gaeldst.dk/nyheder/gaeldens-demografi-2026"
       },
       {
-        "source": "Forsvarsministeriets Auditørkorps",
-        "url": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/",
+        "source": "Hjemmeværnet",
+        "url": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/12.-december/leverance-af-m25/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/"
+        "final": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/12.-december/leverance-af-m25/"
       },
       {
-        "source": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
-        "url": "https://www.fmi.dk/da/nyheder/2026/nye-artilleripejleradarer-styrker-harens-kampkraft/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.fmi.dk/da/nyheder/2026/nye-artilleripejleradarer-styrker-harens-kampkraft/"
+        "source": "Hjemrejsestyrelsen",
+        "url": "https://hjemst.dk/nyheder/2026/oktober/nyidanmarkdk-er-midlertidigt-utilgaengelig/",
+        "result": "missing",
+        "code": 404,
+        "final": "https://hjemst.dk/nyheder/2026/oktober/nyidanmarkdk-er-midlertidigt-utilgaengelig/"
       },
       {
-        "source": "Forsyningstilsynet",
-        "url": "https://forsyningstilsynet.dk/nyheder/2026/dec/forsyningstilsynet-politianmelder-energidrift-as",
+        "source": "Institut for Menneskerettigheder",
+        "url": "https://menneskeret.dk/nyheder/domstol-doemmer-danmark-visumregler-goer-ikke-indrejse-mere-sandsynlig",
         "result": "ok",
         "code": 200,
-        "final": "https://forsyningstilsynet.dk/nyheder/2026/dec/forsyningstilsynet-politianmelder-energidrift-as"
+        "final": "https://menneskeret.dk/nyheder/domstol-doemmer-danmark-visumregler-goer-ikke-indrejse-mere-sandsynlig"
       }
     ]
   }
