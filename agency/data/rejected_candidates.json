@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:12:37.607436+00:00",
+  "generated_at": "2026-12-22T14:43:11.712437+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
   "total_rejected": 474,
   "summary_by_reason": {
@@ -4556,7 +4556,7 @@
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
-      "detail": ""
+      "detail": "Artikelhentning fejlede: HTTPSConnectionPool(host='tet.dk', port=443): Max retries exceeded with url: /job/ (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='tet.dk', port=443): Read timed out. (read timeout=35)\"))"
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
