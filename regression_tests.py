@@ -50,6 +50,85 @@ class ArticleTextEncodingTests(unittest.TestCase):
 
 
 class CoverageRecoveryTests(unittest.TestCase):
+    def test_finanstilsynet_article_header_when_listing_date_missing(self):
+        source = next(s for s in m.load_sources_config(Path("agency_sources.json"))
+                      if s["name"] == "Finanstilsynet")
+        heading = '<h1 class="heading">Nyt fra kapitalmarkedsområdet – december 2026</h1>'
+        stamp = ('<span class="datetime datetime-to-locale" data-date="2026-12-17T13:00:47Z">'
+                 '17-12-2026</span>')
+        def date(html):
+            return m.date_from_soup(BeautifulSoup(html, "html.parser"), source)
+        self.assertEqual(date(heading + stamp), datetime(2026, 12, 17, 13, 0, 47, tzinfo=timezone.utc))
+        self.assertIsNone(date(heading + '<p>Se også</p>' + stamp))
+        self.assertIsNone(m.date_from_soup(BeautifulSoup(heading + stamp, "html.parser"), {}))
+        self.assertIsNone(date(heading + stamp.replace("2026-12-17", "2099-12-17")))
+        meta = '<meta property="article:published_time" content="2026-12-16T08:00:00Z">'
+        self.assertEqual(date(meta + heading + stamp), datetime(2026, 12, 16, 8, tzinfo=timezone.utc))
+
+    def test_corrected_travel_circular_stays_current_in_both_orders(self):
+        source = "Medarbejder- og Kompetencestyrelsen"
+        original = m.Item(source, "Cirkulære om satsregulering pr. 1. januar 2027 for tjenesterejser",
+                          m.MEDST_086, datetime(2026, 12, 16, tzinfo=timezone.utc), article_id="gemt")
+        corrected = m.replace(original, url=m.MEDST_088, published=original.published+m.timedelta(days=1),
+                              article_id="rettet")
+        for saved in (original, m.replace(original, url=m.MEDST_088)):
+            for entries in ([corrected, original], [original, corrected]):
+                [row] = m.merge_archive([saved], entries)
+                self.assertEqual((row.article_id, row.published, row.url), ("gemt", corrected.published, corrected.url))
+                self.assertEqual(m.canonical_url(original.url), m.canonical_url(row.url))
+
+    def test_naturstyrelsen_fussingoe_moves_keep_identity_without_importing_local_news(self):
+        source = next(s for s in m.load_sources_config(Path("agency_sources.json"))
+                      if s["name"] == "Naturstyrelsen")
+        for slug in ("julerute-i-naturnationalpark-fussingoe",
+                     "vandreruter-og-eventyr-for-store-og-smaa-i-naturnationalpark-fussingoe"):
+            old = "https://naturstyrelsen.dk/nyheder/2026/november/" + slug
+            moved = "https://naturstyrelsen.dk/kontakt-os-lokalt/lokale-nyheder/2026/december/" + slug
+            raw = dict(source="Naturstyrelsen", url=old, title="Juleeventyr i Fussingø",
+                       published="2026-11-30T08:40:01Z", article_id="gemt-id")
+            item = m.item_from_archive_dict(raw)
+            self.assertEqual(item.url, moved)
+            self.assertEqual(item.article_id, "gemt-id")
+            self.assertEqual(m.canonical_url(old), m.canonical_url(moved))
+            self.assertFalse(m.looks_like_article(moved, source))
+            self.assertEqual(m.item_from_archive_dict(dict(raw, url=old+"-anden")).url, old+"-anden")
+
+    def test_oim_different_advisers_and_unavailable_original(self):
+        prefix = "https://oem.dk/nyheder/nyhedsarkiv/2026/juni/"
+        slug = "oekonomi-og-indenrigsministeren-ansaetter-saerlig-raadgiver"
+        def load(day, ending):
+            return m.item_from_archive_dict(dict(
+                source="Økonomi- og Indenrigsministeriet", article_id=f"id-{day}",
+                title="Økonomi- og indenrigsministeren ansætter særlig rådgiver",
+                url=prefix + ending + "/", published=f"2026-06-{day}T08:00:00Z"))
+        first, second, third = load(11, slug), load(16, "ny-saerlig-raadgiver-morten"), load(25, slug+"-trine")
+        self.assertEqual(second.url, "https://www.oim.dk/nyheder/2026/jun/"+slug+"-juni")
+        self.assertEqual(third.url, "https://www.oim.dk/nyheder/2026/jun/"+slug)
+        self.assertEqual(third.article_id, "id-25")
+        self.assertEqual(m.canonical_url(third.url), prefix+slug+"-trine/")
+        self.assertEqual(len(m.merge_archive([first, second, third], [])), 3)
+        card = m.display_entry_payload(m.DisplayEntry(first), {})
+        self.assertEqual(card["url"], "https://www.oim.dk/nyheder")
+        self.assertIn("Arkivpost", m.render_display_card(card))
+        self.assertNotIn("oem.dk", m.render_display_card(card))
+        self.assertNotIn("Digital Sundhed", m.render_display_card(card))
+
+    def test_mst_supplements_successful_but_stale_index(self):
+        from unittest.mock import patch
+        source = next(s for s in m.load_sources_config(Path("agency_sources.json")) if s["name"]=="Miljøstyrelsen")
+        old = m.Item(source["name"], "Tidligere nyhed", "https://mst.dk/nyheder/2026/maj/tidligere",
+                     datetime(2026, 5, 1, tzinfo=timezone.utc))
+        new = m.replace(old, url="https://mst.dk/nyheder/2026/juni/nye-tal", title="Nye tal for juni",
+                        published=datetime(2026, 6, 1, tzinfo=timezone.utc))
+        candidates = {m.canonical_url(x.url): m.Candidate(x.url) for x in (old, new)}
+        with patch.object(m, "collect_mst_news_items", return_value=([old], True)), \
+                patch.object(m, "discover_sitemap_candidates", return_value=candidates), \
+                patch.object(m, "item_from_candidate", return_value=new) as read:
+            items, _ = m.collect_source(None, source, set(), fast=True)
+            self.assertEqual(items, [new, old])
+            self.assertEqual(read.call_count, 1)
+            self.assertEqual(read.call_args.args[2].url, new.url)
+
     def test_separate_ritzau_meetings_with_identical_headlines(self):
         stamp = datetime(2026, 10, 7, 7, 30, tzinfo=timezone.utc)
         releases = [

@@ -53,7 +53,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from update_gate import RUNNERS, broad_failure
 
-APP_VERSION = "9.0.2"
+APP_VERSION = "9.0.5"
 ARCHIVE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 USER_AGENT = f"Ministerienyt/{APP_VERSION} (+https://github.com/JakobRud/Ministerienyt; public Danish government news aggregator)"
 CONNECT_TIMEOUT = 12
@@ -411,10 +411,80 @@ def migrated_kds_url(url: str) -> str:
     return url
 
 
+OIM_NAME = "Økonomi- og Indenrigsministeriet"
+OIM_NEWS = "https://www.oim.dk/nyheder"
+OEM_PREFIX = "https://oem.dk/nyheder/nyhedsarkiv/2026/"
+# Kun verificerede flytninger. Flere rådgivere har samme overskrift, og
+# den nye juni-adresse med den gamle titel tilhører en anden rådgiver.
+OIM_MOVES = {
+    "august/1-milliard-kroner-til-landets-mest-pressede-kommuner":
+        "aug/1-milliard-kroner-til-landets-mest-pressede-kommuner",
+    "august/ny-undersoegelse-viser-stor-tilfredshed-blandt-foraeldre-til-boern-i-dagtilbud":
+        "aug/ny-undersoegelse-viser-stor-tilfredshed-blandt-foraeldre-til-boern-i-dagtilbud",
+    "august/udnaevnelse-af-overvismand":
+        "aug/jakob-roland-munch-udnaevnes-til-overvismand-og-morten-overgaard-ravn-udnaevnes-til-vismand",
+    "december/kommunernes-skatter-for-2027":
+        "nov/kommunernes-skatter-for-2027",
+    "juli/udmelding-om-tilskud-og-udligning-for-2027-er-nu-sendt-ud-til-kommuner-og-regioner":
+        "jul/udmelding-om-tilskud-og-udligning-for-2027-er-nu-sendt-ud-til-kommuner-og-regioner",
+    "juni/aftale-om-regionernes-oekonomi-sikrer-markant-loeft-og-akutplan-for-boerne-og-ungepsykiatrien":
+        "jun/aftale-om-regionernes-oekonomi-sikrer-markant-loeft-og-akutplan-for-boerne-og-ungepsykiatrien",
+    "juni/mette-ejrnaes-fortsaetter-som-vismand":
+        "jun/mette-ejrnaes-fortsaetter-som-vismand",
+    "juni/ny-saerlig-raadgiver-morten":
+        "jun/oekonomi-og-indenrigsministeren-ansaetter-saerlig-raadgiver-juni",
+    "juni/oekonomi-og-indenrigsministeren-ansaetter-saerlig-raadgiver-trine":
+        "jun/oekonomi-og-indenrigsministeren-ansaetter-saerlig-raadgiver",
+    "juni/pia-olsen-dyhr-er-udnaevnt-som-ny-oekonomi-og-indenrigsminister":
+        "jun/pia-olsen-dyhr-er-udnaevnt-som-ny-oekonomi-og-indenrigsminister",
+    "juni/regeringen-og-kl-indgaar-aftale-om-markant-loeft-af-den-borgernaere-velfaerd":
+        "jun/regeringen-og-kl-indgaar-aftale-om-markant-loeft-af-den-borgernaere-velfaerd",
+    "maj/oekonomiske-udsigter-maj-2026":
+        "maj/oekonomiske-udsigter-maj-2026",
+    "november/ny-fordeling-af-sundhedskroner-til-landets-regioner-er-paa-plads":
+        "nov/ny-fordeling-af-sundhedskroner-til-landets-regioner-er-paa-plads",
+    "oktober/ny-rapport-fra-de-oekonomiske-raads-formandskab":
+        "okt/ny-rapport-fra-de-oekonomiske-raads-formandskab",
+    "oktober/oekonomi-og-indenrigsministeren-ansaetter-saerlig-raadgiver":
+        "okt/oekonomi-og-indenrigsministeren-ansaetter-saerlig-raadgiver",
+    "september/10-kommuner-faar-mulighed-for-at-aendre-skatten-i-2027":
+        "sep/10-kommuner-faar-mulighed-for-at-aendre-skatten-i-2027",
+    "september/der-bliver-ikke-omvalg-i-koebenhavn":
+        "sep/der-bliver-ikke-omvalg-i-koebenhavn",
+    "september/nyt-lovforslag-skal-sikre-et-mere-effektivt-og-haandfast-tilsyn-med-kommuner-og-regioner":
+        "sep/nyt-lovforslag-skal-sikre-et-mere-effektivt-og-haandfast-tilsyn-med-kommuner-og-regioner",
+    "september/regeringen-viderefoerer-eftersynet-af-ministeriernes-adfaerdsforudsaetninger":
+        "sep/regeringen-viderefoerer-eftersynet-af-ministeriernes-adfaerdsforudsaetninger",
+}
+OIM_ORIGINALS = {f"{OIM_NEWS}/2026/{new}": OEM_PREFIX + old + "/" for old, new in OIM_MOVES.items()}
+
+# Kun de to verificerede flytninger. Lokale nyheder er ikke en ny kilde.
+NATUR_MOVES = {
+    "https://naturstyrelsen.dk/nyheder/2026/november/" + slug:
+    "https://naturstyrelsen.dk/kontakt-os-lokalt/lokale-nyheder/2026/december/" + slug
+    for slug in (
+        "vandreruter-og-eventyr-for-store-og-smaa-i-naturnationalpark-fussingoe",
+        "julerute-i-naturnationalpark-fussingoe",
+    )
+}
+NATUR_ORIGINALS = {new: old for old, new in NATUR_MOVES.items()}
+
+# Medst. 088-26 erstatter 086-26. Begge findes fortsat i samme kildeliste.
+MEDST_086 = ("https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/"
+             "cirkulaere-om-satsregulering-pr-1-januar-2027-for-tjenesterejser/")
+MEDST_088 = MEDST_086.rstrip("/") + "-1/"
+
+
 def canonical_url(url: str) -> str:
     normalized = normalize_url(url, keep_query=True)
     if not normalized:
         return ""
+    if normalized.startswith(OIM_NEWS + "/2026/"):
+        normalized = OIM_ORIGINALS.get(normalized.rstrip("/"), normalized)
+    if normalized.startswith("https://naturstyrelsen.dk/"):
+        normalized = NATUR_ORIGINALS.get(normalized.rstrip("/"), normalized)
+    if normalized.rstrip("/") == MEDST_086[:-1]:
+        normalized = MEDST_088
     parsed = urlparse(normalized)
     path = parsed.path.rstrip("/") + "/"
     netloc = parsed.netloc
@@ -490,6 +560,8 @@ def make_article_id(source: str, title: str, published: datetime) -> str:
 
 
 def with_item_identity(item: Item, *, first_seen_at: datetime | None = None, article_id: str = "") -> Item:
+    if item.source == "Medarbejder- og Kompetencestyrelsen" and item.url.rstrip("/") in (MEDST_086[:-1], MEDST_088[:-1]):
+        item = replace(item, url=MEDST_088, published=datetime(2026, 12, 17, tzinfo=timezone.utc))
     seen = first_seen_at or item.first_seen_at or item.published
     seen = (seen if seen.tzinfo else seen.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
     ident = article_id or item.article_id or make_article_id(item.source, item.title, item.published)
@@ -2377,6 +2449,8 @@ def xml_local_name(tag: str) -> str:
 
 def sitemap_seed_urls(session: requests.Session, source: dict, status: SourceStatus) -> list[str]:
     result = [normalize_url(url, keep_query=True) for url in source.get("sitemap_urls", [])]
+    if source.get("supplement_with_sitemap") and result:
+        return result
     for origin in source_origins(source):
         result.extend(
             [
@@ -3935,6 +4009,19 @@ def collect_source(
 
     mst_items, mst_ok = collect_mst_news_items(session, source, known_urls, status)
     if mst_ok and not source.get("mst_news_supplemental"):
+        # Søgeindekset kan svare 200 og stadig mangle de seneste dages nyheder.
+        if source.get("supplement_with_sitemap"):
+            candidates = discover_sitemap_candidates(session, source, status)
+            status.sitemap_scan_performed = True
+            seen = known_urls | {canonical_url(item.url) for item in mst_items}
+            status.article_candidates = max(status.article_candidates, len(candidates))
+            for key, candidate in candidates.items():
+                if key not in seen:
+                    item = item_from_candidate(session, source, candidate, status)
+                    if item and canonical_url(item.url) not in seen:
+                        mst_items.append(item)
+                        seen.add(canonical_url(item.url))
+            mst_items.sort(key=lambda item: item.published, reverse=True)
         status.fresh_items = len(mst_items)
         status.accepted_new = len(mst_items)
         return mst_items, status
@@ -3981,7 +4068,7 @@ def collect_source(
         and not ritzau_ok
         and not nyidanmark_ok
     )
-    sitemap_due = full_audit or needs_sitemap_fallback or (
+    sitemap_due = full_audit or needs_sitemap_fallback or source.get("supplement_with_sitemap") or (
         (not fast) and due_since(
             source_state.get("last_sitemap_scan_at"),
             cfg_int("sitemap_scan_hours", DEFAULT_SITEMAP_SCAN_HOURS, 1, 24 * 31),
@@ -4475,6 +4562,14 @@ def item_from_archive_dict(raw: dict) -> Item | None:
         source = clean_text(str(raw.get("source", "")))
         title = clean_text(str(raw.get("title", "")))
         url = normalize_url(str(raw.get("url", "")), keep_query=True)
+        if source == "Naturstyrelsen":
+            url = NATUR_MOVES.get(url.rstrip("/"), url)
+        if source == OIM_NAME and url.startswith(OEM_PREFIX):
+            suffix = url[len(OEM_PREFIX):].rstrip("/")
+            if suffix in OIM_MOVES:
+                url = f"{OIM_NEWS}/2026/{OIM_MOVES[suffix]}"
+                if suffix == "juni/mette-ejrnaes-fortsaetter-som-vismand":
+                    published = datetime(2026, 6, 23, tzinfo=timezone.utc)
         if source == "Klimadatastyrelsen":
             url = migrated_kds_url(url)
         # Det gamle domæne sender nu artikeladresser til forsiden. De samme
@@ -5191,6 +5286,9 @@ def build_diagnostics_html(diagnostics: dict, alerts: dict, audit: dict) -> str:
 
 
 def archive_notice(item, lookup):
+    if item.source == OIM_NAME and item.url.startswith(OEM_PREFIX):
+        return {"notice": "Arkivpost: Originalen er ikke tilgængelig på ministeriets nye hjemmeside.",
+                "replacement": OIM_NEWS, "replacement_label": "Ministeriets nyhedsarkiv"}
     source = lookup.get(item.source, {})
     if source.get("archive_notice") and source_is_retired(source):
         return {"notice": source["archive_notice"], "replacement": source["retirement_notice"]}
@@ -5329,7 +5427,8 @@ def build_rss(
         source_name = presented_source_name(item, source_lookup)
         node = ET.SubElement(channel, "item")
         ET.SubElement(node, "title").text = f"{source_name}: {item.title}"
-        ET.SubElement(node, "link").text = item.url
+        notice = archive_notice(item, source_lookup)
+        ET.SubElement(node, "link").text = notice["replacement"] if notice.get("replacement_label") else item.url
         guid = ET.SubElement(node, "guid", {"isPermaLink": "false"})
         guid.text = hashlib.sha256(canonical_url(item.url).encode("utf-8")).hexdigest()
         ET.SubElement(node, "pubDate").text = email.utils.format_datetime(item.published)
@@ -5340,7 +5439,6 @@ def build_rss(
         # RSS-kilde kræver selve originalfeedets URL. Kilden står allerede
         # i titel og kategori; det offentlige artikellink hører kun til i link.
         description = item.description
-        notice = archive_notice(item, source_lookup)
         if notice:
             description = notice["notice"] + " " + description
         if entry.also:
@@ -5448,6 +5546,7 @@ def display_entry_payload(entry: DisplayEntry, source_lookup: dict[str, dict]) -
     filter_sources = list(dict.fromkeys(source_lookup.get(name, {}).get("_filter_name", name) for name in all_sources))
     searchable_sources = list(dict.fromkeys([*all_sources, *filter_sources]))
     responsible_ministry = clean_text(str(source_lookup.get(item.source, {}).get("responsible_ministry", "")))
+    notice = archive_notice(item, source_lookup)
     return {
         "id": article_id,
         "aliases": " ".join(browser_seen_alias_ids(item.url)),
@@ -5455,7 +5554,7 @@ def display_entry_payload(entry: DisplayEntry, source_lookup: dict[str, dict]) -
         "first_seen": first_seen,
         "day": item.published.astimezone(DK).date().isoformat(),
         "order": int(display_order(entry)[1]*1000),
-        **archive_notice(item, source_lookup),
+        **notice,
         "sources": "|".join(source.casefold() for source in filter_sources),
         "search": " ".join([*searchable_sources, responsible_ministry, item.title, description, article_type]).casefold(),
         "source": presented_source_name(item, source_lookup),
@@ -5463,7 +5562,7 @@ def display_entry_payload(entry: DisplayEntry, source_lookup: dict[str, dict]) -
         "date": fmt_date_da(item.published),
         "title": item.title,
         "description": description,
-        "url": item.url,
+        "url": notice["replacement"] if notice.get("replacement_label") else item.url,
         "also": [{"source": presented_source_name(other, source_lookup), "url": other.url} for other in entry.also],
     }
 
@@ -5485,7 +5584,7 @@ def render_display_card(payload: dict) -> str:
         return f'''<article class="card" data-id="{esc(payload['id'])}" data-seen-aliases="{esc(payload['aliases'])}" data-published="{esc(payload['published'])}" data-first-seen="{esc(payload['first_seen'])}" data-sources="{esc(payload['sources'])}" data-search="{esc(payload['search'])}" data-original="{esc(url)}">
   <div class="meta"><span class="source-name">{esc(payload['source'])}</span>{type_html}<time datetime="{esc(payload['published'])}">{esc(payload['date'])}</time><span class="new-badge">Ny siden sidst</span></div>
   <h2>{esc(title)}</h2><p>{esc(description)}</p>
-  <div class="card-footer"><div class="card-actions"><span class="historic">{esc(payload['notice'])}</span><a class="more" target="_blank" rel="noopener noreferrer" href="{esc(payload['replacement'])}">Nyhedsarkiv hos Digital Sundhed Danmark</a></div>{also_html}</div>
+  <div class="card-footer"><div class="card-actions"><span class="historic">{esc(payload['notice'])}</span><a class="more" target="_blank" rel="noopener noreferrer" href="{esc(payload['replacement'])}">{esc(payload.get('replacement_label', 'Nyhedsarkiv hos Digital Sundhed Danmark'))}</a></div>{also_html}</div>
 </article>'''
     return f'''<article class="card" data-id="{esc(str(payload.get('id', '')))}" data-seen-aliases="{esc(str(payload.get('aliases', '')))}" data-published="{esc(str(payload.get('published', '')))}" data-first-seen="{esc(str(payload.get('first_seen', '')))}" data-sources="{esc(str(payload.get('sources', '')))}" data-search="{esc(str(payload.get('search', '')))}">
   <div class="meta"><span class="source-name">{esc(str(payload.get('source', '')))}</span>{type_html}<time datetime="{esc(str(payload.get('published', '')))}">{esc(str(payload.get('date', '')))}</time><span class="new-badge">Ny siden sidst</span></div>
@@ -6068,7 +6167,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
       const note = document.createElement('span');
       note.className = 'historic';
       note.textContent = record.notice;
-      actions.append(note, makeLink(record.replacement, 'Nyhedsarkiv hos Digital Sundhed Danmark', 'more'));
+      actions.append(note, makeLink(record.replacement, record.replacement_label || 'Nyhedsarkiv hos Digital Sundhed Danmark', 'more'));
     } else {
     actions.appendChild(makeLink(record.url, 'Læs hos kilden', 'more'));
     const copy = document.createElement('button');
@@ -6775,6 +6874,9 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
     changelog_html = changelog_html.replace(
         '<summary>v6.3</summary><div class="changelog-panel"><h3>Ændringslog</h3><strong>v6.3</strong>',
         f'<summary>v{APP_VERSION}</summary><div class="changelog-panel"><h3>Ændringslog</h3>'
+        '<strong>v9.0.5</strong><ul><li>Når en dato mangler i Finanstilsynets nyhedsliste, bruges også datoen lige efter artiklens overskrift.</li></ul>'
+        '<strong>v9.0.4</strong><ul><li>Naturstyrelsens nyheder hentes også fra styrelsens sitemap. To flyttede artikler om Fussingø har fået nye links.</li><li>Linket til satser for tjenesterejser i 2027 peger på det rettede cirkulære 088-26.</li></ul>'
+        '<strong>v9.0.3</strong><ul><li>Opdaterede links til Økonomi- og Indenrigsministeriet og supplerende hentning af nyheder fra Miljøstyrelsen.</li></ul>'
         '<strong>v9.0.2</strong><ul><li>Forskellige pressemeddelelser fra Via Ritzau vises hver for sig, selv når overskrift og dato er ens.</li></ul>'
         '<strong>v9.0.1</strong><ul><li>Kompakt topbjælke med opdateringstid, perioder og filtre. Vælg “Kun overskrifter” under Mere for et tættere overblik.</li></ul>'
         '<strong>v9.0</strong><ul><li>Søg i begge arkiver med flere ord, fraser, fravalg, datoer og type. Gem artikler og eksportér resultater til Excel.</li><li>Personlige RSS-valg, frivillige beskeder i åbne faner og mørkt tema. Forbedret kildekontrol og sortering.</li></ul>'

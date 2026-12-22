@@ -17,13 +17,19 @@
   },
   {
     "name": "Økonomi- og Indenrigsministeriet",
-    "home_url": "https://oem.dk/",
+    "home_url": "https://www.oim.dk/",
     "start_urls": [
-      "https://oem.dk/nyheder/nyhedsarkiv/"
+      "https://www.oim.dk/nyheder"
     ],
     "article_prefixes": [
-      "/nyheder/nyhedsarkiv/"
+      "/nyheder/"
     ],
+    "article_url_regex": "^/nyheder/2026/[^/]+/[^/?]+/?$",
+    "article_date_selectors": [".news-page > .datetime[data-date]"],
+    "description_selectors": [".news-page > .lead", ".news-page .text p"],
+    "gobasic_fast_pages_per_entry": 1,
+    "sitemap_urls": ["https://www.oim.dk/sitemap.xml"],
+    "supplement_with_sitemap": true,
     "default_article_type": "Nyhed"
   },
   {

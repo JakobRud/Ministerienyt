@@ -662,6 +662,7 @@
       "responsible_ministry": "Skatte- og Vækstministeriet",
       "home_url": "https://www.finanstilsynet.dk/",
       "start_urls": ["https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser"],
+      "article_date_selectors": ["h1.heading + span.datetime.datetime-to-locale[data-date]"],
       "article_prefixes": ["/nyheder-og-presse/"],
       "article_exclude_regex": "^/nyheder-og-presse/(?:nyheder-og-pressemeddelelser|fotogalleri(?:-finanstilsynet)?|kalender)/?(?:\\?.*)?$",
       "gobasic_dynamic_list": true,
@@ -777,6 +778,8 @@
       "article_url_regex": "^/nyheder/2026/",
       "disable_sitemap": false,
       "mst_news_api": true,
+      "sitemap_urls": ["https://naturstyrelsen.dk/sitemap.xml"],
+      "supplement_with_sitemap": true,
       "mst_news_max_pages": 5,
       "full_audit_on_refresh": true,
       "refresh_before_schema": 15,
@@ -900,11 +903,14 @@
       ],
       "disable_sitemap": false,
       "mst_news_api": true,
+      "sitemap_urls": ["https://mst.dk/sitemap.xml"],
+      "supplement_with_sitemap": true,
       "mst_news_max_pages": 5,
       "full_audit_on_refresh": true,
       "refresh_before_schema": 15,
       "article_date_selectors": [
-        "time[datetime]:has([class*=\"ArticleDate_\"])"
+        "time[datetime]:has([class*=\"ArticleDate_\"])",
+        "meta[name=\"Search.Date\"]"
       ]
     },
     {
