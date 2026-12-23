@@ -1418,13 +1418,15 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-22T09:22:51.814390+00:00",
+    "checked_at": "2026-12-23T09:04:00.626779+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
-        "sampled": 24,
+        "sampled": 0,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kandidatniveauet er 33 mod forventet ca. 76."
+        ]
       },
       {
         "source": "Konkurrence- og Forbrugerstyrelsen",
@@ -1469,14 +1471,12 @@
       {
         "source": "Medarbejder- og Kompetencestyrelsen",
         "sampled": 24,
-        "not_in_archive": [
-          "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-satsregulering-pr-1-januar-2027-for-tjenesterejser/"
-        ],
+        "not_in_archive": [],
         "checks": []
       },
       {
         "source": "Statens It",
-        "sampled": 7,
+        "sampled": 6,
         "not_in_archive": [
           "https://statens-it.dk/nyhedsarkiv/2022/maj-1/netvaerksnedbrud-hos-statens-it-d-12-maj-2022/"
         ],
@@ -1628,6 +1628,7 @@
         "source": "Banedanmark",
         "sampled": 24,
         "not_in_archive": [
+          "https://www.bane.dk/Presse/Pressemeddelelser/Nu-elektrificeres-banen-igennem-Aarhus",
           "https://www.bane.dk/Presse/Pressemeddelelser/Nu-koerer-togene-mellem-Ringsted-og-Naestved-paa-digitalt-signalsystem",
           "https://www.bane.dk/Presse/Pressemeddelelser/Banedanmark-tager-det-nye-signalsystem-i-brug-mellem-Ringsted-og-Naestved",
           "https://www.bane.dk/Presse/Pressemeddelelser/Ny-koerestroem-til-S_banen-mellem-Jaegersborg-og-Holte",
@@ -1638,8 +1639,8 @@
           "https://www.bane.dk/Presse/Pressemeddelelser/Faerre-tog-mellem-Koebenhavn-og-Fredericia-grundet-hastighedsnedsaettelser",
           "https://www.bane.dk/Presse/Pressemeddelelser/Kom-til-infomoede-om-elektrificeringen-af-jernbanen-i-Aarhus",
           "https://www.bane.dk/Nyt-fra-Banedanmark/Aarhusianerne-glaeder-sig-til-en-groennere-jernbane",
-          "https://www.bane.dk/Nyt-fra-Banedanmark/Den-store-organisator-bag-Aarhus-H_ombygningen-takker-af",
           "https://www.bane.dk/Nyt-fra-Banedanmark/Stoerre-maskiner_-faerre-folk-i-sporet",
+          "https://www.bane.dk/Nyt-fra-Banedanmark/Den-store-organisator-bag-Aarhus-H_ombygningen-takker-af",
           "https://www.bane.dk/Presse/Pressemeddelelser/Vaer-med-til-at-fejre-den-nyrenoverede-hovedbanegaard-i-Aarhus",
           "https://www.bane.dk/Presse/Pressemeddelelser/Nu-koerer-Svendborgbanen-paa-digitalt-signalsystem",
           "https://www.bane.dk/Presse/Pressemeddelelser/Ny-gangbro-aabnet-paa-Hilleroed-Station",
@@ -1650,8 +1651,7 @@
           "https://www.bane.dk/Presse/Pressemeddelelser/Den-nye-gangbro-ankommer-til-Hilleroed-Station",
           "https://www.bane.dk/Nyt-fra-Banedanmark/Kaempestoevsugeren-baner-vejen-for-elektrificering-i-Aarhus",
           "https://www.bane.dk/Nyt-fra-Banedanmark/Cykelparkeringsbroen-er-genaabnet-for-de-tohjulede",
-          "https://www.bane.dk/Presse/Pressemeddelelser/Togtrafikken-paa-Svendborgbanen-indstilles_-naar-Banedanmark-udruller-nyt-signalsystem",
-          "https://www.bane.dk/Presse/Pressemeddelelser/Nedrevne-koereledninger-giver-forsinkelser-og-aflysninger"
+          "https://www.bane.dk/Presse/Pressemeddelelser/Togtrafikken-paa-Svendborgbanen-indstilles_-naar-Banedanmark-udruller-nyt-signalsystem"
         ],
         "checks": []
       },
@@ -1738,9 +1738,7 @@
       {
         "source": "Finanstilsynet",
         "sampled": 24,
-        "not_in_archive": [
-          "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/dec/nyt-fra-kapitalmarkedsomraadet-december-2026"
-        ],
+        "not_in_archive": [],
         "checks": []
       },
       {
@@ -1772,14 +1770,6 @@
         "sampled": 8,
         "not_in_archive": [],
         "checks": []
-      },
-      {
-        "source": "Naturstyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
-        ]
       },
       {
         "source": "Slots- og Kulturstyrelsen",
@@ -1836,14 +1826,6 @@
         "checks": []
       },
       {
-        "source": "Miljøstyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
-        ]
-      },
-      {
         "source": "Digital Sundhed Danmark",
         "sampled": 5,
         "not_in_archive": [],
@@ -1858,60 +1840,60 @@
     ],
     "links": [
       {
-        "source": "Færdselsstyrelsen",
-        "url": "https://www.fstyr.dk/nyheder/2026/dec/aarlig-regulering-af-forsikringsdaekningsbeloeb",
+        "source": "It-tilsynet",
+        "url": "https://itti.dk/publikationer/arlig-redegoerelse-2025",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fstyr.dk/nyheder/2026/dec/aarlig-regulering-af-forsikringsdaekningsbeloeb"
+        "final": "https://itti.dk/publikationer/arlig-redegoerelse-2025"
       },
       {
-        "source": "Fødevarestyrelsen",
-        "url": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/dec/redegoerelsen-om-foedevarestyrelsens-haandtering-af-danish-agro-sagen",
+        "source": "Klimadatastyrelsen",
+        "url": "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/dec/dataforsyningen-er-flyttet-til-ny-driftsplatform-2",
         "result": "ok",
         "code": 200,
-        "final": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/dec/redegoerelsen-om-foedevarestyrelsens-haandtering-af-danish-agro-sagen"
+        "final": "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/dec/dataforsyningen-er-flyttet-til-ny-driftsplatform-2"
       },
       {
-        "source": "GEUS",
-        "url": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/dec/143-millioner-kroner-til-forskning-i-fjeldskred-og-varme-kilder-i-groenland",
+        "source": "Konkurrence- og Forbrugerstyrelsen",
+        "url": "https://kfst.dk/pressemeddelelser/2026/20261215-brief-serviceaftaler-til-ladestandere-efter-nedsaettelsen-af-elafgiften",
         "result": "ok",
         "code": 200,
-        "final": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/dec/143-millioner-kroner-til-forskning-i-fjeldskred-og-varme-kilder-i-groenland"
+        "final": "https://kfst.dk/pressemeddelelser/2026/20261215-brief-serviceaftaler-til-ladestandere-efter-nedsaettelsen-af-elafgiften"
       },
       {
-        "source": "Geodatastyrelsen",
-        "url": "https://gst.dk/nyheder/2026/historiske-kort-giver-nyt-indblik-i-dit-lokalomraade",
+        "source": "Lægemiddelstyrelsen",
+        "url": "https://laegemiddelstyrelsen.dk/da/nyheder/2026/laegemiddelstyrelsen-bliver-kompetent-myndighed-og-tilsynsmyndighed-for-nis2-fra-1-januar-2027/",
         "result": "ok",
         "code": 200,
-        "final": "https://gst.dk/nyheder/2026/historiske-kort-giver-nyt-indblik-i-dit-lokalomraade"
+        "final": "https://laegemiddelstyrelsen.dk/da/nyheder/2026/laegemiddelstyrelsen-bliver-kompetent-myndighed-og-tilsynsmyndighed-for-nis2-fra-1-januar-2027/"
       },
       {
-        "source": "Gældsstyrelsen",
-        "url": "https://gaeldst.dk/nyheder/gaeldens-demografi-2026",
+        "source": "Medarbejder- og Kompetencestyrelsen",
+        "url": "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-organisationsaftale-for-fagfotografer-helseassistenter-og-laboratoriemestre-ved-dansk-dekommisionering-mv/",
         "result": "ok",
         "code": 200,
-        "final": "https://gaeldst.dk/nyheder/gaeldens-demografi-2026"
+        "final": "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-organisationsaftale-for-fagfotografer-helseassistenter-og-laboratoriemestre-ved-dansk-dekommisionering-mv/"
       },
       {
-        "source": "Hjemmeværnet",
-        "url": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/12.-december/leverance-af-m25/",
+        "source": "Miljøstyrelsen",
+        "url": "https://mst.dk/nyheder/2026/december/miljoestyrelsen-advarer-bordduge-tilbagekaldes-efter-fundet-af-pfas",
         "result": "ok",
         "code": 200,
-        "final": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/12.-december/leverance-af-m25/"
+        "final": "https://mst.dk/nyheder/2026/december/miljoestyrelsen-advarer-bordduge-tilbagekaldes-efter-fundet-af-pfas"
       },
       {
-        "source": "Hjemrejsestyrelsen",
-        "url": "https://hjemst.dk/nyheder/2026/oktober/nyidanmarkdk-er-midlertidigt-utilgaengelig/",
-        "result": "missing",
-        "code": 404,
-        "final": "https://hjemst.dk/nyheder/2026/oktober/nyidanmarkdk-er-midlertidigt-utilgaengelig/"
-      },
-      {
-        "source": "Institut for Menneskerettigheder",
-        "url": "https://menneskeret.dk/nyheder/domstol-doemmer-danmark-visumregler-goer-ikke-indrejse-mere-sandsynlig",
+        "source": "Motorstyrelsen",
+        "url": "https://motorst.dk/nyheder/presse-og-nyheder/motorstyrelsen-gennemgaar-administrativ-praksis-paa-dele-af-leasingomraadet",
         "result": "ok",
         "code": 200,
-        "final": "https://menneskeret.dk/nyheder/domstol-doemmer-danmark-visumregler-goer-ikke-indrejse-mere-sandsynlig"
+        "final": "https://motorst.dk/nyheder/presse-og-nyheder/motorstyrelsen-gennemgaar-administrativ-praksis-paa-dele-af-leasingomraadet"
+      },
+      {
+        "source": "National enhed for Særlig Kriminalitet (NSK)",
+        "url": "https://politi.dk/national-enhed-for-saerlig-kriminalitet/nyhedsliste/formodet-bagmand-i-sag-om-store-maengder-kokain-og-hash-udleveret-fra-de-forenede-arabiske-emirater/2026/12/17",
+        "result": "ok",
+        "code": 200,
+        "final": "https://politi.dk/national-enhed-for-saerlig-kriminalitet/nyhedsliste/formodet-bagmand-i-sag-om-store-maengder-kokain-og-hash-udleveret-fra-de-forenede-arabiske-emirater/2026/12/17"
       }
     ]
   }
