@@ -461,15 +461,14 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-22T09:18:17.850505+00:00",
+    "checked_at": "2026-12-23T08:59:10.920153+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
-        "sampled": 0,
+        "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 87.",
-          "Kandidatantal faldt fra 89 til 0; arkivet bevares uændret som sikkerhedsnet."
+          "Kandidatniveauet er 42 mod forventet ca. 87."
         ]
       },
       {
@@ -562,60 +561,60 @@
     ],
     "links": [
       {
-        "source": "Statsministeriet",
-        "url": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/",
+        "source": "Børne-, Ældre- og Boligministeriet",
+        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/ekspertgruppe-tager-hul-paa-arbejdet-med-kvalitet-i-dagtilbud",
         "result": "ok",
         "code": 200,
-        "final": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/"
+        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/ekspertgruppe-tager-hul-paa-arbejdet-med-kvalitet-i-dagtilbud"
       },
       {
-        "source": "Sundheds- og Kirkeministeriet",
-        "url": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser",
+        "source": "Erhvervsministeriet",
+        "url": "https://www.em.dk/aktuelt/nyheder/2026/feb/danskerne-faar-flere-penge-mellem-haenderne-med-nyt-bankudspil",
         "result": "ok",
         "code": 200,
-        "final": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser"
+        "final": "https://www.em.dk/aktuelt/nyheder/2026/feb/danskerne-faar-flere-penge-mellem-haenderne-med-nyt-bankudspil"
       },
       {
-        "source": "Udenrigsministeriet",
-        "url": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662",
+        "source": "Finansministeriet",
+        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/august/statens-finansieringsbehov-i-2026-og-2027/",
         "result": "ok",
         "code": 200,
-        "final": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662"
+        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/august/statens-finansieringsbehov-i-2026-og-2027/"
       },
       {
-        "source": "Udlændinge- og Integrationsministeriet",
-        "url": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/",
+        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
+        "url": "https://fudm.dk/aktuelt/pressemeddelelser/2026/januar/opdateret-kodeks-skal-styrke-trovaerdigheden-af-dansk-forskning-og-beskytte-mod-pres-paa-forskere/",
         "result": "ok",
         "code": 200,
-        "final": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/"
+        "final": "https://fudm.dk/aktuelt/pressemeddelelser/2026/januar/opdateret-kodeks-skal-styrke-trovaerdigheden-af-dansk-forskning-og-beskytte-mod-pres-paa-forskere/"
       },
       {
-        "source": "Undervisningsministeriet",
-        "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/",
+        "source": "Forsvarsministeriet",
+        "url": "https://www.fmn.dk/da/nyheder/2026/forsvarsminister-jeppe-bruus-og-forsvarschef-michael-hyldgaard-inviterer-til-doorstep-om-forsvarets-evaluering-af-luftobservationer/",
         "result": "ok",
         "code": 200,
-        "final": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/"
+        "final": "https://www.fmn.dk/da/nyheder/2026/forsvarsminister-jeppe-bruus-og-forsvarschef-michael-hyldgaard-inviterer-til-doorstep-om-forsvarets-evaluering-af-luftobservationer/"
       },
       {
-        "source": "Økonomi- og Indenrigsministeriet",
-        "url": "https://oem.dk/nyheder/nyhedsarkiv/2026/december/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed/",
-        "result": "missing",
-        "code": 404,
-        "final": "https://www.oim.dk/nyheder/nyhedsarkiv/2026/december/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed/"
-      },
-      {
-        "source": "Beskæftigelses- og Ligestillingsministeriet",
-        "url": "https://bm.dk/nyheder/nyheder/2026/10/mindre-stigning-i-ledigheden-i-september-2026",
+        "source": "Justitsministeriet",
+        "url": "https://www.justitsministeriet.dk/pressemeddelelse/rigspolitiet-har-konstateret-fejl-i-kriminalregisteret/",
         "result": "ok",
         "code": 200,
-        "final": "https://bm.dk/nyheder/nyheder/2026/10/mindre-stigning-i-ledigheden-i-september-2026"
+        "final": "https://www.justitsministeriet.dk/pressemeddelelse/rigspolitiet-har-konstateret-fejl-i-kriminalregisteret/"
       },
       {
-        "source": "By-, Land- og Transportministeriet",
-        "url": "https://www.bltm.dk/nyheder/2026/puljemidler-skal-goere-stationer-mere-trygge-og-attraktive",
+        "source": "Klima-, Energi- og Forsyningsministeriet",
+        "url": "https://www.kefm.dk/aktuelt/nyheder/2026/feb/paa-vej-mod-vaadere-vejr-klimatilpasningsordning-forlaenges",
         "result": "ok",
         "code": 200,
-        "final": "https://www.bltm.dk/nyheder/2026/puljemidler-skal-goere-stationer-mere-trygge-og-attraktive"
+        "final": "https://www.kefm.dk/aktuelt/nyheder/2026/feb/paa-vej-mod-vaadere-vejr-klimatilpasningsordning-forlaenges"
+      },
+      {
+        "source": "Kulturministeriet",
+        "url": "https://kum.dk/aktuelt/nyheder/molerklinter-er-nu-unesco-verdensarv",
+        "result": "ok",
+        "code": 200,
+        "final": "https://kum.dk/aktuelt/nyheder/molerklinter-er-nu-unesco-verdensarv"
       }
     ]
   }
