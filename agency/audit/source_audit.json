@@ -1418,15 +1418,13 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-23T09:04:00.626779+00:00",
+    "checked_at": "2026-12-24T09:46:40.449567+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
-        "sampled": 0,
+        "sampled": 24,
         "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 33 mod forventet ca. 76."
-        ]
+        "checks": []
       },
       {
         "source": "Konkurrence- og Forbrugerstyrelsen",
@@ -1574,9 +1572,12 @@
       },
       {
         "source": "Danmarks Statistik",
-        "sampled": 24,
+        "sampled": 0,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 800.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
       },
       {
         "source": "CPR",
@@ -1586,11 +1587,12 @@
       },
       {
         "source": "Energistyrelsen",
-        "sampled": 1,
-        "not_in_archive": [
-          "https://ens.dk/presse/nyheder-og-pressemeddelelser"
-        ],
-        "checks": []
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 25.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
       },
       {
         "source": "Geodatastyrelsen",
@@ -1686,6 +1688,24 @@
         "checks": []
       },
       {
+        "source": "Styrelsen for International Rekruttering og Integration",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 76.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Udlændingestyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 76.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
         "source": "Styrelsen for It og Læring",
         "sampled": 10,
         "not_in_archive": [
@@ -1694,16 +1714,31 @@
         "checks": []
       },
       {
-        "source": "Styrelsen for Arbejdsmarked og Rekruttering",
-        "sampled": 10,
+        "source": "Arbejdstilsynet",
+        "sampled": 0,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 39.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
+        "source": "Styrelsen for Arbejdsmarked og Rekruttering",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 10.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
       },
       {
         "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
-        "sampled": 10,
+        "sampled": 0,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 10.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
       },
       {
         "source": "Forsvaret/Forsvarskommandoen",
@@ -1772,6 +1807,15 @@
         "checks": []
       },
       {
+        "source": "Naturstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 64.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
         "source": "Slots- og Kulturstyrelsen",
         "sampled": 7,
         "not_in_archive": [],
@@ -1779,9 +1823,12 @@
       },
       {
         "source": "Rigsarkivet",
-        "sampled": 24,
+        "sampled": 0,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 93.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
       },
       {
         "source": "Dansk Sprognævn",
@@ -1826,6 +1873,15 @@
         "checks": []
       },
       {
+        "source": "Miljøstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 199.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
+      },
+      {
         "source": "Digital Sundhed Danmark",
         "sampled": 5,
         "not_in_archive": [],
@@ -1836,64 +1892,68 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": []
+      },
+      {
+        "source": "Institut for Menneskerettigheder",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
+        ]
       }
     ],
     "links": [
       {
-        "source": "It-tilsynet",
-        "url": "https://itti.dk/publikationer/arlig-redegoerelse-2025",
-        "result": "ok",
-        "code": 200,
-        "final": "https://itti.dk/publikationer/arlig-redegoerelse-2025"
+        "source": "Naturstyrelsen",
+        "url": "https://naturstyrelsen.dk/nyheder/2026/december/stort-kvaelstof-projekt-ved-skjern-blev-praesenteret-for-150-lokale-borgere-og-lodsejere",
+        "result": "inconclusive"
       },
       {
-        "source": "Klimadatastyrelsen",
-        "url": "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/dec/dataforsyningen-er-flyttet-til-ny-driftsplatform-2",
+        "source": "Nævnenes Hus",
+        "url": "https://naevneneshus.dk/information-fra-naevnenes-hus/2026/december/aendret-aabningstider-i-december/",
         "result": "ok",
         "code": 200,
-        "final": "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/dec/dataforsyningen-er-flyttet-til-ny-driftsplatform-2"
+        "final": "https://naevneneshus.dk/information-fra-naevnenes-hus/2026/december/aendret-aabningstider-i-december/"
       },
       {
-        "source": "Konkurrence- og Forbrugerstyrelsen",
-        "url": "https://kfst.dk/pressemeddelelser/2026/20261215-brief-serviceaftaler-til-ladestandere-efter-nedsaettelsen-af-elafgiften",
+        "source": "PET",
+        "url": "https://pet.dk/pet/nyhedsliste/petchef-holdt-gaesteforelaesning-om-at-beskytte-et-aabent-demokrati-i-en-urolig-tid/2026/11/27",
         "result": "ok",
         "code": 200,
-        "final": "https://kfst.dk/pressemeddelelser/2026/20261215-brief-serviceaftaler-til-ladestandere-efter-nedsaettelsen-af-elafgiften"
+        "final": "https://pet.dk/pet/nyhedsliste/petchef-holdt-gaesteforelaesning-om-at-beskytte-et-aabent-demokrati-i-en-urolig-tid/2026/11/27"
       },
       {
-        "source": "Lægemiddelstyrelsen",
-        "url": "https://laegemiddelstyrelsen.dk/da/nyheder/2026/laegemiddelstyrelsen-bliver-kompetent-myndighed-og-tilsynsmyndighed-for-nis2-fra-1-januar-2027/",
+        "source": "Patent- og Varemærkestyrelsen",
+        "url": "https://www.dkpto.dk/nyheder/2026/december/julehilsen-dansk-innovation-staar-staerkt-i-en-verden-i-forandring",
         "result": "ok",
         "code": 200,
-        "final": "https://laegemiddelstyrelsen.dk/da/nyheder/2026/laegemiddelstyrelsen-bliver-kompetent-myndighed-og-tilsynsmyndighed-for-nis2-fra-1-januar-2027/"
+        "final": "https://www.dkpto.dk/nyheder/2026/december/julehilsen-dansk-innovation-staar-staerkt-i-en-verden-i-forandring"
       },
       {
-        "source": "Medarbejder- og Kompetencestyrelsen",
-        "url": "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-organisationsaftale-for-fagfotografer-helseassistenter-og-laboratoriemestre-ved-dansk-dekommisionering-mv/",
+        "source": "Plan- og Landdistriktsstyrelsen",
+        "url": "https://www.plst.dk/nyheder-paa-planinfo/2026/dec/fire-energiparker-udpeget-i-lemvig-frederikshavn-og-aalborg-kommune",
         "result": "ok",
         "code": 200,
-        "final": "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-organisationsaftale-for-fagfotografer-helseassistenter-og-laboratoriemestre-ved-dansk-dekommisionering-mv/"
+        "final": "https://www.plst.dk/nyheder-paa-planinfo/2026/dec/fire-energiparker-udpeget-i-lemvig-frederikshavn-og-aalborg-kommune"
       },
       {
-        "source": "Miljøstyrelsen",
-        "url": "https://mst.dk/nyheder/2026/december/miljoestyrelsen-advarer-bordduge-tilbagekaldes-efter-fundet-af-pfas",
-        "result": "ok",
-        "code": 200,
-        "final": "https://mst.dk/nyheder/2026/december/miljoestyrelsen-advarer-bordduge-tilbagekaldes-efter-fundet-af-pfas"
+        "source": "Rigsarkivet",
+        "url": "https://www.rigsarkivet.dk/nyheder/julehilsen-fra-rigsarkivet-og-et-blik-paa-2026/",
+        "result": "inconclusive"
       },
       {
-        "source": "Motorstyrelsen",
-        "url": "https://motorst.dk/nyheder/presse-og-nyheder/motorstyrelsen-gennemgaar-administrativ-praksis-paa-dele-af-leasingomraadet",
+        "source": "Rigspolitiet/politi.dk",
+        "url": "https://politi.dk/rigspolitiet/nyhedsliste/stigende-antal-indbrud/2026/12/18",
         "result": "ok",
         "code": 200,
-        "final": "https://motorst.dk/nyheder/presse-og-nyheder/motorstyrelsen-gennemgaar-administrativ-praksis-paa-dele-af-leasingomraadet"
+        "final": "https://politi.dk/rigspolitiet/nyhedsliste/stigende-antal-indbrud/2026/12/18"
       },
       {
-        "source": "National enhed for Særlig Kriminalitet (NSK)",
-        "url": "https://politi.dk/national-enhed-for-saerlig-kriminalitet/nyhedsliste/formodet-bagmand-i-sag-om-store-maengder-kokain-og-hash-udleveret-fra-de-forenede-arabiske-emirater/2026/12/17",
+        "source": "Rigsrevisionen",
+        "url": "https://www.rigsrevisionen.dk/nyheder/2026/dec/ny-undersoegelse_botilbud",
         "result": "ok",
         "code": 200,
-        "final": "https://politi.dk/national-enhed-for-saerlig-kriminalitet/nyhedsliste/formodet-bagmand-i-sag-om-store-maengder-kokain-og-hash-udleveret-fra-de-forenede-arabiske-emirater/2026/12/17"
+        "final": "https://www.rigsrevisionen.dk/nyheder/2026/dec/ny-undersoegelse_botilbud"
       }
     ]
   }
