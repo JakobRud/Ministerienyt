@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T02:16:30.693960+00:00",
+  "generated_at": "2026-12-24T02:43:33.913897+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 476,
+  "total_rejected": 475,
   "summary_by_reason": {
-    "before_archive_start": 459,
+    "before_archive_start": 458,
     "future_publication_date": 1,
     "missing_safe_publication_date": 3,
     "source_filter_mismatch": 13
@@ -1576,16 +1576,6 @@
       "discovered_by": "RSS/Atom",
       "detail": "",
       "detected_date": "2025-08-26T00:00:00+00:00"
-    },
-    {
-      "source": "Energistyrelsen",
-      "title": "Pressemeddelelser",
-      "url": "https://ens.dk/om-os/pressemeddelelser",
-      "reason": "before_archive_start",
-      "reason_da": "Publiceringsdato er før 1. januar 2026",
-      "discovered_by": "HTML",
-      "detail": "",
-      "detected_date": "2024-12-09T14:26:27+00:00"
     },
     {
       "source": "Forsvarets Efterretningstjeneste",
