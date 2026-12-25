@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-25T07:13:00.905593+00:00",
+  "generated_at": "2026-12-25T07:43:12.352950+00:00",
   "threshold": 3,
   "active_alerts": 2,
   "alerts": [
     {
       "source": "Danmarks Statistik",
       "severity": "error",
-      "consecutive_failures": 80,
-      "message": "Kilden har fejlet teknisk i 80 kørsel(er) i træk.",
+      "consecutive_failures": 81,
+      "message": "Kilden har fejlet teknisk i 81 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f9fa6040140>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f5b5aa882f0>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
       ]
     },
     {
       "source": "Dansk Dekommissionering",
       "severity": "error",
-      "consecutive_failures": 5,
-      "message": "Kilden har fejlet teknisk i 5 kørsel(er) i træk.",
+      "consecutive_failures": 6,
+      "message": "Kilden har fejlet teknisk i 6 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://dekom.dk/nyheder/: HTTPSConnectionPool(host='dekom.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='dekom.dk', port=443) at 0x7f9fa54a32c0>, 'Connection to dekom.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://dekom.dk/nyheder/: HTTPSConnectionPool(host='dekom.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='dekom.dk', port=443): Read timed out. (read timeout=12)\"))"
       ]
     }
   ]
