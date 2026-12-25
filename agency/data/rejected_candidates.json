@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25T11:46:30.933028+00:00",
+  "generated_at": "2026-12-25T12:12:46.457297+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 461,
+  "total_rejected": 476,
   "summary_by_reason": {
-    "before_archive_start": 446,
+    "before_archive_start": 459,
     "future_publication_date": 1,
-    "missing_safe_publication_date": 1,
+    "missing_safe_publication_date": 3,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -4413,6 +4413,136 @@
       "detected_date": "2020-08-21T00:00:00+00:00"
     },
     {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "(UDLØBET) TET søger en cand.scient.pol.",
+      "url": "https://tet.dk/tilsynet-soeger-en-cand-scient-pol/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2022-08-19T08:51:39+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "(UDLØBET) TET søger en samfundsvidenskabelig fuldmægtig",
+      "url": "https://tet.dk/udloebet-tet-soeger-en-samfundsvidenskabelig-fuldmaegtig/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "RSS/Atom+HTML",
+      "detail": "",
+      "detected_date": "2024-09-09T00:00:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "(UDLØBET) TET søger en samfundsvidenskabelig fuldmægtig (GENOPSLAG)",
+      "url": "https://tet.dk/tilsynet-soeger-en-samfundsvidenskabelig-fuldmaegtig-genopslag/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2022-12-09T12:18:57+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "(UDLØBET) TET søger en sektionsleder",
+      "url": "https://tet.dk/udloebet-tet-soeger-en-sektionsleder/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2022-12-09T12:18:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Nye versioner af TETs standarder",
+      "url": "https://tet.dk/nye-versioner-af-tets-standarder/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2024-02-19T09:14:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Nye versioner af tilsynets standarder",
+      "url": "https://tet.dk/nye-versioner-af-tilsynets-standarder/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2022-06-02T09:49:27+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "TET offentliggør redegørelser for 2022",
+      "url": "https://tet.dk/tet-offentliggoer-redegoerelser-for-2022/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2023-11-06T08:56:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "TET offentliggør redegørelser for 2023",
+      "url": "https://tet.dk/tet-offentliggoer-redegoerelser-for-2023/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2024-06-26T09:07:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "TET offentliggør redegørelser for 2024",
+      "url": "https://tet.dk/tet-offentliggoer-redegoerelser-for-2024/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "RSS/Atom+HTML",
+      "detail": "",
+      "detected_date": "2025-04-08T00:00:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Tilsynet offentliggør redegørelser for 2021",
+      "url": "https://tet.dk/tilsynet-offentliggoer-redegoerelser-for-2021/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2022-06-27T10:07:45+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Økonomisk årsrapport for 2022",
+      "url": "https://tet.dk/oekonomisk-aarsrapport-for-2022/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2023-03-03T07:59:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Økonomisk årsrapport for 2023",
+      "url": "https://tet.dk/oekonomisk-aarsrapport-for-2023/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2024-04-12T05:57:00+00:00"
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Økonomisk årsrapport for 2024",
+      "url": "https://tet.dk/oekonomiske-aarsrapport-for-2024/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "RSS/Atom+HTML",
+      "detail": "",
+      "detected_date": "2025-03-24T00:00:00+00:00"
+    },
+    {
       "source": "Miljøstyrelsen",
       "title": "Årlig PL-regulering af gebyrer for pesticidansøgninger",
       "url": "https://mst.dk/nyheder/2027/januar/regulering-af-gebyrer-for-pesticidansoegninger",
@@ -4423,12 +4553,30 @@
       "detected_date": "2027-01-03T23:00:00+00:00"
     },
     {
+      "source": "Den Uafhængige Politiklagemyndighed",
+      "title": "Afgørelser",
+      "url": "https://politiklagemyndigheden.dk/afgoerelser/",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "HTML",
+      "detail": ""
+    },
+    {
       "source": "Naturstyrelsen",
       "title": "Friluftseksperten anbefaler: Tre nye vandreruter, du skal prøve",
       "url": "https://naturstyrelsen.dk/nyheder/2026/december/friluftseksperten-anbefaler-tre-nye-vandreruter-du-skal-proeve",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "Sitemap",
+      "detail": ""
+    },
+    {
+      "source": "Tilsynet med Efterretningstjenesterne",
+      "title": "Job hos TET",
+      "url": "https://tet.dk/job/",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "HTML",
       "detail": ""
     },
     {
