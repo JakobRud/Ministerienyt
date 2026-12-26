@@ -1,15 +1,24 @@
 {
-  "generated_at": "2026-12-26T14:16:48.246374+00:00",
+  "generated_at": "2026-12-26T14:46:21.431833+00:00",
   "threshold": 3,
-  "active_alerts": 1,
+  "active_alerts": 2,
   "alerts": [
     {
       "source": "Danmarks Statistik",
       "severity": "error",
-      "consecutive_failures": 142,
-      "message": "Kilden har fejlet teknisk i 142 kørsel(er) i træk.",
+      "consecutive_failures": 143,
+      "message": "Kilden har fejlet teknisk i 143 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f5498e7c650>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f140d7997f0>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Institut for Menneskerettigheder",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Nyhedskatalog kunne ikke hentes: https://menneskeret.dk/nyheder: HTTPSConnectionPool(host='menneskeret.dk', port=443): Max retries exceeded with url: /nyheder (Caused by ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
       ]
     }
   ]
