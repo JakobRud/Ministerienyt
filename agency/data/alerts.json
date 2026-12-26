@@ -1,15 +1,24 @@
 {
-  "generated_at": "2026-12-26T02:13:36.003387+00:00",
+  "generated_at": "2026-12-26T02:44:10.615701+00:00",
   "threshold": 3,
-  "active_alerts": 1,
+  "active_alerts": 2,
   "alerts": [
     {
       "source": "Danmarks Statistik",
       "severity": "error",
-      "consecutive_failures": 118,
-      "message": "Kilden har fejlet teknisk i 118 kørsel(er) i træk.",
+      "consecutive_failures": 119,
+      "message": "Kilden har fejlet teknisk i 119 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f7be1686030>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f57130a8650>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+      ]
+    },
+    {
+      "source": "Dansk Dekommissionering",
+      "severity": "error",
+      "consecutive_failures": 3,
+      "message": "Kilden har fejlet teknisk i 3 kørsel(er) i træk.",
+      "errors": [
+        "Liste kunne ikke hentes: https://dekom.dk/nyheder/: HTTPSConnectionPool(host='dekom.dk', port=443): Max retries exceeded with url: /nyheder/ (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='dekom.dk', port=443): Read timed out. (read timeout=12)\"))"
       ]
     }
   ]
