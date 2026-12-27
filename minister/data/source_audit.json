@@ -461,7 +461,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-26T08:54:26.662343+00:00",
+    "checked_at": "2026-12-27T09:06:21.790210+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
@@ -487,7 +487,9 @@
         "source": "Justitsministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
@@ -550,7 +552,9 @@
         "source": "Børne-, Ældre- og Boligministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Socialministeriet",
@@ -561,60 +565,60 @@
     ],
     "links": [
       {
-        "source": "Finansministeriet",
-        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/",
+        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
+        "url": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/regeringen-styrker-havmiljoeberedskabet-med-leasing-af-havmiljoefartoejet-fortuna-b/",
         "result": "ok",
         "code": 200,
-        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/"
+        "final": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/regeringen-styrker-havmiljoeberedskabet-med-leasing-af-havmiljoefartoejet-fortuna-b/"
       },
       {
-        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
-        "url": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/",
+        "source": "Regeringen.dk",
+        "url": "https://regeringen.dk/aktuelt/nyheder/2026/aftale-om-cyberpakke-danmarks-vaern-mod-cyberangreb-styrkes/",
         "result": "ok",
         "code": 200,
-        "final": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/"
+        "final": "https://regeringen.dk/aktuelt/nyheder/2026/aftale-om-cyberpakke-danmarks-vaern-mod-cyberangreb-styrkes/"
       },
       {
-        "source": "Forsvarsministeriet",
-        "url": "https://www.fmn.dk/da/nyheder/2026/nyt-lovforslag-sikrer-bedre-vilkar-til-veteraner-med-ptsd/",
+        "source": "Skatte- og Vækstministeriet",
+        "url": "https://svmn.dk/aktuelt/presse-nyheder/nyheder/arbejdsgruppe-nedsat-skal-se-paa-skatte-og-vaekstministeriets-retssagsvejledning",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fmn.dk/da/nyheder/2026/nyt-lovforslag-sikrer-bedre-vilkar-til-veteraner-med-ptsd/"
+        "final": "https://svmn.dk/aktuelt/presse-nyheder/nyheder/arbejdsgruppe-nedsat-skal-se-paa-skatte-og-vaekstministeriets-retssagsvejledning"
       },
       {
-        "source": "Justitsministeriet",
-        "url": "https://www.justitsministeriet.dk/pressemeddelelse/bredt-flertal-bag-etablering-af-statsadvokaten/",
+        "source": "Socialministeriet",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15371347/million-indsats-skal-sikre-mere-data-og-bedre-viden-pa-socialomradet?lang=da&publisherId=13560921",
         "result": "ok",
         "code": 200,
-        "final": "https://www.justitsministeriet.dk/pressemeddelelse/bredt-flertal-bag-etablering-af-statsadvokaten/"
+        "final": "https://via.ritzau.dk/pressemeddelelse/15371347/million-indsats-skal-sikre-mere-data-og-bedre-viden-pa-socialomradet?lang=da&publisherId=13560921"
       },
       {
-        "source": "Klima-, Energi- og Forsyningsministeriet",
-        "url": "https://www.kefm.dk/aktuelt/nyheder/2026/dec/begraensning-af-ny-elproduktion-fra-fossile-braendsler",
+        "source": "Statsministeriet",
+        "url": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.kefm.dk/aktuelt/nyheder/2026/dec/begraensning-af-ny-elproduktion-fra-fossile-braendsler"
+        "final": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/"
       },
       {
-        "source": "Kulturministeriet",
-        "url": "https://kum.dk/aktuelt/nyheder/ny-national-beredskabsvejledning-for-kulturarv-paa-vej",
+        "source": "Sundheds- og Kirkeministeriet",
+        "url": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser",
         "result": "ok",
         "code": 200,
-        "final": "https://kum.dk/aktuelt/nyheder/ny-national-beredskabsvejledning-for-kulturarv-paa-vej"
+        "final": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser"
       },
       {
-        "source": "Miljøministeriet",
-        "url": "https://mim.dk/nyheder/pressemeddelelser/2026/december/flere-fiskemuligheder-skal-holde-haanden-under-dansk-bundgarnsfiskeri",
+        "source": "Udenrigsministeriet",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662",
         "result": "ok",
         "code": 200,
-        "final": "https://mim.dk/nyheder/pressemeddelelser/2026/december/flere-fiskemuligheder-skal-holde-haanden-under-dansk-bundgarnsfiskeri"
+        "final": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662"
       },
       {
-        "source": "Ministeriet for Natur og Dyrevelfærd",
-        "url": "https://www.mndv.dk/nyheder/2026/dec/danmark-og-tyskland-vil-hjaelpe-flensborg-fjord-med-fem-faelles-skridt",
+        "source": "Udlændinge- og Integrationsministeriet",
+        "url": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.mndv.dk/nyheder/2026/dec/danmark-og-tyskland-vil-hjaelpe-flensborg-fjord-med-fem-faelles-skridt"
+        "final": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/"
       }
     ]
   }
