@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-26T09:41:19.742676+00:00",
+    "checked_at": "2026-12-27T09:12:04.782914+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1431,7 +1431,7 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1439,7 +1439,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1497,7 +1497,7 @@
           "https://dreamgruppen.dk/nyheder/2025/december/opdateret-version-af-makro-2025-december"
         ],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1562,7 +1562,9 @@
         "source": "Rigsrevisionen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Uddannelses- og Forskningsstyrelsen",
@@ -1593,12 +1595,11 @@
       },
       {
         "source": "Energistyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 25.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "sampled": 1,
+        "not_in_archive": [
+          "https://ens.dk/presse/nyheder-og-pressemeddelelser"
+        ],
+        "checks": []
       },
       {
         "source": "Geodatastyrelsen",
@@ -1628,7 +1629,9 @@
         "source": "DMI",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "En senere listeside kunne ikke hentes; den aktuelle forside blev hentet, og arkivet blev bevaret."
+        ]
       },
       {
         "source": "Banedanmark",
@@ -1686,28 +1689,18 @@
         "checks": []
       },
       {
+        "source": "Vejdirektoratet",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+        ]
+      },
+      {
         "source": "Hjemrejsestyrelsen",
         "sampled": 3,
         "not_in_archive": [],
         "checks": []
-      },
-      {
-        "source": "Styrelsen for International Rekruttering og Integration",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 76.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
-      },
-      {
-        "source": "Udlændingestyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 76.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
       },
       {
         "source": "Styrelsen for It og Læring",
@@ -1718,31 +1711,16 @@
         "checks": []
       },
       {
-        "source": "Arbejdstilsynet",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 39.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
-      },
-      {
         "source": "Styrelsen for Arbejdsmarked og Rekruttering",
-        "sampled": 0,
+        "sampled": 10,
         "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 10.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "checks": []
       },
       {
         "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
-        "sampled": 0,
+        "sampled": 10,
         "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 10.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "checks": []
       },
       {
         "source": "Forsvaret/Forsvarskommandoen",
@@ -1754,7 +1732,9 @@
         "source": "Hjemmeværnet",
         "sampled": 10,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+        ]
       },
       {
         "source": "Forsvarets Efterretningstjeneste",
@@ -1778,7 +1758,9 @@
         "source": "Finanstilsynet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Lægemiddelstyrelsen",
@@ -1811,15 +1793,6 @@
         "checks": []
       },
       {
-        "source": "Naturstyrelsen",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 64.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
-      },
-      {
         "source": "Slots- og Kulturstyrelsen",
         "sampled": 7,
         "not_in_archive": [],
@@ -1827,12 +1800,9 @@
       },
       {
         "source": "Rigsarkivet",
-        "sampled": 0,
+        "sampled": 24,
         "not_in_archive": [],
-        "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 93.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "checks": []
       },
       {
         "source": "Dansk Sprognævn",
@@ -1854,11 +1824,9 @@
       },
       {
         "source": "Dansk Dekommissionering",
-        "sampled": 0,
+        "sampled": 12,
         "not_in_archive": [],
-        "checks": [
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
+        "checks": []
       },
       {
         "source": "Ankestyrelsen",
@@ -1871,7 +1839,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1881,12 +1849,11 @@
         "checks": []
       },
       {
-        "source": "Miljøstyrelsen",
+        "source": "National enhed for Særlig Kriminalitet (NSK)",
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 199.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1900,70 +1867,64 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": []
-      },
-      {
-        "source": "Institut for Menneskerettigheder",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
-        ]
       }
     ],
     "links": [
       {
-        "source": "Styrelsen for Grøn Arealomlægning og Vandmiljø",
-        "url": "https://www.sgav.dk/alle-nyheder/nyheder/2026/dec/laes-de-nye-regler-om-konditionalitet-for-2027",
+        "source": "Tilsynet med Efterretningstjenesterne",
+        "url": "https://tet.dk/tet-offentliggoer-nye-standarder-for-sin-virksomhed/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.sgav.dk/alle-nyheder/nyheder/2026/dec/laes-de-nye-regler-om-konditionalitet-for-2027"
+        "final": "https://tet.dk/tet-offentliggoer-nye-standarder-for-sin-virksomhed/"
       },
       {
-        "source": "Styrelsen for International Rekruttering og Integration",
-        "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Updated-income-statistics-1-January-2027",
-        "result": "inconclusive"
-      },
-      {
-        "source": "Styrelsen for It og Læring",
-        "url": "https://stil.dk/aktuelt/2026/december/kontrolleret_nedlukning_af_systemer_i_juleferien_181226/",
+        "source": "Toldstyrelsen",
+        "url": "https://toldst.dk/nyheder/pressemeddelelser/ekstra-udgift-til-rejsende-med-50-aesker-legetoej-i-bilen",
         "result": "ok",
         "code": 200,
-        "final": "https://stil.dk/aktuelt/2026/december/kontrolleret_nedlukning_af_systemer_i_juleferien_181226/"
+        "final": "https://toldst.dk/nyheder/pressemeddelelser/ekstra-udgift-til-rejsende-med-50-aesker-legetoej-i-bilen"
       },
       {
-        "source": "Styrelsen for Patientklager",
-        "url": "https://www.stpk.dk/nyheder/aendret-praksis-for-klager-over-opslag-i-patientjournaler/",
+        "source": "Trafikstyrelsen",
+        "url": "https://www.trafikstyrelsen.dk/nyheder/2026/dec/hoering-af-miljoekonsekvensrapport-for-forlaengelse-af-m4-til-ydre-nordhavn",
         "result": "ok",
         "code": 200,
-        "final": "https://www.stpk.dk/nyheder/aendret-praksis-for-klager-over-opslag-i-patientjournaler/"
+        "final": "https://www.trafikstyrelsen.dk/nyheder/2026/dec/hoering-af-miljoekonsekvensrapport-for-forlaengelse-af-m4-til-ydre-nordhavn"
       },
       {
-        "source": "Styrelsen for Patientsikkerhed",
-        "url": "https://stps.dk/nyheder/2026/dec/webinar-om-soho-forordningen-28-januar-2027",
+        "source": "Uddannelses- og Forskningsstyrelsen",
+        "url": "https://ufsn.dk/aktuelt/nyheder/2026/december/ny-rapport-om-demokrati-og-medborgerskab-i-europas-skoler/",
         "result": "ok",
         "code": 200,
-        "final": "https://stps.dk/nyheder/2026/dec/webinar-om-soho-forordningen-28-januar-2027"
+        "final": "https://ufsn.dk/aktuelt/nyheder/2026/december/ny-rapport-om-demokrati-og-medborgerskab-i-europas-skoler/"
       },
       {
-        "source": "Styrelsen for Samfundssikkerhed",
-        "url": "https://samsik.dk/artikler/2026/12/20-mio-kr-skal-styrke-folkeoplysningen-om-beredskab/",
+        "source": "Udlændingestyrelsen",
+        "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret_2",
         "result": "ok",
         "code": 200,
-        "final": "https://samsik.dk/artikler/2026/12/20-mio-kr-skal-styrke-folkeoplysningen-om-beredskab/"
+        "final": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret_2"
       },
       {
-        "source": "Sundhedsstyrelsen",
-        "url": "https://via.ritzau.dk/pressemeddelelse/15342760/nye-pakkeforlob-skal-lette-vejen-for-mennesker-med-kronisk-sygdom?lang=da&publisherId=13561973",
+        "source": "Udviklings- og Forenklingsstyrelsen",
+        "url": "https://ufst.dk/nyheder/det-tager-laengere-tid-at-faa-indsigt-i-personoplysninger",
         "result": "ok",
         "code": 200,
-        "final": "https://via.ritzau.dk/pressemeddelelse/15342760/nye-pakkeforlob-skal-lette-vejen-for-mennesker-med-kronisk-sygdom?lang=da&publisherId=13561973"
+        "final": "https://ufst.dk/nyheder/det-tager-laengere-tid-at-faa-indsigt-i-personoplysninger"
       },
       {
-        "source": "Søfartsstyrelsen",
-        "url": "https://www.soefartsstyrelsen.dk/nyheder/2026/okt/overblik-over-nye-regler-paa-soefartsomraadet",
+        "source": "VIVE",
+        "url": "https://www.vive.dk/da/nyheder-og-debat/2026/flere-angiver-at-have-et-handicap-isaer-psykiske-handicap/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.soefartsstyrelsen.dk/nyheder/2026/okt/overblik-over-nye-regler-paa-soefartsomraadet"
+        "final": "https://www.vive.dk/da/nyheder-og-debat/2026/flere-angiver-at-have-et-handicap-isaer-psykiske-handicap/"
+      },
+      {
+        "source": "Vejdirektoratet",
+        "url": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/lillejuleaften-og-2-juledag-giver-travlhed-paa-vejene",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/lillejuleaften-og-2-juledag-giver-travlhed-paa-vejene"
       }
     ]
   }
