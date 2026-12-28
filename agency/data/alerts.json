@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-28T11:43:24.336447+00:00",
+  "generated_at": "2026-12-28T12:23:09.385017+00:00",
   "threshold": 3,
   "active_alerts": 2,
   "alerts": [
     {
       "source": "VIVE",
       "severity": "error",
-      "consecutive_failures": 5,
-      "message": "Kilden har fejlet teknisk i 5 kørsel(er) i træk.",
+      "consecutive_failures": 6,
+      "message": "Kilden har fejlet teknisk i 6 kørsel(er) i træk.",
       "errors": [
         "VIVEs officielle nyheds-API kunne ikke hentes: 403 Client Error: Forbidden for url: https://www.vive.dk/api/news?pageId=10714&cultureId=1113&years=2026&limit=100&offset=0",
         "Liste kunne ikke hentes: https://www.vive.dk/da/nyheder-og-debat/: 403 Client Error: Forbidden for url: https://www.vive.dk/da/nyheder-og-debat/"
@@ -16,10 +16,10 @@
     {
       "source": "Danmarks Statistik",
       "severity": "error",
-      "consecutive_failures": 233,
-      "message": "Kilden har fejlet teknisk i 233 kørsel(er) i træk.",
+      "consecutive_failures": 234,
+      "message": "Kilden har fejlet teknisk i 234 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f7e4be23bf0>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f7b77a07d10>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
       ]
     }
   ]
