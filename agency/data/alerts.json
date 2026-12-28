@@ -1,43 +1,43 @@
 {
-  "generated_at": "2026-12-28T21:13:30.756946+00:00",
+  "generated_at": "2026-12-28T21:43:34.799404+00:00",
   "threshold": 3,
   "active_alerts": 4,
   "alerts": [
     {
       "source": "Rigspolitiet/politi.dk",
       "severity": "error",
-      "consecutive_failures": 21,
-      "message": "Kilden har fejlet teknisk i 21 kørsel(er) i træk.",
+      "consecutive_failures": 22,
+      "message": "Kilden har fejlet teknisk i 22 kørsel(er) i træk.",
       "errors": [
-        "Politiets officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7ff0242be840>, 'Connection to politi.dk timed out. (connect timeout=12)'))",
+        "Politiets officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=Rigspolitiet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7f7e77f4b2f0>, 'Connection to politi.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://politi.dk/nyhedsliste?district=Rigspolitiet: Connect timeout: politi.dk blev allerede forsøgt i denne kildehentning."
       ]
     },
     {
       "source": "PET",
       "severity": "error",
-      "consecutive_failures": 21,
-      "message": "Kilden har fejlet teknisk i 21 kørsel(er) i træk.",
+      "consecutive_failures": 22,
+      "message": "Kilden har fejlet teknisk i 22 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://pet.dk/: HTTPSConnectionPool(host='pet.dk', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='pet.dk', port=443) at 0x7ff02425a450>, 'Connection to pet.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://pet.dk/: HTTPSConnectionPool(host='pet.dk', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='pet.dk', port=443) at 0x7f7e77a621e0>, 'Connection to pet.dk timed out. (connect timeout=12)'))"
       ]
     },
     {
       "source": "Danmarks Statistik",
       "severity": "error",
-      "consecutive_failures": 253,
-      "message": "Kilden har fejlet teknisk i 253 kørsel(er) i træk.",
+      "consecutive_failures": 254,
+      "message": "Kilden har fejlet teknisk i 254 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7ff024665010>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f7e78065280>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
       ]
     },
     {
       "source": "National enhed for Særlig Kriminalitet (NSK)",
       "severity": "error",
-      "consecutive_failures": 21,
-      "message": "Kilden har fejlet teknisk i 21 kørsel(er) i træk.",
+      "consecutive_failures": 22,
+      "message": "Kilden har fejlet teknisk i 22 kørsel(er) i træk.",
       "errors": [
-        "Politiets officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=National-enhed-for-Saerlig-Kriminalitet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7ff023d90b60>, 'Connection to politi.dk timed out. (connect timeout=12)'))",
+        "Politiets officielle nyheds-API kunne ikke hentes: HTTPSConnectionPool(host='politi.dk', port=443): Max retries exceeded with url: /nyhedsliste?district=National-enhed-for-Saerlig-Kriminalitet (Caused by ConnectTimeoutError(<HTTPSConnection(host='politi.dk', port=443) at 0x7f7e776b8080>, 'Connection to politi.dk timed out. (connect timeout=12)'))",
         "Liste kunne ikke hentes: https://politi.dk/nyhedsliste?district=National-enhed-for-Saerlig-Kriminalitet: Connect timeout: politi.dk blev allerede forsøgt i denne kildehentning."
       ]
     }
