@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-27T09:12:04.782914+00:00",
+    "checked_at": "2026-12-28T10:09:02.991488+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1431,7 +1431,7 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1439,7 +1439,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1497,7 +1497,17 @@
           "https://dreamgruppen.dk/nyheder/2025/december/opdateret-version-af-makro-2025-december"
         ],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+        ]
+      },
+      {
+        "source": "VIVE",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 106.",
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage.",
+          "Ingen teknisk vellykket hentemetode i denne kørsel."
         ]
       },
       {
@@ -1563,7 +1573,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1693,7 +1703,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1701,6 +1711,14 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": []
+      },
+      {
+        "source": "Styrelsen for International Rekruttering og Integration",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Styrelsen for It og Læring",
@@ -1714,7 +1732,9 @@
         "source": "Styrelsen for Arbejdsmarked og Rekruttering",
         "sampled": 10,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
@@ -1733,7 +1753,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1759,7 +1779,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1839,7 +1859,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1853,7 +1873,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1871,60 +1891,60 @@
     ],
     "links": [
       {
-        "source": "Tilsynet med Efterretningstjenesterne",
-        "url": "https://tet.dk/tet-offentliggoer-nye-standarder-for-sin-virksomhed/",
+        "source": "Vurderingsstyrelsen",
+        "url": "https://vurdst.dk/nyheder/nyhed-vurderingsstyrelsen-styrker-sikkerheden-med-mitid-validering-af-borgerne",
         "result": "ok",
         "code": 200,
-        "final": "https://tet.dk/tet-offentliggoer-nye-standarder-for-sin-virksomhed/"
+        "final": "https://vurdst.dk/nyheder/nyhed-vurderingsstyrelsen-styrker-sikkerheden-med-mitid-validering-af-borgerne"
       },
       {
-        "source": "Toldstyrelsen",
-        "url": "https://toldst.dk/nyheder/pressemeddelelser/ekstra-udgift-til-rejsende-med-50-aesker-legetoej-i-bilen",
+        "source": "Økonomistyrelsen",
+        "url": "https://oes.dk/nyheder/nyhedsarkiv/2026/december/nyhedsskabelon/",
         "result": "ok",
         "code": 200,
-        "final": "https://toldst.dk/nyheder/pressemeddelelser/ekstra-udgift-til-rejsende-med-50-aesker-legetoej-i-bilen"
+        "final": "https://oes.dk/nyheder/nyhedsarkiv/2026/december/nyhedsskabelon/"
       },
       {
-        "source": "Trafikstyrelsen",
-        "url": "https://www.trafikstyrelsen.dk/nyheder/2026/dec/hoering-af-miljoekonsekvensrapport-for-forlaengelse-af-m4-til-ydre-nordhavn",
+        "source": "Ankestyrelsen",
+        "url": "https://www.ast.dk/nyhedsarkiv/2026/sep/ankestyrelsen-anker-ikke-byretsdom-om-borgers-foertidspension",
         "result": "ok",
         "code": 200,
-        "final": "https://www.trafikstyrelsen.dk/nyheder/2026/dec/hoering-af-miljoekonsekvensrapport-for-forlaengelse-af-m4-til-ydre-nordhavn"
+        "final": "https://www.ast.dk/nyhedsarkiv/2026/sep/ankestyrelsen-anker-ikke-byretsdom-om-borgers-foertidspension"
       },
       {
-        "source": "Uddannelses- og Forskningsstyrelsen",
-        "url": "https://ufsn.dk/aktuelt/nyheder/2026/december/ny-rapport-om-demokrati-og-medborgerskab-i-europas-skoler/",
+        "source": "Anklagemyndigheden",
+        "url": "https://anklagemyndigheden.dk/mand-tiltalt-for-forsoeg-paa-terrorisme/",
         "result": "ok",
         "code": 200,
-        "final": "https://ufsn.dk/aktuelt/nyheder/2026/december/ny-rapport-om-demokrati-og-medborgerskab-i-europas-skoler/"
+        "final": "https://anklagemyndigheden.dk/mand-tiltalt-for-forsoeg-paa-terrorisme/"
       },
       {
-        "source": "Udlændingestyrelsen",
-        "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret_2",
+        "source": "Arbejdstilsynet",
+        "url": "https://at.dk/nyheder/2026/08/saadan-skaber-i-et-godt-arbejdsliv-for-lgbtplus-personer/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Den-nationale-sanktionsliste-opdateret_2"
+        "final": "https://at.dk/nyheder/2026/08/saadan-skaber-i-et-godt-arbejdsliv-for-lgbtplus-personer/"
       },
       {
-        "source": "Udviklings- og Forenklingsstyrelsen",
-        "url": "https://ufst.dk/nyheder/det-tager-laengere-tid-at-faa-indsigt-i-personoplysninger",
-        "result": "ok",
+        "source": "Banedanmark",
+        "url": "https://www.bane.dk/da/Presse/Pressemeddelelser/Nu-elektrificeres-banen-igennem-Aarhus",
+        "result": "redirect",
         "code": 200,
-        "final": "https://ufst.dk/nyheder/det-tager-laengere-tid-at-faa-indsigt-i-personoplysninger"
+        "final": "https://www.bane.dk/Presse/Pressemeddelelser/Nu-elektrificeres-banen-igennem-Aarhus"
       },
       {
-        "source": "VIVE",
-        "url": "https://www.vive.dk/da/nyheder-og-debat/2026/flere-angiver-at-have-et-handicap-isaer-psykiske-handicap/",
+        "source": "Beredskabsstyrelsen",
+        "url": "https://www.brs.dk/da/nyheder/2026/sankthansaften-2026/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.vive.dk/da/nyheder-og-debat/2026/flere-angiver-at-have-et-handicap-isaer-psykiske-handicap/"
+        "final": "https://www.brs.dk/da/nyheder/2026/sankthansaften-2026/"
       },
       {
-        "source": "Vejdirektoratet",
-        "url": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/lillejuleaften-og-2-juledag-giver-travlhed-paa-vejene",
+        "source": "Bygningsstyrelsen",
+        "url": "https://bygst.dk/nyheder/2026/marts/rammeaftale-om-bygherreraadgivning-2026-er-tildelt/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/lillejuleaften-og-2-juledag-giver-travlhed-paa-vejene"
+        "final": "https://bygst.dk/nyheder/2026/marts/rammeaftale-om-bygherreraadgivning-2026-er-tildelt/"
       }
     ]
   }
