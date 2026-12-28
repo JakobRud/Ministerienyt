@@ -461,7 +461,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-27T09:06:21.790210+00:00",
+    "checked_at": "2026-12-28T10:03:31.987172+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
@@ -469,6 +469,14 @@
         "not_in_archive": [],
         "checks": [
           "Kandidatniveauet er 42 mod forventet ca. 87."
+        ]
+      },
+      {
+        "source": "Udenrigsministeriet",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -488,7 +496,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -498,7 +506,9 @@
           "https://fudm.dk/aktuelt/nyheder/2022/juni/uddannelses-og-forskningsmoedet-2023-afholdes-den-30-31-marts-2023/",
           "https://fudm.dk/aktuelt/nyheder/2021/oktober/uddannelses-og-forskningsmoedet-2022-afholdes-den-7-8-april-2022/"
         ],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Klima-, Energi- og Forsyningsministeriet",
@@ -522,7 +532,9 @@
         "source": "Undervisningsministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Beskæftigelses- og Ligestillingsministeriet",
@@ -534,7 +546,9 @@
         "source": "Sundheds- og Kirkeministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Ministeriet for Natur og Dyrevelfærd",
@@ -549,11 +563,19 @@
         "checks": []
       },
       {
+        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
+      },
+      {
         "source": "Børne-, Ældre- og Boligministeriet",
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -565,60 +587,60 @@
     ],
     "links": [
       {
-        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
-        "url": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/regeringen-styrker-havmiljoeberedskabet-med-leasing-af-havmiljoefartoejet-fortuna-b/",
+        "source": "Undervisningsministeriet",
+        "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/",
         "result": "ok",
         "code": 200,
-        "final": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/regeringen-styrker-havmiljoeberedskabet-med-leasing-af-havmiljoefartoejet-fortuna-b/"
+        "final": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/"
       },
       {
-        "source": "Regeringen.dk",
-        "url": "https://regeringen.dk/aktuelt/nyheder/2026/aftale-om-cyberpakke-danmarks-vaern-mod-cyberangreb-styrkes/",
+        "source": "Økonomi- og Indenrigsministeriet",
+        "url": "https://www.oim.dk/nyheder/2026/nov/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed",
         "result": "ok",
         "code": 200,
-        "final": "https://regeringen.dk/aktuelt/nyheder/2026/aftale-om-cyberpakke-danmarks-vaern-mod-cyberangreb-styrkes/"
+        "final": "https://www.oim.dk/nyheder/2026/nov/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed"
       },
       {
-        "source": "Skatte- og Vækstministeriet",
-        "url": "https://svmn.dk/aktuelt/presse-nyheder/nyheder/arbejdsgruppe-nedsat-skal-se-paa-skatte-og-vaekstministeriets-retssagsvejledning",
+        "source": "Beskæftigelses- og Ligestillingsministeriet",
+        "url": "https://bm.dk/nyheder/pressemeddelelser/2026/10/lovforslag-ret-til-sorgorlov-hvis-den-anden-foraelder-doer",
         "result": "ok",
         "code": 200,
-        "final": "https://svmn.dk/aktuelt/presse-nyheder/nyheder/arbejdsgruppe-nedsat-skal-se-paa-skatte-og-vaekstministeriets-retssagsvejledning"
+        "final": "https://bm.dk/nyheder/pressemeddelelser/2026/10/lovforslag-ret-til-sorgorlov-hvis-den-anden-foraelder-doer"
       },
       {
-        "source": "Socialministeriet",
-        "url": "https://via.ritzau.dk/pressemeddelelse/15371347/million-indsats-skal-sikre-mere-data-og-bedre-viden-pa-socialomradet?lang=da&publisherId=13560921",
+        "source": "By-, Land- og Transportministeriet",
+        "url": "https://www.bltm.dk/nyheder/2026/danmark-og-tyskland-forlaenger-aftale-om-modulvogntog",
         "result": "ok",
         "code": 200,
-        "final": "https://via.ritzau.dk/pressemeddelelse/15371347/million-indsats-skal-sikre-mere-data-og-bedre-viden-pa-socialomradet?lang=da&publisherId=13560921"
+        "final": "https://www.bltm.dk/nyheder/2026/danmark-og-tyskland-forlaenger-aftale-om-modulvogntog"
       },
       {
-        "source": "Statsministeriet",
-        "url": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/",
+        "source": "Børne-, Ældre- og Boligministeriet",
+        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/kender-du-en-der-fortjener-at-vinde-en-demenspris",
         "result": "ok",
         "code": 200,
-        "final": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/"
+        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/kender-du-en-der-fortjener-at-vinde-en-demenspris"
       },
       {
-        "source": "Sundheds- og Kirkeministeriet",
-        "url": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser",
+        "source": "Erhvervsministeriet",
+        "url": "https://www.em.dk/aktuelt/nyheder/2026/feb/millionindsproejtning-skal-styrke-ukrainsk-ivaerksaetteri-i-hele-danmark",
         "result": "ok",
         "code": 200,
-        "final": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser"
+        "final": "https://www.em.dk/aktuelt/nyheder/2026/feb/millionindsproejtning-skal-styrke-ukrainsk-ivaerksaetteri-i-hele-danmark"
       },
       {
-        "source": "Udenrigsministeriet",
-        "url": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662",
+        "source": "Finansministeriet",
+        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/august/politisk-forlig-om-bekraeftelse-af-indekseringsmekanismen-i-velfaerdsforliget/",
         "result": "ok",
         "code": 200,
-        "final": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662"
+        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/august/politisk-forlig-om-bekraeftelse-af-indekseringsmekanismen-i-velfaerdsforliget/"
       },
       {
-        "source": "Udlændinge- og Integrationsministeriet",
-        "url": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/",
+        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
+        "url": "https://fudm.dk/aktuelt/pressemeddelelser/2026/januar/ny-strategi-baner-vejen-for-staerkere-bekaempelse-af-digital-svindel/",
         "result": "ok",
         "code": 200,
-        "final": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/"
+        "final": "https://fudm.dk/aktuelt/pressemeddelelser/2026/januar/ny-strategi-baner-vejen-for-staerkere-bekaempelse-af-digital-svindel/"
       }
     ]
   }
