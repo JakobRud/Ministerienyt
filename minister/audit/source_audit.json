@@ -461,7 +461,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-28T10:03:31.987172+00:00",
+    "checked_at": "2026-12-29T09:51:07.399951+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
@@ -476,7 +476,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -496,7 +496,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -507,7 +507,7 @@
           "https://fudm.dk/aktuelt/nyheder/2021/oktober/uddannelses-og-forskningsmoedet-2022-afholdes-den-7-8-april-2022/"
         ],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -533,7 +533,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -547,7 +547,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -567,7 +567,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -575,7 +575,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -587,60 +587,60 @@
     ],
     "links": [
       {
-        "source": "Undervisningsministeriet",
-        "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/",
+        "source": "Forsvarsministeriet",
+        "url": "https://www.fmn.dk/da/nyheder/2026/danmark-indkober-yderligere-ballistisk-missilforsvar-og-indleder-samarbejde-med-frankrig-om-mulig-produktion-af-missiler-i-danmark/",
         "result": "ok",
         "code": 200,
-        "final": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/"
+        "final": "https://www.fmn.dk/da/nyheder/2026/danmark-indkober-yderligere-ballistisk-missilforsvar-og-indleder-samarbejde-med-frankrig-om-mulig-produktion-af-missiler-i-danmark/"
       },
       {
-        "source": "Økonomi- og Indenrigsministeriet",
-        "url": "https://www.oim.dk/nyheder/2026/nov/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed",
+        "source": "Justitsministeriet",
+        "url": "https://www.justitsministeriet.dk/pressemeddelelse/straffelovraadet-skal-se-paa-reglerne-for-paavirkningsvirksomhed-sabotage-og-behandling-af-klassificerede-oplysninger-i-straffesager/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.oim.dk/nyheder/2026/nov/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed"
+        "final": "https://www.justitsministeriet.dk/pressemeddelelse/straffelovraadet-skal-se-paa-reglerne-for-paavirkningsvirksomhed-sabotage-og-behandling-af-klassificerede-oplysninger-i-straffesager/"
       },
       {
-        "source": "Beskæftigelses- og Ligestillingsministeriet",
-        "url": "https://bm.dk/nyheder/pressemeddelelser/2026/10/lovforslag-ret-til-sorgorlov-hvis-den-anden-foraelder-doer",
+        "source": "Klima-, Energi- og Forsyningsministeriet",
+        "url": "https://www.kefm.dk/aktuelt/nyheder/2026/feb/danmark-fastholder-en-hoej-elforsyningssikkerhed-baade-nu-og-om-10-aar",
         "result": "ok",
         "code": 200,
-        "final": "https://bm.dk/nyheder/pressemeddelelser/2026/10/lovforslag-ret-til-sorgorlov-hvis-den-anden-foraelder-doer"
+        "final": "https://www.kefm.dk/aktuelt/nyheder/2026/feb/danmark-fastholder-en-hoej-elforsyningssikkerhed-baade-nu-og-om-10-aar"
       },
       {
-        "source": "By-, Land- og Transportministeriet",
-        "url": "https://www.bltm.dk/nyheder/2026/danmark-og-tyskland-forlaenger-aftale-om-modulvogntog",
+        "source": "Kulturministeriet",
+        "url": "https://kum.dk/aktuelt/nyheder/ny-national-beredskabsvejledning-for-kulturarv-paa-vej",
         "result": "ok",
         "code": 200,
-        "final": "https://www.bltm.dk/nyheder/2026/danmark-og-tyskland-forlaenger-aftale-om-modulvogntog"
+        "final": "https://kum.dk/aktuelt/nyheder/ny-national-beredskabsvejledning-for-kulturarv-paa-vej"
       },
       {
-        "source": "Børne-, Ældre- og Boligministeriet",
-        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/kender-du-en-der-fortjener-at-vinde-en-demenspris",
+        "source": "Miljøministeriet",
+        "url": "https://mim.dk/nyheder/pressemeddelelser/2026/februar/nyt-lovforslag-skal-skaere-op-til-30-procent-af-gebyr-paa-glasemballage",
         "result": "ok",
         "code": 200,
-        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2026/sep/kender-du-en-der-fortjener-at-vinde-en-demenspris"
+        "final": "https://mim.dk/nyheder/pressemeddelelser/2026/februar/nyt-lovforslag-skal-skaere-op-til-30-procent-af-gebyr-paa-glasemballage"
       },
       {
-        "source": "Erhvervsministeriet",
-        "url": "https://www.em.dk/aktuelt/nyheder/2026/feb/millionindsproejtning-skal-styrke-ukrainsk-ivaerksaetteri-i-hele-danmark",
+        "source": "Ministeriet for Natur og Dyrevelfærd",
+        "url": "https://www.mndv.dk/nyheder/2026/jul/regeringen-styrker-den-faelles-indsats-mod-egeprocessionsspinderen",
         "result": "ok",
         "code": 200,
-        "final": "https://www.em.dk/aktuelt/nyheder/2026/feb/millionindsproejtning-skal-styrke-ukrainsk-ivaerksaetteri-i-hele-danmark"
+        "final": "https://www.mndv.dk/nyheder/2026/jul/regeringen-styrker-den-faelles-indsats-mod-egeprocessionsspinderen"
       },
       {
-        "source": "Finansministeriet",
-        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/august/politisk-forlig-om-bekraeftelse-af-indekseringsmekanismen-i-velfaerdsforliget/",
+        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
+        "url": "https://mssb.dk/nyheder/nyhedsarkiv/2026/november/minister-for-samfundssikkerhed-og-beredskab-vi-skal-laere-af-ukraines-dyrt-koebte-erfaringer/",
         "result": "ok",
         "code": 200,
-        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/august/politisk-forlig-om-bekraeftelse-af-indekseringsmekanismen-i-velfaerdsforliget/"
+        "final": "https://mssb.dk/nyheder/nyhedsarkiv/2026/november/minister-for-samfundssikkerhed-og-beredskab-vi-skal-laere-af-ukraines-dyrt-koebte-erfaringer/"
       },
       {
-        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
-        "url": "https://fudm.dk/aktuelt/pressemeddelelser/2026/januar/ny-strategi-baner-vejen-for-staerkere-bekaempelse-af-digital-svindel/",
+        "source": "Regeringen.dk",
+        "url": "https://regeringen.dk/aktuelt/nyheder/2026/aendringer-i-regeringen-1/",
         "result": "ok",
         "code": 200,
-        "final": "https://fudm.dk/aktuelt/pressemeddelelser/2026/januar/ny-strategi-baner-vejen-for-staerkere-bekaempelse-af-digital-svindel/"
+        "final": "https://regeringen.dk/aktuelt/nyheder/2026/aendringer-i-regeringen-1/"
       }
     ]
   }
