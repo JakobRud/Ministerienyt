@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-28T10:09:02.991488+00:00",
+    "checked_at": "2026-12-29T09:56:35.554301+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1431,7 +1431,7 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1439,7 +1439,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1497,7 +1497,7 @@
           "https://dreamgruppen.dk/nyheder/2025/december/opdateret-version-af-makro-2025-december"
         ],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1505,9 +1505,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Kandidatniveauet er 0 mod forventet ca. 106.",
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage.",
-          "Ingen teknisk vellykket hentemetode i denne kørsel."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1573,7 +1571,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1703,7 +1701,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1717,7 +1715,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1733,7 +1731,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1753,7 +1751,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1779,7 +1777,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1859,7 +1857,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1873,7 +1871,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1891,60 +1889,58 @@
     ],
     "links": [
       {
-        "source": "Vurderingsstyrelsen",
-        "url": "https://vurdst.dk/nyheder/nyhed-vurderingsstyrelsen-styrker-sikkerheden-med-mitid-validering-af-borgerne",
+        "source": "CPR",
+        "url": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/aug/orienteringsbrev-2026-2-til-landets-kommuner",
         "result": "ok",
         "code": 200,
-        "final": "https://vurdst.dk/nyheder/nyhed-vurderingsstyrelsen-styrker-sikkerheden-med-mitid-validering-af-borgerne"
+        "final": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/aug/orienteringsbrev-2026-2-til-landets-kommuner"
       },
       {
-        "source": "Økonomistyrelsen",
-        "url": "https://oes.dk/nyheder/nyhedsarkiv/2026/december/nyhedsskabelon/",
+        "source": "Civilstyrelsen",
+        "url": "https://www.civilstyrelsen.dk/nyheder/2026/jun/hvidvasksekretariatet-saetter-fokus-paa-indsamlinger-som-middel-til-hvidvask-i-deres-nye-kvartalsrapport",
         "result": "ok",
         "code": 200,
-        "final": "https://oes.dk/nyheder/nyhedsarkiv/2026/december/nyhedsskabelon/"
+        "final": "https://www.civilstyrelsen.dk/nyheder/2026/jun/hvidvasksekretariatet-saetter-fokus-paa-indsamlinger-som-middel-til-hvidvask-i-deres-nye-kvartalsrapport"
       },
       {
-        "source": "Ankestyrelsen",
-        "url": "https://www.ast.dk/nyhedsarkiv/2026/sep/ankestyrelsen-anker-ikke-byretsdom-om-borgers-foertidspension",
+        "source": "DMI",
+        "url": "https://www.dmi.dk/nyheder/hent-klimastatus-for-2026",
         "result": "ok",
         "code": 200,
-        "final": "https://www.ast.dk/nyhedsarkiv/2026/sep/ankestyrelsen-anker-ikke-byretsdom-om-borgers-foertidspension"
+        "final": "https://www.dmi.dk/nyheder/hent-klimastatus-for-2026"
       },
       {
-        "source": "Anklagemyndigheden",
-        "url": "https://anklagemyndigheden.dk/mand-tiltalt-for-forsoeg-paa-terrorisme/",
+        "source": "DREAM",
+        "url": "https://dreamgruppen.dk/nyheder/2026/marts/oeget-arealkrav-i-svineproduktionen",
         "result": "ok",
         "code": 200,
-        "final": "https://anklagemyndigheden.dk/mand-tiltalt-for-forsoeg-paa-terrorisme/"
+        "final": "https://dreamgruppen.dk/nyheder/2026/marts/oeget-arealkrav-i-svineproduktionen"
       },
       {
-        "source": "Arbejdstilsynet",
-        "url": "https://at.dk/nyheder/2026/08/saadan-skaber-i-et-godt-arbejdsliv-for-lgbtplus-personer/",
+        "source": "Danmarks Domstole/Domstolsstyrelsen",
+        "url": "https://www.domstol.dk/aktuelt/2026/11/foeljeton-del-1-naar-sagerne-pakkes-anderledes/",
+        "result": "inconclusive",
+        "code": 403,
+        "final": "https://www.domstol.dk/aktuelt/2026/11/foeljeton-del-1-naar-sagerne-pakkes-anderledes/"
+      },
+      {
+        "source": "Danmarks Fængsler",
+        "url": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/danmarks-faengsler-aabner-ny-transportenhed-i-ringsted/",
         "result": "ok",
         "code": 200,
-        "final": "https://at.dk/nyheder/2026/08/saadan-skaber-i-et-godt-arbejdsliv-for-lgbtplus-personer/"
+        "final": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/danmarks-faengsler-aabner-ny-transportenhed-i-ringsted/"
       },
       {
-        "source": "Banedanmark",
-        "url": "https://www.bane.dk/da/Presse/Pressemeddelelser/Nu-elektrificeres-banen-igennem-Aarhus",
-        "result": "redirect",
-        "code": 200,
-        "final": "https://www.bane.dk/Presse/Pressemeddelelser/Nu-elektrificeres-banen-igennem-Aarhus"
-      },
-      {
-        "source": "Beredskabsstyrelsen",
-        "url": "https://www.brs.dk/da/nyheder/2026/sankthansaften-2026/",
+        "source": "Danmarks Nationalbank",
+        "url": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/nationalbanken-har-nu-adgang-til-eurosystemets-repofacilitet-for-centralbanker-01-10-2026",
         "result": "ok",
         "code": 200,
-        "final": "https://www.brs.dk/da/nyheder/2026/sankthansaften-2026/"
+        "final": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/nationalbanken-har-nu-adgang-til-eurosystemets-repofacilitet-for-centralbanker-01-10-2026"
       },
       {
-        "source": "Bygningsstyrelsen",
-        "url": "https://bygst.dk/nyheder/2026/marts/rammeaftale-om-bygherreraadgivning-2026-er-tildelt/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://bygst.dk/nyheder/2026/marts/rammeaftale-om-bygherreraadgivning-2026-er-tildelt/"
+        "source": "Danmarks Statistik",
+        "url": "https://www.dst.dk/nyt/52649",
+        "result": "inconclusive"
       }
     ]
   }
