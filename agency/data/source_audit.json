@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-29T09:56:35.554301+00:00",
+    "checked_at": "2026-12-30T09:47:44.027734+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1431,7 +1431,7 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1439,7 +1439,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1497,7 +1497,7 @@
           "https://dreamgruppen.dk/nyheder/2025/december/opdateret-version-af-makro-2025-december"
         ],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1505,7 +1505,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1571,7 +1571,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1638,7 +1638,8 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "En senere listeside kunne ikke hentes; den aktuelle forside blev hentet, og arkivet blev bevaret."
+          "En senere listeside kunne ikke hentes; den aktuelle forside blev hentet, og arkivet blev bevaret.",
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1701,7 +1702,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1715,7 +1716,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1731,7 +1732,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1751,7 +1752,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1777,7 +1778,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1850,14 +1851,16 @@
         "source": "Ankestyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+        ]
       },
       {
         "source": "Social- og Boligstyrelsen",
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1871,7 +1874,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1889,58 +1892,60 @@
     ],
     "links": [
       {
-        "source": "CPR",
-        "url": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/aug/orienteringsbrev-2026-2-til-landets-kommuner",
+        "source": "Dansk Dekommissionering",
+        "url": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/aug/orienteringsbrev-2026-2-til-landets-kommuner"
+        "final": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/"
       },
       {
-        "source": "Civilstyrelsen",
-        "url": "https://www.civilstyrelsen.dk/nyheder/2026/jun/hvidvasksekretariatet-saetter-fokus-paa-indsamlinger-som-middel-til-hvidvask-i-deres-nye-kvartalsrapport",
+        "source": "Dansk Sprognævn",
+        "url": "https://dsn.dk/nyheder-og-arrangementer/kan-vi-paa-dansk/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.civilstyrelsen.dk/nyheder/2026/jun/hvidvasksekretariatet-saetter-fokus-paa-indsamlinger-som-middel-til-hvidvask-i-deres-nye-kvartalsrapport"
+        "final": "https://dsn.dk/nyheder-og-arrangementer/kan-vi-paa-dansk/"
       },
       {
-        "source": "DMI",
-        "url": "https://www.dmi.dk/nyheder/hent-klimastatus-for-2026",
+        "source": "Datatilsynet",
+        "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/mar/datatilsynet-og-tets-aarsrapport-for-2025",
         "result": "ok",
         "code": 200,
-        "final": "https://www.dmi.dk/nyheder/hent-klimastatus-for-2026"
+        "final": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/mar/datatilsynet-og-tets-aarsrapport-for-2025"
       },
       {
-        "source": "DREAM",
-        "url": "https://dreamgruppen.dk/nyheder/2026/marts/oeget-arealkrav-i-svineproduktionen",
+        "source": "Den Uafhængige Politiklagemyndighed",
+        "url": "https://politiklagemyndigheden.dk/politiklagemyndigheden-undersoeger-sag-hvor-en-person-afgik-ved-doeden-7/",
         "result": "ok",
         "code": 200,
-        "final": "https://dreamgruppen.dk/nyheder/2026/marts/oeget-arealkrav-i-svineproduktionen"
+        "final": "https://politiklagemyndigheden.dk/politiklagemyndigheden-undersoeger-sag-hvor-en-person-afgik-ved-doeden-7/"
       },
       {
-        "source": "Danmarks Domstole/Domstolsstyrelsen",
-        "url": "https://www.domstol.dk/aktuelt/2026/11/foeljeton-del-1-naar-sagerne-pakkes-anderledes/",
-        "result": "inconclusive",
-        "code": 403,
-        "final": "https://www.domstol.dk/aktuelt/2026/11/foeljeton-del-1-naar-sagerne-pakkes-anderledes/"
-      },
-      {
-        "source": "Danmarks Fængsler",
-        "url": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/danmarks-faengsler-aabner-ny-transportenhed-i-ringsted/",
+        "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
+        "url": "https://nfa.dk/nyt/nyheder/2026/december/han-har-forsket-i-stress-i-to-aartier-men-der-er-fortsat-brug-for-mere-viden",
         "result": "ok",
         "code": 200,
-        "final": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/danmarks-faengsler-aabner-ny-transportenhed-i-ringsted/"
+        "final": "https://nfa.dk/nyt/nyheder/2026/december/han-har-forsket-i-stress-i-to-aartier-men-der-er-fortsat-brug-for-mere-viden"
       },
       {
-        "source": "Danmarks Nationalbank",
-        "url": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/nationalbanken-har-nu-adgang-til-eurosystemets-repofacilitet-for-centralbanker-01-10-2026",
+        "source": "Digital Sundhed Danmark",
+        "url": "https://digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/naesten-9-ud-af-10-faar-kommunal-sygepleje-efter-hoftebrud/",
+        "result": "redirect",
+        "code": 200,
+        "final": "https://www.digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/naesten-9-ud-af-10-faar-kommunal-sygepleje-efter-hoftebrud/"
+      },
+      {
+        "source": "Digitaliseringsstyrelsen",
+        "url": "https://digst.dk/nyheder/nyhedsarkiv/2026/oktober/kontrakt-om-udvikling-af-digital-assistent-paa-plads/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/nationalbanken-har-nu-adgang-til-eurosystemets-repofacilitet-for-centralbanker-01-10-2026"
+        "final": "https://digst.dk/nyheder/nyhedsarkiv/2026/oktober/kontrakt-om-udvikling-af-digital-assistent-paa-plads/"
       },
       {
-        "source": "Danmarks Statistik",
-        "url": "https://www.dst.dk/nyt/52649",
-        "result": "inconclusive"
+        "source": "Energistyrelsen",
+        "url": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus",
+        "result": "ok",
+        "code": 200,
+        "final": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus"
       }
     ]
   }
