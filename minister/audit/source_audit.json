@@ -461,7 +461,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-29T09:51:07.399951+00:00",
+    "checked_at": "2026-12-30T09:41:39.853109+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
@@ -476,7 +476,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -496,7 +496,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -507,7 +507,7 @@
           "https://fudm.dk/aktuelt/nyheder/2021/oktober/uddannelses-og-forskningsmoedet-2022-afholdes-den-7-8-april-2022/"
         ],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -526,14 +526,16 @@
         "source": "Udlændinge- og Integrationsministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+        ]
       },
       {
         "source": "Undervisningsministeriet",
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -547,14 +549,16 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
         "source": "Ministeriet for Natur og Dyrevelfærd",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
+        ]
       },
       {
         "source": "Kulturministeriet",
@@ -567,7 +571,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -575,7 +579,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -587,60 +591,60 @@
     ],
     "links": [
       {
-        "source": "Forsvarsministeriet",
-        "url": "https://www.fmn.dk/da/nyheder/2026/danmark-indkober-yderligere-ballistisk-missilforsvar-og-indleder-samarbejde-med-frankrig-om-mulig-produktion-af-missiler-i-danmark/",
+        "source": "Skatte- og Vækstministeriet",
+        "url": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/seniorer-faar-nu-stor-skattelettelse-det-skal-vaere-mere-attraktivt-for-seniorer-at-blive-paa-arbejdsmarkedet",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fmn.dk/da/nyheder/2026/danmark-indkober-yderligere-ballistisk-missilforsvar-og-indleder-samarbejde-med-frankrig-om-mulig-produktion-af-missiler-i-danmark/"
+        "final": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/seniorer-faar-nu-stor-skattelettelse-det-skal-vaere-mere-attraktivt-for-seniorer-at-blive-paa-arbejdsmarkedet"
       },
       {
-        "source": "Justitsministeriet",
-        "url": "https://www.justitsministeriet.dk/pressemeddelelse/straffelovraadet-skal-se-paa-reglerne-for-paavirkningsvirksomhed-sabotage-og-behandling-af-klassificerede-oplysninger-i-straffesager/",
+        "source": "Socialministeriet",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15122215/socialminister-ny-hjemlosetaelling-er-nedslaende?lang=da&publisherId=13560921",
         "result": "ok",
         "code": 200,
-        "final": "https://www.justitsministeriet.dk/pressemeddelelse/straffelovraadet-skal-se-paa-reglerne-for-paavirkningsvirksomhed-sabotage-og-behandling-af-klassificerede-oplysninger-i-straffesager/"
+        "final": "https://via.ritzau.dk/pressemeddelelse/15122215/socialminister-ny-hjemlosetaelling-er-nedslaende?lang=da&publisherId=13560921"
       },
       {
-        "source": "Klima-, Energi- og Forsyningsministeriet",
-        "url": "https://www.kefm.dk/aktuelt/nyheder/2026/feb/danmark-fastholder-en-hoej-elforsyningssikkerhed-baade-nu-og-om-10-aar",
+        "source": "Statsministeriet",
+        "url": "https://stm.dk/presse/pressemeddelelser/2026/europas-sikkerhed-er-oeverst-paa-dagsordenen-til-topmoede-i-dublin/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.kefm.dk/aktuelt/nyheder/2026/feb/danmark-fastholder-en-hoej-elforsyningssikkerhed-baade-nu-og-om-10-aar"
+        "final": "https://stm.dk/presse/pressemeddelelser/2026/europas-sikkerhed-er-oeverst-paa-dagsordenen-til-topmoede-i-dublin/"
       },
       {
-        "source": "Kulturministeriet",
-        "url": "https://kum.dk/aktuelt/nyheder/ny-national-beredskabsvejledning-for-kulturarv-paa-vej",
+        "source": "Sundheds- og Kirkeministeriet",
+        "url": "https://www.skim.dk/nyheder/2026/januar/30-ekstra-hoveduddannelsesforloeb-skal-sikre-flere-speciallaeger",
         "result": "ok",
         "code": 200,
-        "final": "https://kum.dk/aktuelt/nyheder/ny-national-beredskabsvejledning-for-kulturarv-paa-vej"
+        "final": "https://www.skim.dk/nyheder/2026/januar/30-ekstra-hoveduddannelsesforloeb-skal-sikre-flere-speciallaeger"
       },
       {
-        "source": "Miljøministeriet",
-        "url": "https://mim.dk/nyheder/pressemeddelelser/2026/februar/nyt-lovforslag-skal-skaere-op-til-30-procent-af-gebyr-paa-glasemballage",
+        "source": "Udenrigsministeriet",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15109142/danmark-styrker-den-humanitaere-indsats-i-sudan-med-100-millioner-kroner?lang=da&publisherId=2012662",
         "result": "ok",
         "code": 200,
-        "final": "https://mim.dk/nyheder/pressemeddelelser/2026/februar/nyt-lovforslag-skal-skaere-op-til-30-procent-af-gebyr-paa-glasemballage"
+        "final": "https://via.ritzau.dk/pressemeddelelse/15109142/danmark-styrker-den-humanitaere-indsats-i-sudan-med-100-millioner-kroner?lang=da&publisherId=2012662"
       },
       {
-        "source": "Ministeriet for Natur og Dyrevelfærd",
-        "url": "https://www.mndv.dk/nyheder/2026/jul/regeringen-styrker-den-faelles-indsats-mod-egeprocessionsspinderen",
+        "source": "Udlændinge- og Integrationsministeriet",
+        "url": "https://uim.dk/nyhedsarkiv/2026/september/berostillelse-af-visse-sager-som-foelge-af-fejl-i-kriminalregisteret/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.mndv.dk/nyheder/2026/jul/regeringen-styrker-den-faelles-indsats-mod-egeprocessionsspinderen"
+        "final": "https://uim.dk/nyhedsarkiv/2026/september/berostillelse-af-visse-sager-som-foelge-af-fejl-i-kriminalregisteret/"
       },
       {
-        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
-        "url": "https://mssb.dk/nyheder/nyhedsarkiv/2026/november/minister-for-samfundssikkerhed-og-beredskab-vi-skal-laere-af-ukraines-dyrt-koebte-erfaringer/",
+        "source": "Undervisningsministeriet",
+        "url": "https://uvm.dk/aktuelt/nyheder/2026/september/260908-undervisningsministeren-afsaetter-midler-til-oekonomisk-noedlidende-institution/",
         "result": "ok",
         "code": 200,
-        "final": "https://mssb.dk/nyheder/nyhedsarkiv/2026/november/minister-for-samfundssikkerhed-og-beredskab-vi-skal-laere-af-ukraines-dyrt-koebte-erfaringer/"
+        "final": "https://uvm.dk/aktuelt/nyheder/2026/september/260908-undervisningsministeren-afsaetter-midler-til-oekonomisk-noedlidende-institution/"
       },
       {
-        "source": "Regeringen.dk",
-        "url": "https://regeringen.dk/aktuelt/nyheder/2026/aendringer-i-regeringen-1/",
+        "source": "Økonomi- og Indenrigsministeriet",
+        "url": "https://www.oim.dk/nyheder/2026/mar/-foreloebigt-vaelgertal-saa-mange-kan-stemme-til-folketingsvalget",
         "result": "ok",
         "code": 200,
-        "final": "https://regeringen.dk/aktuelt/nyheder/2026/aendringer-i-regeringen-1/"
+        "final": "https://www.oim.dk/nyheder/2026/mar/-foreloebigt-vaelgertal-saa-mange-kan-stemme-til-folketingsvalget"
       }
     ]
   }
