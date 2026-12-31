@@ -461,7 +461,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-30T09:41:39.853109+00:00",
+    "checked_at": "2026-12-31T09:42:37.893184+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
@@ -476,7 +476,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -495,9 +495,7 @@
         "source": "Justitsministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
-        ]
+        "checks": []
       },
       {
         "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
@@ -507,7 +505,7 @@
           "https://fudm.dk/aktuelt/nyheder/2021/oktober/uddannelses-og-forskningsmoedet-2022-afholdes-den-7-8-april-2022/"
         ],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -527,7 +525,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -535,21 +533,23 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
         "source": "Beskæftigelses- og Ligestillingsministeriet",
         "sampled": 10,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Sundheds- og Kirkeministeriet",
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -557,7 +557,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -571,7 +571,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -579,7 +579,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -591,60 +591,60 @@
     ],
     "links": [
       {
-        "source": "Skatte- og Vækstministeriet",
-        "url": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/seniorer-faar-nu-stor-skattelettelse-det-skal-vaere-mere-attraktivt-for-seniorer-at-blive-paa-arbejdsmarkedet",
+        "source": "Beskæftigelses- og Ligestillingsministeriet",
+        "url": "https://bm.dk/nyheder/nyheder/2026/12/loenmodtagerbeskaeftigelsen-i-oktober-2026",
         "result": "ok",
         "code": 200,
-        "final": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/seniorer-faar-nu-stor-skattelettelse-det-skal-vaere-mere-attraktivt-for-seniorer-at-blive-paa-arbejdsmarkedet"
+        "final": "https://bm.dk/nyheder/nyheder/2026/12/loenmodtagerbeskaeftigelsen-i-oktober-2026"
       },
       {
-        "source": "Socialministeriet",
-        "url": "https://via.ritzau.dk/pressemeddelelse/15122215/socialminister-ny-hjemlosetaelling-er-nedslaende?lang=da&publisherId=13560921",
+        "source": "By-, Land- og Transportministeriet",
+        "url": "https://www.bltm.dk/nyheder/2026/energipark-skal-omsaette-groen-stroem-til-lokale-arbejdspladser",
         "result": "ok",
         "code": 200,
-        "final": "https://via.ritzau.dk/pressemeddelelse/15122215/socialminister-ny-hjemlosetaelling-er-nedslaende?lang=da&publisherId=13560921"
+        "final": "https://www.bltm.dk/nyheder/2026/energipark-skal-omsaette-groen-stroem-til-lokale-arbejdspladser"
       },
       {
-        "source": "Statsministeriet",
-        "url": "https://stm.dk/presse/pressemeddelelser/2026/europas-sikkerhed-er-oeverst-paa-dagsordenen-til-topmoede-i-dublin/",
+        "source": "Børne-, Ældre- og Boligministeriet",
+        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2026/dec/anbefalinger-skal-styrke-og-videreudvikle-brugertilfredshedsundersoegelserne-paa-aeldreomraadet",
         "result": "ok",
         "code": 200,
-        "final": "https://stm.dk/presse/pressemeddelelser/2026/europas-sikkerhed-er-oeverst-paa-dagsordenen-til-topmoede-i-dublin/"
+        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2026/dec/anbefalinger-skal-styrke-og-videreudvikle-brugertilfredshedsundersoegelserne-paa-aeldreomraadet"
       },
       {
-        "source": "Sundheds- og Kirkeministeriet",
-        "url": "https://www.skim.dk/nyheder/2026/januar/30-ekstra-hoveduddannelsesforloeb-skal-sikre-flere-speciallaeger",
+        "source": "Erhvervsministeriet",
+        "url": "https://www.em.dk/aktuelt/nyheder/2026/dec/news-page-4",
         "result": "ok",
         "code": 200,
-        "final": "https://www.skim.dk/nyheder/2026/januar/30-ekstra-hoveduddannelsesforloeb-skal-sikre-flere-speciallaeger"
+        "final": "https://www.em.dk/aktuelt/nyheder/2026/dec/news-page-4"
       },
       {
-        "source": "Udenrigsministeriet",
-        "url": "https://via.ritzau.dk/pressemeddelelse/15109142/danmark-styrker-den-humanitaere-indsats-i-sudan-med-100-millioner-kroner?lang=da&publisherId=2012662",
+        "source": "Finansministeriet",
+        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/",
         "result": "ok",
         "code": 200,
-        "final": "https://via.ritzau.dk/pressemeddelelse/15109142/danmark-styrker-den-humanitaere-indsats-i-sudan-med-100-millioner-kroner?lang=da&publisherId=2012662"
+        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/"
       },
       {
-        "source": "Udlændinge- og Integrationsministeriet",
-        "url": "https://uim.dk/nyhedsarkiv/2026/september/berostillelse-af-visse-sager-som-foelge-af-fejl-i-kriminalregisteret/",
+        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
+        "url": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/",
         "result": "ok",
         "code": 200,
-        "final": "https://uim.dk/nyhedsarkiv/2026/september/berostillelse-af-visse-sager-som-foelge-af-fejl-i-kriminalregisteret/"
+        "final": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/"
       },
       {
-        "source": "Undervisningsministeriet",
-        "url": "https://uvm.dk/aktuelt/nyheder/2026/september/260908-undervisningsministeren-afsaetter-midler-til-oekonomisk-noedlidende-institution/",
+        "source": "Forsvarsministeriet",
+        "url": "https://www.fmn.dk/da/nyheder/2026/der-oprettes-i-samarbejde-med-naalakkersuisut-en-ny-rangers-enhed-i-gronland/",
         "result": "ok",
         "code": 200,
-        "final": "https://uvm.dk/aktuelt/nyheder/2026/september/260908-undervisningsministeren-afsaetter-midler-til-oekonomisk-noedlidende-institution/"
+        "final": "https://www.fmn.dk/da/nyheder/2026/der-oprettes-i-samarbejde-med-naalakkersuisut-en-ny-rangers-enhed-i-gronland/"
       },
       {
-        "source": "Økonomi- og Indenrigsministeriet",
-        "url": "https://www.oim.dk/nyheder/2026/mar/-foreloebigt-vaelgertal-saa-mange-kan-stemme-til-folketingsvalget",
+        "source": "Justitsministeriet",
+        "url": "https://www.justitsministeriet.dk/pressemeddelelse/den-stoerste-samlede-strafskaerpelse-for-personfarlig-kriminalitet-i-nyere-tid-bliver-fuldfoert-ved-aarsskiftet/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.oim.dk/nyheder/2026/mar/-foreloebigt-vaelgertal-saa-mange-kan-stemme-til-folketingsvalget"
+        "final": "https://www.justitsministeriet.dk/pressemeddelelse/den-stoerste-samlede-strafskaerpelse-for-personfarlig-kriminalitet-i-nyere-tid-bliver-fuldfoert-ved-aarsskiftet/"
       }
     ]
   }
