@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-31T21:13:08.764370+00:00",
+  "generated_at": "2026-12-31T21:42:25.367161+00:00",
   "threshold": 3,
   "active_alerts": 1,
   "alerts": [
     {
       "source": "Danmarks Statistik",
       "severity": "error",
-      "consecutive_failures": 397,
-      "message": "Kilden har fejlet teknisk i 397 kørsel(er) i træk.",
+      "consecutive_failures": 398,
+      "message": "Kilden har fejlet teknisk i 398 kørsel(er) i træk.",
       "errors": [
-        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7fcc2aa00f80>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f4f836139e0>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
       ]
     }
   ]
