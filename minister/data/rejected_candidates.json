@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T06:39:25.210869+00:00",
+  "generated_at": "2026-12-31T07:09:11.795494+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 854,
+  "total_rejected": 855,
   "summary_by_reason": {
-    "before_archive_start": 854
+    "before_archive_start": 855
   },
   "rejected": [
     {
@@ -689,6 +689,16 @@
       "discovered_by": "HTML",
       "detail": "",
       "detected_date": "2015-07-02T10:00:00+00:00"
+    },
+    {
+      "source": "Justitsministeriet",
+      "title": "Justitsministeren besøger Nørrebro",
+      "url": "https://www.justitsministeriet.dk/pressemeddelelse/justitsministeren-besoeger-noerrebro/",
+      "reason": "before_archive_start",
+      "reason_da": "Publiceringsdato er før 1. januar 2026",
+      "discovered_by": "HTML",
+      "detail": "",
+      "detected_date": "2015-08-10T19:30:30+00:00"
     },
     {
       "source": "Justitsministeriet",
