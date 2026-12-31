@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-30T09:47:44.027734+00:00",
+    "checked_at": "2026-12-31T09:48:49.571721+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1431,7 +1431,7 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 16 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1439,7 +1439,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1474,7 +1474,9 @@
         "source": "Medarbejder- og Kompetencestyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Statens It",
@@ -1497,7 +1499,7 @@
           "https://dreamgruppen.dk/nyheder/2025/december/opdateret-version-af-makro-2025-december"
         ],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 16 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1505,7 +1507,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1518,7 +1520,9 @@
         "source": "Datatilsynet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Danmarks Domstole/Domstolsstyrelsen",
@@ -1571,7 +1575,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1631,7 +1635,9 @@
         "source": "GEUS",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "DMI",
@@ -1639,7 +1645,7 @@
         "not_in_archive": [],
         "checks": [
           "En senere listeside kunne ikke hentes; den aktuelle forside blev hentet, og arkivet blev bevaret.",
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1702,7 +1708,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 16 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1716,7 +1722,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1732,7 +1738,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1752,7 +1758,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 16 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1765,7 +1771,9 @@
         "source": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Forsvarsministeriets Auditørkorps",
@@ -1778,7 +1786,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1810,6 +1818,14 @@
         "sampled": 8,
         "not_in_archive": [],
         "checks": []
+      },
+      {
+        "source": "Naturstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Slots- og Kulturstyrelsen",
@@ -1852,7 +1868,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 12 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1860,7 +1876,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1874,7 +1890,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1892,60 +1908,60 @@
     ],
     "links": [
       {
-        "source": "Dansk Dekommissionering",
-        "url": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/",
+        "source": "Erhvervsstyrelsen",
+        "url": "https://erhvervsstyrelsen.dk/praksisaendring-vedroerende-revisorer-med-forfalden-gaeld-til-det-offentlige",
         "result": "ok",
         "code": 200,
-        "final": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/"
+        "final": "https://erhvervsstyrelsen.dk/praksisaendring-vedroerende-revisorer-med-forfalden-gaeld-til-det-offentlige"
       },
       {
-        "source": "Dansk Sprognævn",
-        "url": "https://dsn.dk/nyheder-og-arrangementer/kan-vi-paa-dansk/",
+        "source": "Familieretshuset",
+        "url": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/",
         "result": "ok",
         "code": 200,
-        "final": "https://dsn.dk/nyheder-og-arrangementer/kan-vi-paa-dansk/"
+        "final": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/"
       },
       {
-        "source": "Datatilsynet",
-        "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/mar/datatilsynet-og-tets-aarsrapport-for-2025",
+        "source": "Finanstilsynet",
+        "url": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/apr/forenklet-ansoegningsproces-for-tilbagekoeb-af-egne-kapitalinstrumenter",
         "result": "ok",
         "code": 200,
-        "final": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/mar/datatilsynet-og-tets-aarsrapport-for-2025"
+        "final": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/apr/forenklet-ansoegningsproces-for-tilbagekoeb-af-egne-kapitalinstrumenter"
       },
       {
-        "source": "Den Uafhængige Politiklagemyndighed",
-        "url": "https://politiklagemyndigheden.dk/politiklagemyndigheden-undersoeger-sag-hvor-en-person-afgik-ved-doeden-7/",
+        "source": "Folketingets Ombudsmand",
+        "url": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/rusmiddelcenter-burde-have-foert-notat-i-karantaenesag",
         "result": "ok",
         "code": 200,
-        "final": "https://politiklagemyndigheden.dk/politiklagemyndigheden-undersoeger-sag-hvor-en-person-afgik-ved-doeden-7/"
+        "final": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/rusmiddelcenter-burde-have-foert-notat-i-karantaenesag"
       },
       {
-        "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
-        "url": "https://nfa.dk/nyt/nyheder/2026/december/han-har-forsket-i-stress-i-to-aartier-men-der-er-fortsat-brug-for-mere-viden",
+        "source": "Forbrugerombudsmanden",
+        "url": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20260203-prodamp-idoemt-boede-paa-400000-kroner-for-ulovlig-reklame-for-elektroniske-cigaretter-og-nikotinposer",
         "result": "ok",
         "code": 200,
-        "final": "https://nfa.dk/nyt/nyheder/2026/december/han-har-forsket-i-stress-i-to-aartier-men-der-er-fortsat-brug-for-mere-viden"
+        "final": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20260203-prodamp-idoemt-boede-paa-400000-kroner-for-ulovlig-reklame-for-elektroniske-cigaretter-og-nikotinposer"
       },
       {
-        "source": "Digital Sundhed Danmark",
-        "url": "https://digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/naesten-9-ud-af-10-faar-kommunal-sygepleje-efter-hoftebrud/",
-        "result": "redirect",
-        "code": 200,
-        "final": "https://www.digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/naesten-9-ud-af-10-faar-kommunal-sygepleje-efter-hoftebrud/"
-      },
-      {
-        "source": "Digitaliseringsstyrelsen",
-        "url": "https://digst.dk/nyheder/nyhedsarkiv/2026/oktober/kontrakt-om-udvikling-af-digital-assistent-paa-plads/",
+        "source": "Forsvaret/Forsvarskommandoen",
+        "url": "https://www.forsvaret.dk/da/nyheder/2026/kampbataljonen-uddanner-sig-i-bekampelse-af-droner/",
         "result": "ok",
         "code": 200,
-        "final": "https://digst.dk/nyheder/nyhedsarkiv/2026/oktober/kontrakt-om-udvikling-af-digital-assistent-paa-plads/"
+        "final": "https://www.forsvaret.dk/da/nyheder/2026/kampbataljonen-uddanner-sig-i-bekampelse-af-droner/"
       },
       {
-        "source": "Energistyrelsen",
-        "url": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus",
+        "source": "Forsvarets Efterretningstjeneste",
+        "url": "https://www.fe-ddis.dk/da/nyheder/2026/myndighederne-har-ikke-afdakket-fremmed-statslig-pavirkningsaktivitet-i-forbindelse-med-folketingsvalget-2026/",
         "result": "ok",
         "code": 200,
-        "final": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus"
+        "final": "https://www.fe-ddis.dk/da/nyheder/2026/myndighederne-har-ikke-afdakket-fremmed-statslig-pavirkningsaktivitet-i-forbindelse-med-folketingsvalget-2026/"
+      },
+      {
+        "source": "Forsvarsministeriets Auditørkorps",
+        "url": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/"
       }
     ]
   }
