@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T07:42:37.712716+00:00",
+  "generated_at": "2027-01-01T08:16:20.729002+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 479,
+  "total_rejected": 480,
   "summary_by_reason": {
     "before_archive_start": 458,
     "future_publication_date": 1,
     "missing_safe_publication_date": 7,
-    "source_filter_mismatch": 13
+    "source_filter_mismatch": 14
   },
   "rejected": [
     {
@@ -4563,8 +4563,8 @@
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "Nye tal bekræfter mangel på lærepladser for bestemte praktikanter inden for det grønne område",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Laerepladser-for-praktikanter",
+      "title": "Au pair: Nye satser pr. 1. januar 2027 for lommepenge og beløb til finansiering af danskundervisning",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Au-pair-nye-satser-2027",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "Ny i Danmark API",
@@ -4590,8 +4590,8 @@
     },
     {
       "source": "Udlændingestyrelsen",
-      "title": "Nye tal bekræfter mangel på lærepladser for bestemte praktikanter inden for det grønne område",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Laerepladser-for-praktikanter",
+      "title": "Au pair: Nye satser pr. 1. januar 2027 for lommepenge og beløb til finansiering af danskundervisning",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Au-pair-nye-satser-2027",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "Ny i Danmark API",
@@ -4725,6 +4725,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "Nye tal bekræfter mangel på lærepladser for bestemte praktikanter inden for det grønne område",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Laerepladser-for-praktikanter",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2027-01-01T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
