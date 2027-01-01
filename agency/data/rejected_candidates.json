@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-01T07:13:03.804234+00:00",
+  "generated_at": "2027-01-01T07:42:37.712716+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 477,
+  "total_rejected": 479,
   "summary_by_reason": {
     "before_archive_start": 458,
     "future_publication_date": 1,
-    "missing_safe_publication_date": 5,
+    "missing_safe_publication_date": 7,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -4571,6 +4571,15 @@
       "detail": ""
     },
     {
+      "source": "Styrelsen for International Rekruttering og Integration",
+      "title": "SIRI offentliggør en opdateret lønstatistik, som gælder for positivlisten for faglærte fra 14. januar 2027",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Positive-list-for-skilled-work",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
+      "detail": ""
+    },
+    {
       "source": "Tilsynet med Efterretningstjenesterne",
       "title": "Job hos TET",
       "url": "https://tet.dk/job/",
@@ -4583,6 +4592,15 @@
       "source": "Udlændingestyrelsen",
       "title": "Nye tal bekræfter mangel på lærepladser for bestemte praktikanter inden for det grønne område",
       "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Laerepladser-for-praktikanter",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
+      "detail": ""
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "SIRI offentliggør en opdateret lønstatistik, som gælder for positivlisten for faglærte fra 14. januar 2027",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Positive-list-for-skilled-work",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "Ny i Danmark API",
