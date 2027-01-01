@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T03:42:35.456591+00:00",
+  "generated_at": "2027-01-01T04:12:26.495362+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 477,
+  "total_rejected": 476,
   "summary_by_reason": {
     "before_archive_start": 458,
     "future_publication_date": 1,
-    "missing_safe_publication_date": 5,
-    "source_filter_mismatch": 13
+    "missing_safe_publication_date": 3,
+    "source_filter_mismatch": 14
   },
   "rejected": [
     {
@@ -4562,30 +4562,12 @@
       "detail": ""
     },
     {
-      "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "Gebyr for ansøgninger om opholdstilladelse i Grønland er trådt i kraft",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nyhed-3---Gronland",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
-      "detail": ""
-    },
-    {
       "source": "Tilsynet med Efterretningstjenesterne",
       "title": "Job hos TET",
       "url": "https://tet.dk/job/",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
-      "detail": ""
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Gebyr for ansøgninger om opholdstilladelse i Grønland er trådt i kraft",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nyhed-3---Gronland",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
       "detail": ""
     },
     {
@@ -4607,6 +4589,16 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-10-29T00:00:00+00:00"
+    },
+    {
+      "source": "Styrelsen for International Rekruttering og Integration",
+      "title": "Gebyr for ansøgninger om opholdstilladelse i Grønland er trådt i kraft",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nyhed-3---Gronland",
+      "reason": "source_filter_mismatch",
+      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
+      "discovered_by": "Ny i Danmark API",
+      "detail": "",
+      "detected_date": "2027-01-01T00:00:00+00:00"
     },
     {
       "source": "Styrelsen for International Rekruttering og Integration",
