@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-01T08:42:20.474708+00:00",
+  "generated_at": "2027-01-01T09:12:48.622456+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 478,
+  "total_rejected": 476,
   "summary_by_reason": {
     "before_archive_start": 458,
     "future_publication_date": 1,
-    "missing_safe_publication_date": 5,
+    "missing_safe_publication_date": 3,
     "source_filter_mismatch": 14
   },
   "rejected": [
@@ -4562,30 +4562,12 @@
       "detail": ""
     },
     {
-      "source": "Styrelsen for International Rekruttering og Integration",
-      "title": "Au pair: Nye satser pr. 1. januar 2027 for lommepenge og beløb til finansiering af danskundervisning",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Au-pair-nye-satser-2027",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
-      "detail": ""
-    },
-    {
       "source": "Tilsynet med Efterretningstjenesterne",
       "title": "Job hos TET",
       "url": "https://tet.dk/job/",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
-      "detail": ""
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Au pair: Nye satser pr. 1. januar 2027 for lommepenge og beløb til finansiering af danskundervisning",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Au-pair-nye-satser-2027",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "Ny i Danmark API",
       "detail": ""
     },
     {
@@ -4710,8 +4692,8 @@
     },
     {
       "source": "Udlændingestyrelsen",
-      "title": "SIRI offentliggør en opdateret lønstatistik, som gælder for positivlisten for faglærte fra 14. januar 2027",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Positive-list-for-skilled-work",
+      "title": "Au pair: Nye satser pr. 1. januar 2027 for lommepenge og beløb til finansiering af danskundervisning",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Au-pair-nye-satser-2027",
       "reason": "source_filter_mismatch",
       "reason_da": "Artiklen tilhører ikke den valgte myndighed",
       "discovered_by": "Ny i Danmark API",
