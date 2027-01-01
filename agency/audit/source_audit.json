@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-01T21:59:34.293707+00:00",
+  "generated_at": "2027-01-01T11:38:27.404651+00:00",
   "full_audit": true,
-  "source_count": 79,
-  "technical_ok": 79,
+  "source_count": 83,
+  "technical_ok": 81,
   "sources": [
     {
       "source": "Erhvervsstyrelsen",
@@ -13,7 +13,7 @@
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "Verificeret ERST-arkiv",
         "Via Ritzau API",
@@ -21,7 +21,9 @@
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Sikkerhedsgrænsen på 6 listesider blev nået; kontrollér kilden ved meget store arkiver."
+      ]
     },
     {
       "source": "Konkurrence- og Forbrugerstyrelsen",
@@ -54,7 +56,7 @@
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "Officielt Umbraco-søge-API"
       ],
@@ -234,7 +236,7 @@
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "VIVE nyheds-API"
       ],
@@ -246,6 +248,7 @@
       "source": "Anklagemyndigheden",
       "home_url": "https://anklagemyndigheden.dk/",
       "active_start_urls": [
+        "https://anklagemyndigheden.dk/nyheder/?type=post&from=2027-01-01",
         "https://anklagemyndigheden.dk/nyheder/?type=post&from=2026-01-01"
       ],
       "historical_start_urls": [],
@@ -263,19 +266,22 @@
       "source": "Datatilsynet",
       "home_url": "https://www.datatilsynet.dk/",
       "active_start_urls": [
+        "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2027",
         "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026"
       ],
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "GoBasic API",
         "HTML"
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2027: 404 Client Error: Not Found for url: https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2027"
+      ]
     },
     {
       "source": "Danmarks Domstole/Domstolsstyrelsen",
@@ -407,37 +413,43 @@
       "source": "Folketingets Ombudsmand",
       "home_url": "https://www.ombudsmanden.dk/",
       "active_start_urls": [
+        "https://www.ombudsmanden.dk/find-viden/nyheder/2027",
         "https://www.ombudsmanden.dk/find-viden/nyheder/2026"
       ],
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "GoBasic API",
         "HTML"
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://www.ombudsmanden.dk/find-viden/nyheder/2027: 404 Client Error: Not Found for url: https://www.ombudsmanden.dk/find-viden/nyheder/2027"
+      ]
     },
     {
       "source": "Rigsrevisionen",
       "home_url": "https://www.rigsrevisionen.dk/",
       "active_start_urls": [
+        "https://www.rigsrevisionen.dk/nyheder/2027",
         "https://www.rigsrevisionen.dk/nyheder/2026"
       ],
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "GoBasic API",
         "HTML"
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://www.rigsrevisionen.dk/nyheder/2027: 404 Client Error: Not Found for url: https://www.rigsrevisionen.dk/nyheder/2027"
+      ]
     },
     {
       "source": "Uddannelses- og Forskningsstyrelsen",
@@ -482,15 +494,13 @@
       ],
       "historical_start_urls": [],
       "rss_urls": [],
-      "technical_ok": true,
-      "self_test": "warn",
-      "methods": [
-        "HTML"
-      ],
+      "technical_ok": false,
+      "self_test": "fail",
+      "methods": [],
       "redirects": [],
       "unexpected_redirects": [],
       "errors": [
-        "Sikkerhedsgrænsen på 40 listesider blev nået; kontrollér kilden ved meget store arkiver."
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7fa115718d10>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
       ]
     },
     {
@@ -614,13 +624,15 @@
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "HTML"
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Sikkerhedsgrænsen på 12 listesider blev nået; kontrollér kilden ved meget store arkiver."
+      ]
     },
     {
       "source": "Banedanmark",
@@ -638,7 +650,10 @@
         "Via Ritzau API",
         "HTML"
       ],
-      "redirects": [],
+      "redirects": [
+        "https://www.bane.dk/da/Presse/Pressemeddelelser -> https://www.bane.dk/Presse/Pressemeddelelser",
+        "https://www.bane.dk/da/Presse/Pressemeddelelser?take=100 -> https://www.bane.dk/Presse/Pressemeddelelser?take=100"
+      ],
       "unexpected_redirects": [],
       "errors": []
     },
@@ -1158,12 +1173,9 @@
       ],
       "historical_start_urls": [],
       "rss_urls": [],
-      "technical_ok": true,
-      "self_test": "pass",
-      "methods": [
-        "GoBasic API",
-        "HTML"
-      ],
+      "technical_ok": false,
+      "self_test": "retired",
+      "methods": [],
       "redirects": [],
       "unexpected_redirects": [],
       "errors": []
@@ -1232,7 +1244,8 @@
       "technical_ok": true,
       "self_test": "pass",
       "methods": [
-        "Officielt MST-nyheds-API"
+        "Officielt MST-nyheds-API",
+        "Sitemap"
       ],
       "redirects": [],
       "unexpected_redirects": [],
@@ -1410,7 +1423,76 @@
       "technical_ok": true,
       "self_test": "pass",
       "methods": [
-        "Officielt MST-nyheds-API"
+        "Officielt MST-nyheds-API",
+        "Sitemap"
+      ],
+      "redirects": [],
+      "unexpected_redirects": [],
+      "errors": []
+    },
+    {
+      "source": "National enhed for Særlig Kriminalitet (NSK)",
+      "home_url": "https://politi.dk/nsk",
+      "active_start_urls": [
+        "https://politi.dk/nyhedsliste?district=National-enhed-for-Saerlig-Kriminalitet"
+      ],
+      "historical_start_urls": [],
+      "rss_urls": [],
+      "technical_ok": true,
+      "self_test": "pass",
+      "methods": [
+        "Politiets nyheds-API"
+      ],
+      "redirects": [],
+      "unexpected_redirects": [],
+      "errors": []
+    },
+    {
+      "source": "Digital Sundhed Danmark",
+      "home_url": "https://digitalsundheddanmark.dk/",
+      "active_start_urls": [
+        "https://digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/"
+      ],
+      "historical_start_urls": [],
+      "rss_urls": [],
+      "technical_ok": true,
+      "self_test": "pass",
+      "methods": [
+        "Nyheds-API"
+      ],
+      "redirects": [],
+      "unexpected_redirects": [],
+      "errors": []
+    },
+    {
+      "source": "Danmarks Nationalbank",
+      "home_url": "https://www.nationalbanken.dk/",
+      "active_start_urls": [
+        "https://www.nationalbanken.dk/da/viden-og-nyheder/presse"
+      ],
+      "historical_start_urls": [],
+      "rss_urls": [],
+      "technical_ok": true,
+      "self_test": "pass",
+      "methods": [
+        "HTML"
+      ],
+      "redirects": [],
+      "unexpected_redirects": [],
+      "errors": []
+    },
+    {
+      "source": "Institut for Menneskerettigheder",
+      "home_url": "https://menneskeret.dk/",
+      "active_start_urls": [
+        "https://menneskeret.dk/nyheder"
+      ],
+      "historical_start_urls": [],
+      "rss_urls": [],
+      "technical_ok": true,
+      "self_test": "pass",
+      "methods": [
+        "HTML"
       ],
       "redirects": [],
       "unexpected_redirects": [],
@@ -1418,13 +1500,15 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2027-01-01T10:07:04.459261+00:00",
+    "checked_at": "2027-01-01T11:38:25.097531+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
+        ]
       },
       {
         "source": "Konkurrence- og Forbrugerstyrelsen",
@@ -1667,8 +1751,8 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "En senere listeside kunne ikke hentes; den aktuelle forside blev hentet, og arkivet blev bevaret.",
-          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage.",
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
         ]
       },
       {
@@ -1892,7 +1976,9 @@
         "source": "Dansk Dekommissionering",
         "sampled": 12,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
+        ]
       },
       {
         "source": "Ankestyrelsen",
@@ -1939,60 +2025,576 @@
     ],
     "links": [
       {
-        "source": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
-        "url": "https://www.fmi.dk/da/nyheder/2026/nyt-missilvildledningssystem-fremvist/",
+        "source": "Ankestyrelsen",
+        "url": "https://www.ast.dk/nyhedsarkiv/2026/dec/ministeriel-udtalelse-foerer-til-justering-af-praksis-paa-kommuners-salg-af-overskudskapacitet",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fmi.dk/da/nyheder/2026/nyt-missilvildledningssystem-fremvist/"
+        "final": "https://www.ast.dk/nyhedsarkiv/2026/dec/ministeriel-udtalelse-foerer-til-justering-af-praksis-paa-kommuners-salg-af-overskudskapacitet"
+      },
+      {
+        "source": "Anklagemyndigheden",
+        "url": "https://anklagemyndigheden.dk/mand-tiltalt-for-forsoeg-paa-terrorisme/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://anklagemyndigheden.dk/mand-tiltalt-for-forsoeg-paa-terrorisme/"
+      },
+      {
+        "source": "Arbejdstilsynet",
+        "url": "https://at.dk/nyheder/2026/12/arbejdsmiljoeforskningsfonden-uddeler-midler-til-7-ansoegninger/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://at.dk/nyheder/2026/12/arbejdsmiljoeforskningsfonden-uddeler-midler-til-7-ansoegninger/"
+      },
+      {
+        "source": "Banedanmark",
+        "url": "https://www.bane.dk/da/Presse/Pressemeddelelser/Nu-elektrificeres-banen-igennem-Aarhus",
+        "result": "redirect",
+        "code": 200,
+        "final": "https://www.bane.dk/Presse/Pressemeddelelser/Nu-elektrificeres-banen-igennem-Aarhus"
+      },
+      {
+        "source": "Beredskabsstyrelsen",
+        "url": "https://www.brs.dk/da/nyheder/2026/brandfolk-gar-travlt-dogn-i-mode-sadan-kan-du-hjalpe-til-et-roligere-nytar/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.brs.dk/da/nyheder/2026/brandfolk-gar-travlt-dogn-i-mode-sadan-kan-du-hjalpe-til-et-roligere-nytar/"
+      },
+      {
+        "source": "Bygningsstyrelsen",
+        "url": "https://bygst.dk/nyheder/2026/december/bygst-nyheder/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://bygst.dk/nyheder/2026/december/bygst-nyheder/"
+      },
+      {
+        "source": "CPR",
+        "url": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/dec/cprs-aabningstider-i-julen-2026",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2026/dec/cprs-aabningstider-i-julen-2026"
+      },
+      {
+        "source": "Civilstyrelsen",
+        "url": "https://www.civilstyrelsen.dk/nyheder/2026/dec/civilstyrelsen-praeciserer-praksis-for-uddeling-til-foreninger-naar-en-fond-oploeses",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.civilstyrelsen.dk/nyheder/2026/dec/civilstyrelsen-praeciserer-praksis-for-uddeling-til-foreninger-naar-en-fond-oploeses"
+      },
+      {
+        "source": "DMI",
+        "url": "https://www.dmi.dk/nyheder/2026/aarets-korteste-dag-er-laengst-i-gedser",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.dmi.dk/nyheder/2026/aarets-korteste-dag-er-laengst-i-gedser"
+      },
+      {
+        "source": "DREAM",
+        "url": "https://dreamgruppen.dk/nyheder/2026/december/landbrugsfremskrivning-2027-er-udarbejdet-fuldt-ud-i-groenreform",
+        "result": "ok",
+        "code": 200,
+        "final": "https://dreamgruppen.dk/nyheder/2026/december/landbrugsfremskrivning-2027-er-udarbejdet-fuldt-ud-i-groenreform"
+      },
+      {
+        "source": "Danmarks Domstole/Domstolsstyrelsen",
+        "url": "https://www.domstol.dk/aktuelt/2026/12/nye-sagkyndige-til-den-forenklede-proces-pr-1-januar-2027/",
+        "result": "inconclusive",
+        "code": 403,
+        "final": "https://www.domstol.dk/aktuelt/2026/12/nye-sagkyndige-til-den-forenklede-proces-pr-1-januar-2027/"
+      },
+      {
+        "source": "Danmarks Fængsler",
+        "url": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/digital-adgang-styrker-loesladtes-vej-mod-et-kriminalitetsfrit-liv/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://xn--danmarksfngsler-5lb.dk/om-os/nyt-og-presse/nyheder/digital-adgang-styrker-loesladtes-vej-mod-et-kriminalitetsfrit-liv/"
+      },
+      {
+        "source": "Danmarks Nationalbank",
+        "url": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/renteforhoejelse-17-12-2026",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.nationalbanken.dk/da/viden-og-nyheder/presse/arkiv/2026/renteforhoejelse-17-12-2026"
+      },
+      {
+        "source": "Danmarks Statistik",
+        "url": "https://www.dst.dk/nyt/53387",
+        "result": "inconclusive"
+      },
+      {
+        "source": "Dansk Dekommissionering",
+        "url": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://dekom.dk/2026/12/11/lager-til-radioaktivt-affald-er-blevet-udvidet/"
+      },
+      {
+        "source": "Dansk Sprognævn",
+        "url": "https://dsn.dk/nyheder-og-arrangementer/pressemeddelelse-dansk-klart-og-godt/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://dsn.dk/nyheder-og-arrangementer/pressemeddelelse-dansk-klart-og-godt/"
+      },
+      {
+        "source": "Datatilsynet",
+        "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/dec/ai-maa-ikke-blive-en-sort-boks",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/dec/ai-maa-ikke-blive-en-sort-boks"
+      },
+      {
+        "source": "Den Uafhængige Politiklagemyndighed",
+        "url": "https://politiklagemyndigheden.dk/loebende-offentliggoerelse-af-referater-af-politiklagemyndighedens-sager/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://politiklagemyndigheden.dk/loebende-offentliggoerelse-af-referater-af-politiklagemyndighedens-sager/"
+      },
+      {
+        "source": "Det Nationale Forskningscenter for Arbejdsmiljø",
+        "url": "https://nfa.dk/nyt/nyheder/2026/december/han-har-forsket-i-stress-i-to-aartier-men-der-er-fortsat-brug-for-mere-viden",
+        "result": "ok",
+        "code": 200,
+        "final": "https://nfa.dk/nyt/nyheder/2026/december/han-har-forsket-i-stress-i-to-aartier-men-der-er-fortsat-brug-for-mere-viden"
+      },
+      {
+        "source": "Digital Sundhed Danmark",
+        "url": "https://digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/nyfoedte-bliver-ammet-laengere/",
+        "result": "redirect",
+        "code": 200,
+        "final": "https://www.digitalsundheddanmark.dk/om-dsd/nyheder-og-presse/nyheder-fra-digital-sundhed-danmark/nyfoedte-bliver-ammet-laengere/"
+      },
+      {
+        "source": "Digitaliseringsstyrelsen",
+        "url": "https://digst.dk/nyheder/nyhedsarkiv/2026/december/flere-foretraekker-de-digitale-loesninger/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://digst.dk/nyheder/nyhedsarkiv/2026/december/flere-foretraekker-de-digitale-loesninger/"
+      },
+      {
+        "source": "Energistyrelsen",
+        "url": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus",
+        "result": "ok",
+        "code": 200,
+        "final": "https://ens.dk/presse/ny-viden-skal-goere-det-lettere-planlaegge-havvindmoeller-uden-skade-flagermus"
+      },
+      {
+        "source": "Erhvervsstyrelsen",
+        "url": "https://erhvervsstyrelsen.dk/butikker-kan-bruge-elektronisk-alderskontrol-fra-1-januar-2027",
+        "result": "ok",
+        "code": 200,
+        "final": "https://erhvervsstyrelsen.dk/butikker-kan-bruge-elektronisk-alderskontrol-fra-1-januar-2027"
+      },
+      {
+        "source": "Familieretshuset",
+        "url": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/"
+      },
+      {
+        "source": "Finanstilsynet",
+        "url": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/dec/nyt-fra-kapitalmarkedsomraadet-december-2026",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/dec/nyt-fra-kapitalmarkedsomraadet-december-2026"
+      },
+      {
+        "source": "Folketingets Ombudsmand",
+        "url": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/forloebet-op-til-indsats-doed-i-kragskovhede-faengsel-var-kritisabelt",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/forloebet-op-til-indsats-doed-i-kragskovhede-faengsel-var-kritisabelt"
+      },
+      {
+        "source": "Forbrugerombudsmanden",
+        "url": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20261221-forbrugerombudsmanden-genoptager-tilsyn-med-forbuddet-mod-udstilling-af-tobaksvarer-og-elektroniske-cigaretter-mv-paa-online-salgssteder",
+        "result": "ok",
+        "code": 200,
+        "final": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20261221-forbrugerombudsmanden-genoptager-tilsyn-med-forbuddet-mod-udstilling-af-tobaksvarer-og-elektroniske-cigaretter-mv-paa-online-salgssteder"
+      },
+      {
+        "source": "Forsvaret/Forsvarskommandoen",
+        "url": "https://www.forsvaret.dk/da/nyheder/2026/danske-reservister-pa-ovelse-i-england-lige-nu-drommer-vi-bare-om-eget-vabenkammer/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.forsvaret.dk/da/nyheder/2026/danske-reservister-pa-ovelse-i-england-lige-nu-drommer-vi-bare-om-eget-vabenkammer/"
+      },
+      {
+        "source": "Forsvarets Efterretningstjeneste",
+        "url": "https://www.fe-ddis.dk/da/nyheder/2026/annual-assessment/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.fe-ddis.dk/da/nyheder/2026/annual-assessment/"
+      },
+      {
+        "source": "Forsvarsministeriets Auditørkorps",
+        "url": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/"
+      },
+      {
+        "source": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
+        "url": "https://www.fmi.dk/da/nyheder/2026/nye-artilleripejleradarer-styrker-harens-kampkraft/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.fmi.dk/da/nyheder/2026/nye-artilleripejleradarer-styrker-harens-kampkraft/"
       },
       {
         "source": "Forsyningstilsynet",
-        "url": "https://forsyningstilsynet.dk/nyheder/2026/jun/forsyningstilsynet-har-aendret-afgoerelse-om-odsherred-varme-as",
+        "url": "https://forsyningstilsynet.dk/nyheder/2026/dec/hoej-og-stabil-udnyttelse-af-baltic-pipe-forbindelsen",
         "result": "ok",
         "code": 200,
-        "final": "https://forsyningstilsynet.dk/nyheder/2026/jun/forsyningstilsynet-har-aendret-afgoerelse-om-odsherred-varme-as"
+        "final": "https://forsyningstilsynet.dk/nyheder/2026/dec/hoej-og-stabil-udnyttelse-af-baltic-pipe-forbindelsen"
       },
       {
         "source": "Færdselsstyrelsen",
-        "url": "https://www.fstyr.dk/nyheder/2026/sep/60-vikarer-skal-hyres-ind-til-genbehandling-af-boedesager",
+        "url": "https://www.fstyr.dk/nyheder/2026/dec/aarlig-regulering-af-forsikringsdaekningsbeloeb-2",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fstyr.dk/nyheder/2026/sep/60-vikarer-skal-hyres-ind-til-genbehandling-af-boedesager"
+        "final": "https://www.fstyr.dk/nyheder/2026/dec/aarlig-regulering-af-forsikringsdaekningsbeloeb-2"
       },
       {
         "source": "Fødevarestyrelsen",
-        "url": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/jan/nye-aftaler-styrker-det-veterinaere-beredskab",
+        "url": "https://www.foedevarestyrelsen.dk/nyheder/pressemeddelelser/2026/dec/fjerkraebesaetning-i-vestjylland-ramt-af-fugleinfluenza",
         "result": "ok",
         "code": 200,
-        "final": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/jan/nye-aftaler-styrker-det-veterinaere-beredskab"
+        "final": "https://www.foedevarestyrelsen.dk/nyheder/pressemeddelelser/2026/dec/fjerkraebesaetning-i-vestjylland-ramt-af-fugleinfluenza"
       },
       {
         "source": "GEUS",
-        "url": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/feb/dansk-biokulforskning-danner-grundlag-for-nye-eu-regler",
+        "url": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/dec/143-millioner-kroner-til-forskning-i-fjeldskred-og-varme-kilder-i-groenland",
         "result": "ok",
         "code": 200,
-        "final": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/feb/dansk-biokulforskning-danner-grundlag-for-nye-eu-regler"
+        "final": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/dec/143-millioner-kroner-til-forskning-i-fjeldskred-og-varme-kilder-i-groenland"
       },
       {
         "source": "Geodatastyrelsen",
-        "url": "https://gst.dk/nyheder/2026/sep/geodatastyrelsen-lukker-gamle-portaler-for-matrikulaere-oplysninger",
+        "url": "https://gst.dk/nyheder/2026/historiske-kort-giver-nyt-indblik-i-dit-lokalomraade",
         "result": "ok",
         "code": 200,
-        "final": "https://gst.dk/nyheder/2026/sep/geodatastyrelsen-lukker-gamle-portaler-for-matrikulaere-oplysninger"
+        "final": "https://gst.dk/nyheder/2026/historiske-kort-giver-nyt-indblik-i-dit-lokalomraade"
       },
       {
         "source": "Gældsstyrelsen",
-        "url": "https://gaeldst.dk/nyheder/450000-faerre-borgere-har-gaeld-til-det-offentlige",
+        "url": "https://gaeldst.dk/nyheder/gaeldens-demografi-2026",
         "result": "ok",
         "code": 200,
-        "final": "https://gaeldst.dk/nyheder/450000-faerre-borgere-har-gaeld-til-det-offentlige"
+        "final": "https://gaeldst.dk/nyheder/gaeldens-demografi-2026"
       },
       {
         "source": "Hjemmeværnet",
-        "url": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/9.-september/et-arbejdsliv-med-plads-til-uniformen/",
+        "url": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/12.-december/leverance-af-m25/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/9.-september/et-arbejdsliv-med-plads-til-uniformen/"
+        "final": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/12.-december/leverance-af-m25/"
+      },
+      {
+        "source": "Hjemrejsestyrelsen",
+        "url": "https://hjemst.dk/nyheder/2026/oktober/nyidanmarkdk-er-midlertidigt-utilgaengelig/",
+        "result": "missing",
+        "code": 404,
+        "final": "https://hjemst.dk/nyheder/2026/oktober/nyidanmarkdk-er-midlertidigt-utilgaengelig/"
+      },
+      {
+        "source": "Institut for Menneskerettigheder",
+        "url": "https://menneskeret.dk/nyheder/domstol-doemmer-danmark-visumregler-goer-ikke-indrejse-mere-sandsynlig",
+        "result": "ok",
+        "code": 200,
+        "final": "https://menneskeret.dk/nyheder/domstol-doemmer-danmark-visumregler-goer-ikke-indrejse-mere-sandsynlig"
+      },
+      {
+        "source": "It-tilsynet",
+        "url": "https://itti.dk/publikationer/arlig-redegoerelse-2025",
+        "result": "ok",
+        "code": 200,
+        "final": "https://itti.dk/publikationer/arlig-redegoerelse-2025"
+      },
+      {
+        "source": "Klimadatastyrelsen",
+        "url": "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/dec/dataforsyningen-er-flyttet-til-ny-driftsplatform-2",
+        "result": "ok",
+        "code": 200,
+        "final": "https://dmikg.dk/om-dmi-kort-og-grunddata/nyheder/nyhedsarkiv/2026/dec/dataforsyningen-er-flyttet-til-ny-driftsplatform-2"
+      },
+      {
+        "source": "Konkurrence- og Forbrugerstyrelsen",
+        "url": "https://kfst.dk/pressemeddelelser/2026/20261215-brief-serviceaftaler-til-ladestandere-efter-nedsaettelsen-af-elafgiften",
+        "result": "ok",
+        "code": 200,
+        "final": "https://kfst.dk/pressemeddelelser/2026/20261215-brief-serviceaftaler-til-ladestandere-efter-nedsaettelsen-af-elafgiften"
+      },
+      {
+        "source": "Lægemiddelstyrelsen",
+        "url": "https://laegemiddelstyrelsen.dk/da/nyheder/2026/laegemiddelstyrelsen-bliver-kompetent-myndighed-og-tilsynsmyndighed-for-nis2-fra-1-januar-2027/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://laegemiddelstyrelsen.dk/da/nyheder/2026/laegemiddelstyrelsen-bliver-kompetent-myndighed-og-tilsynsmyndighed-for-nis2-fra-1-januar-2027/"
+      },
+      {
+        "source": "Medarbejder- og Kompetencestyrelsen",
+        "url": "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-organisationsaftale-for-fagfotografer-helseassistenter-og-laboratoriemestre-ved-dansk-dekommisionering-mv/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://medst.dk/nyheder/nyhedsarkiv/2026-1/december/cirkulaere-om-organisationsaftale-for-fagfotografer-helseassistenter-og-laboratoriemestre-ved-dansk-dekommisionering-mv/"
+      },
+      {
+        "source": "Miljøstyrelsen",
+        "url": "https://mst.dk/nyheder/2026/december/ansoegning-til-kystfiskerordning-fra-2028-bliver-der-kun-en-ordning",
+        "result": "ok",
+        "code": 200,
+        "final": "https://mst.dk/nyheder/2026/december/ansoegning-til-kystfiskerordning-fra-2028-bliver-der-kun-en-ordning"
+      },
+      {
+        "source": "Motorstyrelsen",
+        "url": "https://motorst.dk/nyheder/presse-og-nyheder/motorstyrelsen-gennemgaar-administrativ-praksis-paa-dele-af-leasingomraadet",
+        "result": "ok",
+        "code": 200,
+        "final": "https://motorst.dk/nyheder/presse-og-nyheder/motorstyrelsen-gennemgaar-administrativ-praksis-paa-dele-af-leasingomraadet"
+      },
+      {
+        "source": "National enhed for Særlig Kriminalitet (NSK)",
+        "url": "https://politi.dk/national-enhed-for-saerlig-kriminalitet/nyhedsliste/formodet-bagmand-i-sag-om-store-maengder-kokain-og-hash-udleveret-fra-de-forenede-arabiske-emirater/2026/12/17",
+        "result": "ok",
+        "code": 200,
+        "final": "https://politi.dk/national-enhed-for-saerlig-kriminalitet/nyhedsliste/formodet-bagmand-i-sag-om-store-maengder-kokain-og-hash-udleveret-fra-de-forenede-arabiske-emirater/2026/12/17"
+      },
+      {
+        "source": "Naturstyrelsen",
+        "url": "https://naturstyrelsen.dk/nyheder/2026/december/stort-kvaelstof-projekt-ved-skjern-blev-praesenteret-for-150-lokale-borgere-og-lodsejere",
+        "result": "ok",
+        "code": 200,
+        "final": "https://naturstyrelsen.dk/nyheder/2026/december/stort-kvaelstof-projekt-ved-skjern-blev-praesenteret-for-150-lokale-borgere-og-lodsejere"
+      },
+      {
+        "source": "Nævnenes Hus",
+        "url": "https://naevneneshus.dk/information-fra-naevnenes-hus/2026/december/aendret-aabningstider-i-december/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://naevneneshus.dk/information-fra-naevnenes-hus/2026/december/aendret-aabningstider-i-december/"
+      },
+      {
+        "source": "PET",
+        "url": "https://pet.dk/pet/nyhedsliste/petchef-holdt-gaesteforelaesning-om-at-beskytte-et-aabent-demokrati-i-en-urolig-tid/2026/11/27",
+        "result": "ok",
+        "code": 200,
+        "final": "https://pet.dk/pet/nyhedsliste/petchef-holdt-gaesteforelaesning-om-at-beskytte-et-aabent-demokrati-i-en-urolig-tid/2026/11/27"
+      },
+      {
+        "source": "Patent- og Varemærkestyrelsen",
+        "url": "https://www.dkpto.dk/nyheder/2026/december/julehilsen-dansk-innovation-staar-staerkt-i-en-verden-i-forandring",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.dkpto.dk/nyheder/2026/december/julehilsen-dansk-innovation-staar-staerkt-i-en-verden-i-forandring"
+      },
+      {
+        "source": "Plan- og Landdistriktsstyrelsen",
+        "url": "https://www.plst.dk/nyheder-paa-planinfo/2026/dec/bekendtgoerelse-om-klimatilpasning-i-kommuneplaner-er-udstedt",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.plst.dk/nyheder-paa-planinfo/2026/dec/bekendtgoerelse-om-klimatilpasning-i-kommuneplaner-er-udstedt"
+      },
+      {
+        "source": "Rigsarkivet",
+        "url": "https://www.rigsarkivet.dk/nyheder/julehilsen-fra-rigsarkivet-og-et-blik-paa-2026/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.rigsarkivet.dk/nyheder/julehilsen-fra-rigsarkivet-og-et-blik-paa-2026/"
+      },
+      {
+        "source": "Rigspolitiet/politi.dk",
+        "url": "https://politi.dk/rigspolitiet/nyhedsliste/stigende-antal-indbrud/2026/12/18",
+        "result": "ok",
+        "code": 200,
+        "final": "https://politi.dk/rigspolitiet/nyhedsliste/stigende-antal-indbrud/2026/12/18"
+      },
+      {
+        "source": "Rigsrevisionen",
+        "url": "https://www.rigsrevisionen.dk/nyheder/2026/dec/ny-undersoegelse_botilbud",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.rigsrevisionen.dk/nyheder/2026/dec/ny-undersoegelse_botilbud"
+      },
+      {
+        "source": "Skattestyrelsen",
+        "url": "https://sktst.dk/nyheder-og-pressemeddelelser/forlig-med-udenlandsk-pensionskasse",
+        "result": "ok",
+        "code": 200,
+        "final": "https://sktst.dk/nyheder-og-pressemeddelelser/forlig-med-udenlandsk-pensionskasse"
+      },
+      {
+        "source": "Slots- og Kulturstyrelsen",
+        "url": "https://slks.dk/nyt-kulturarvskort-giver-lettere-adgang-til-oplysninger-om-landets-fredede-bygninger-og-fortidsminder/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://slks.dk/nyt-kulturarvskort-giver-lettere-adgang-til-oplysninger-om-landets-fredede-bygninger-og-fortidsminder/"
+      },
+      {
+        "source": "Social- og Boligstyrelsen",
+        "url": "https://www.sbst.dk/nyheder/2026/nye-udgaver-af-haandboegerne-om-barnets-lov-og-ics",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.sbst.dk/nyheder/2026/nye-udgaver-af-haandboegerne-om-barnets-lov-og-ics"
+      },
+      {
+        "source": "Spillemyndigheden",
+        "url": "https://spillemyndigheden.dk/nyheder/notifikation-fra-odin-om-risiko-for-sekundaer-terrorfinansiering",
+        "result": "ok",
+        "code": 200,
+        "final": "https://spillemyndigheden.dk/nyheder/notifikation-fra-odin-om-risiko-for-sekundaer-terrorfinansiering"
+      },
+      {
+        "source": "Statens Administration",
+        "url": "https://statens-adm.dk/nyheder/nyhedsarkiv/2026/december/vi-oeger-sikkerheden-i-brugen-af-serviceportalen/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://statens-adm.dk/nyheder/nyhedsarkiv/2026/december/vi-oeger-sikkerheden-i-brugen-af-serviceportalen/"
+      },
+      {
+        "source": "Statens It",
+        "url": "https://statens-it.dk/nyhedsarkiv/2026/december/tekniske-problemer-hos-statens-it-paavirker-adgangen-til-netvaerket/",
+        "result": "missing",
+        "code": 404,
+        "final": "https://statens-it.dk/nyhedsarkiv/2026/december/tekniske-problemer-hos-statens-it-paavirker-adgangen-til-netvaerket/"
+      },
+      {
+        "source": "Statens Serum Institut",
+        "url": "https://www.ssi.dk/aktuelt/nyheder/2026/udenlandsk-statsborgers-proeve-for-ebolavirus-er-negativ",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.ssi.dk/aktuelt/nyheder/2026/udenlandsk-statsborgers-proeve-for-ebolavirus-er-negativ"
+      },
+      {
+        "source": "Styrelsen for Arbejdsmarked og Rekruttering",
+        "url": "https://star.dk/om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering/2026/12/beskaeftigelsesreform-startvejledninger-er-klar",
+        "result": "ok",
+        "code": 200,
+        "final": "https://star.dk/om-styrelsen/nyt/nyheder-og-aktuelt-fra-styrelsen-for-arbejdsmarked-og-rekruttering/2026/12/beskaeftigelsesreform-startvejledninger-er-klar"
+      },
+      {
+        "source": "Styrelsen for Grøn Arealomlægning og Vandmiljø",
+        "url": "https://www.sgav.dk/alle-nyheder/nyheder/2026/dec/laes-de-nye-regler-om-konditionalitet-for-2027",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.sgav.dk/alle-nyheder/nyheder/2026/dec/laes-de-nye-regler-om-konditionalitet-for-2027"
+      },
+      {
+        "source": "Styrelsen for International Rekruttering og Integration",
+        "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nye-gebyrsatser-2027",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nye-gebyrsatser-2027"
+      },
+      {
+        "source": "Styrelsen for It og Læring",
+        "url": "https://stil.dk/aktuelt/2026/december/kontrolleret_nedlukning_af_systemer_i_juleferien_181226/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://stil.dk/aktuelt/2026/december/kontrolleret_nedlukning_af_systemer_i_juleferien_181226/"
+      },
+      {
+        "source": "Styrelsen for Patientklager",
+        "url": "https://www.stpk.dk/nyheder/aendret-praksis-for-klager-over-opslag-i-patientjournaler/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.stpk.dk/nyheder/aendret-praksis-for-klager-over-opslag-i-patientjournaler/"
+      },
+      {
+        "source": "Styrelsen for Patientsikkerhed",
+        "url": "https://stps.dk/nyheder/2026/dec/person-doed-i-danmark-efter-rejseaktivitet-i-uganda",
+        "result": "ok",
+        "code": 200,
+        "final": "https://stps.dk/nyheder/2026/dec/person-doed-i-danmark-efter-rejseaktivitet-i-uganda"
+      },
+      {
+        "source": "Styrelsen for Samfundssikkerhed",
+        "url": "https://samsik.dk/artikler/2026/12/20-mio-kr-skal-styrke-folkeoplysningen-om-beredskab/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://samsik.dk/artikler/2026/12/20-mio-kr-skal-styrke-folkeoplysningen-om-beredskab/"
+      },
+      {
+        "source": "Sundhedsstyrelsen",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15342760/nye-pakkeforlob-skal-lette-vejen-for-mennesker-med-kronisk-sygdom?lang=da&publisherId=13561973",
+        "result": "ok",
+        "code": 200,
+        "final": "https://via.ritzau.dk/pressemeddelelse/15342760/nye-pakkeforlob-skal-lette-vejen-for-mennesker-med-kronisk-sygdom?lang=da&publisherId=13561973"
+      },
+      {
+        "source": "Søfartsstyrelsen",
+        "url": "https://www.soefartsstyrelsen.dk/nyheder/2026/okt/overblik-over-nye-regler-paa-soefartsomraadet",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.soefartsstyrelsen.dk/nyheder/2026/okt/overblik-over-nye-regler-paa-soefartsomraadet"
+      },
+      {
+        "source": "Tilsynet med Efterretningstjenesterne",
+        "url": "https://tet.dk/tet-offentliggoer-nye-standarder-for-sin-virksomhed/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://tet.dk/tet-offentliggoer-nye-standarder-for-sin-virksomhed/"
+      },
+      {
+        "source": "Toldstyrelsen",
+        "url": "https://toldst.dk/nyheder/pressemeddelelser/ekstra-udgift-til-rejsende-med-50-aesker-legetoej-i-bilen",
+        "result": "ok",
+        "code": 200,
+        "final": "https://toldst.dk/nyheder/pressemeddelelser/ekstra-udgift-til-rejsende-med-50-aesker-legetoej-i-bilen"
+      },
+      {
+        "source": "Trafikstyrelsen",
+        "url": "https://www.trafikstyrelsen.dk/nyheder/2026/dec/hoering-af-miljoekonsekvensrapport-for-forlaengelse-af-m4-til-ydre-nordhavn",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.trafikstyrelsen.dk/nyheder/2026/dec/hoering-af-miljoekonsekvensrapport-for-forlaengelse-af-m4-til-ydre-nordhavn"
+      },
+      {
+        "source": "Uddannelses- og Forskningsstyrelsen",
+        "url": "https://ufsn.dk/aktuelt/nyheder/2026/december/ny-rapport-om-demokrati-og-medborgerskab-i-europas-skoler/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://ufsn.dk/aktuelt/nyheder/2026/december/ny-rapport-om-demokrati-og-medborgerskab-i-europas-skoler/"
+      },
+      {
+        "source": "Udlændingestyrelsen",
+        "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nyhed-3---Gronland",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nyhed-3---Gronland"
+      },
+      {
+        "source": "Udviklings- og Forenklingsstyrelsen",
+        "url": "https://ufst.dk/nyheder/det-tager-laengere-tid-at-faa-indsigt-i-personoplysninger",
+        "result": "ok",
+        "code": 200,
+        "final": "https://ufst.dk/nyheder/det-tager-laengere-tid-at-faa-indsigt-i-personoplysninger"
+      },
+      {
+        "source": "VIVE",
+        "url": "https://www.vive.dk/da/nyheder-og-debat/2026/flere-angiver-at-have-et-handicap-isaer-psykiske-handicap/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.vive.dk/da/nyheder-og-debat/2026/flere-angiver-at-have-et-handicap-isaer-psykiske-handicap/"
+      },
+      {
+        "source": "Vejdirektoratet",
+        "url": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/lillejuleaften-og-2-juledag-giver-travlhed-paa-vejene",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.vejdirektoratet.dk/pressemeddelelse/2026/lillejuleaften-og-2-juledag-giver-travlhed-paa-vejene"
+      },
+      {
+        "source": "Vurderingsstyrelsen",
+        "url": "https://vurdst.dk/nyheder/nyhed-vurderingsstyrelsen-styrker-sikkerheden-med-mitid-validering-af-borgerne",
+        "result": "ok",
+        "code": 200,
+        "final": "https://vurdst.dk/nyheder/nyhed-vurderingsstyrelsen-styrker-sikkerheden-med-mitid-validering-af-borgerne"
+      },
+      {
+        "source": "Økonomistyrelsen",
+        "url": "https://oes.dk/nyheder/nyhedsarkiv/2026/december/nyhedsskabelon/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://oes.dk/nyheder/nyhedsarkiv/2026/december/nyhedsskabelon/"
       }
     ]
   }
