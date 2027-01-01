@@ -1,10 +1,9 @@
 {
-  "generated_at": "2027-01-01T13:08:57.584277+00:00",
+  "generated_at": "2027-01-01T13:39:11.865337+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 856,
+  "total_rejected": 855,
   "summary_by_reason": {
-    "before_archive_start": 855,
-    "missing_safe_publication_date": 1
+    "before_archive_start": 855
   },
   "rejected": [
     {
@@ -8550,15 +8549,6 @@
       "discovered_by": "RSS/Atom",
       "detail": "",
       "detected_date": "2023-05-25T19:01:00+00:00"
-    },
-    {
-      "source": "Sundheds- og Kirkeministeriet",
-      "title": "1. januar 2027 træder nye initiativer i kraft, som skal styrke forebyggelsen af kræft",
-      "url": "https://www.skim.dk/nyheder/2027/januar/nye-initiativer-skal-styrke-forebyggelsen-af-kraeft",
-      "reason": "missing_safe_publication_date",
-      "reason_da": "Ingen sikker publiceringsdato",
-      "discovered_by": "GoBasic API",
-      "detail": ""
     }
   ]
 }
