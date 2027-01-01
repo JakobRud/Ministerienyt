@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T06:12:34.504829+00:00",
+  "generated_at": "2027-01-01T06:42:27.328302+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 476,
+  "total_rejected": 475,
   "summary_by_reason": {
     "before_archive_start": 458,
     "future_publication_date": 1,
     "missing_safe_publication_date": 3,
-    "source_filter_mismatch": 14
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4689,16 +4689,6 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Positivlisterne bliver opdateret pr. 1. januar 2027",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Positive-Lists-Updated",
-      "reason": "source_filter_mismatch",
-      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
-      "discovered_by": "Ny i Danmark API",
-      "detail": "",
-      "detected_date": "2027-01-01T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
