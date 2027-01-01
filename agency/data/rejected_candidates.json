@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T23:42:27.145218+00:00",
+  "generated_at": "2027-01-01T00:16:33.720165+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 475,
+  "total_rejected": 477,
   "summary_by_reason": {
     "before_archive_start": 458,
     "future_publication_date": 1,
-    "missing_safe_publication_date": 3,
+    "missing_safe_publication_date": 5,
     "source_filter_mismatch": 13
   },
   "rejected": [
@@ -4562,12 +4562,30 @@
       "detail": ""
     },
     {
+      "source": "Styrelsen for International Rekruttering og Integration",
+      "title": "Nye gebyrsatser på SIRIs sagsområder",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nye-gebyrsatser-2027",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
+      "detail": ""
+    },
+    {
       "source": "Tilsynet med Efterretningstjenesterne",
       "title": "Job hos TET",
       "url": "https://tet.dk/job/",
       "reason": "missing_safe_publication_date",
       "reason_da": "Ingen sikker publiceringsdato",
       "discovered_by": "HTML",
+      "detail": ""
+    },
+    {
+      "source": "Udlændingestyrelsen",
+      "title": "Nye gebyrsatser på SIRIs sagsområder",
+      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Nye-gebyrsatser-2027",
+      "reason": "missing_safe_publication_date",
+      "reason_da": "Ingen sikker publiceringsdato",
+      "discovered_by": "Ny i Danmark API",
       "detail": ""
     },
     {
