@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:41:35.069336+00:00",
+  "generated_at": "2027-01-01T11:35:27.901056+00:00",
   "full_audit": true,
   "source_count": 22,
   "technical_ok": 22,
@@ -11,29 +11,33 @@
         "https://stm.dk/presse/pressemeddelelser/"
       ],
       "historical_start_urls": [
+        "https://stm.dk/presse/pressemeddelelser/2027/",
         "https://stm.dk/presse/pressemeddelelser/2026/"
       ],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "Sitemap"
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://stm.dk/presse/pressemeddelelser/2027/: 404 Client Error: Not Found for url: https://stm.dk/presse/pressemeddelelser/2027/"
+      ]
     },
     {
       "source": "Økonomi- og Indenrigsministeriet",
-      "home_url": "https://oem.dk/",
+      "home_url": "https://www.oim.dk/",
       "active_start_urls": [
-        "https://oem.dk/nyheder/nyhedsarkiv/"
+        "https://www.oim.dk/nyheder"
       ],
       "historical_start_urls": [],
       "rss_urls": [],
       "technical_ok": true,
       "self_test": "pass",
       "methods": [
+        "GoBasic API",
         "HTML",
         "Sitemap"
       ],
@@ -65,11 +69,12 @@
         "https://www.em.dk/aktuelt/nyheder"
       ],
       "historical_start_urls": [
+        "https://www.em.dk/aktuelt/nyheder/2027",
         "https://www.em.dk/aktuelt/nyheder/2026"
       ],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "GoBasic API",
         "HTML",
@@ -77,7 +82,9 @@
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://www.em.dk/aktuelt/nyheder/2027: 404 Client Error: Not Found for url: https://www.em.dk/aktuelt/nyheder/2027"
+      ]
     },
     {
       "source": "Finansministeriet",
@@ -126,22 +133,29 @@
         "https://fudm.dk/aktuelt/pressemeddelelser"
       ],
       "historical_start_urls": [
+        "https://fudm.dk/aktuelt/nyheder/2027",
+        "https://fudm.dk/aktuelt/pressemeddelelser/2027",
+        "https://www.digmin.dk/digitalisering/nyheder/nyhedsarkiv/2027",
         "https://fudm.dk/aktuelt/nyheder/2026",
         "https://fudm.dk/aktuelt/pressemeddelelser/2026",
         "https://www.digmin.dk/digitalisering/nyheder/nyhedsarkiv/2026"
       ],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "HTML",
         "Sitemap"
       ],
       "redirects": [
+        "https://www.digmin.dk/digitalisering/nyheder/nyhedsarkiv/2027 -> https://fudm.dk/",
         "https://www.digmin.dk/digitalisering/nyheder/nyhedsarkiv/2026 -> https://fudm.dk/"
       ],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://fudm.dk/aktuelt/nyheder/2027: 404 Client Error: Not Found for url: https://fudm.dk/aktuelt/nyheder/2027",
+        "Liste kunne ikke hentes: https://fudm.dk/aktuelt/pressemeddelelser/2027: 404 Client Error: Not Found for url: https://fudm.dk/aktuelt/pressemeddelelser/2027"
+      ]
     },
     {
       "source": "Klima-, Energi- og Forsyningsministeriet",
@@ -150,13 +164,14 @@
         "https://www.kefm.dk/aktuelt/nyheder/"
       ],
       "historical_start_urls": [
+        "https://www.kefm.dk/aktuelt/nyheder/2027/",
         "https://www.kefm.dk/aktuelt/nyheder/2026/"
       ],
       "rss_urls": [
         "https://www.kefm.dk/handlers/DynamicRss.ashx?id=76163fac-6c0a-4edb-8e6e-86a4dcf36bd4"
       ],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "GoBasic API",
         "HTML",
@@ -165,7 +180,9 @@
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://www.kefm.dk/aktuelt/nyheder/2027/: 404 Client Error: Not Found for url: https://www.kefm.dk/aktuelt/nyheder/2027/"
+      ]
     },
     {
       "source": "By-, Land- og Transportministeriet",
@@ -252,6 +269,7 @@
         "https://www.fmn.dk/da/nyheder/"
       ],
       "historical_start_urls": [
+        "https://www.fmn.dk/da/nyheder/2027/",
         "https://www.fmn.dk/da/nyheder/2026/"
       ],
       "rss_urls": [
@@ -279,12 +297,11 @@
       ],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "warn",
-      "methods": [],
-      "redirects": [
-        "https://skm.dk/aktuelt/presse-nyheder/pressemeddelelser -> https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser",
-        "https://skm.dk/aktuelt/presse-nyheder/nyheder -> https://svmn.dk/aktuelt/presse-nyheder/nyheder"
+      "self_test": "pass",
+      "methods": [
+        "Officielt nyheds-API"
       ],
+      "redirects": [],
       "unexpected_redirects": [],
       "errors": []
     },
@@ -293,6 +310,7 @@
       "home_url": "https://www.skim.dk/",
       "active_start_urls": [
         "https://www.skim.dk/nyheder",
+        "https://www.skim.dk/nyheder/2027",
         "https://www.skim.dk/nyheder/2026"
       ],
       "historical_start_urls": [],
@@ -300,7 +318,7 @@
         "https://www.skim.dk/handlers/DynamicRss.ashx?id=3276f6e0-8386-41d5-b08a-642563d6a4c9"
       ],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "GoBasic API",
         "HTML",
@@ -309,31 +327,33 @@
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://www.skim.dk/nyheder/2027: 404 Client Error: Not Found for url: https://www.skim.dk/nyheder/2027"
+      ]
     },
     {
       "source": "Ministeriet for Natur og Dyrevelfærd",
-      "home_url": "https://mgtp.dk/",
+      "home_url": "https://www.mndv.dk/",
       "active_start_urls": [
-        "https://mgtp.dk/nyheder"
+        "https://www.mndv.dk/nyheder"
       ],
       "historical_start_urls": [
-        "https://mgtp.dk/nyheder/2026/"
+        "https://www.mndv.dk/nyheder/2027/",
+        "https://www.mndv.dk/nyheder/2026/"
       ],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "GoBasic API",
         "HTML",
         "Sitemap"
       ],
-      "redirects": [
-        "https://mgtp.dk/nyheder -> https://www.mgtp.dk/nyheder",
-        "https://mgtp.dk/nyheder/2026/ -> https://www.mgtp.dk/nyheder/2026/"
-      ],
+      "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://www.mndv.dk/nyheder/2027/: 404 Client Error: Not Found for url: https://www.mndv.dk/nyheder/2027/"
+      ]
     },
     {
       "source": "Kulturministeriet",
@@ -379,9 +399,11 @@
         "https://baebm.dk/nyheder/nyhedsarkiv"
       ],
       "historical_start_urls": [
-        "https://baebm.dk/nyheder/nyhedsarkiv/2026",
+        "https://baebm.dk/nyheder/nyhedsarkiv/2027",
         "https://aeldremin.dk/nyheder/",
         "https://aeldremin.dk/nyheder/nyhedsarkiv",
+        "https://aeldremin.dk/nyheder/nyhedsarkiv/2027",
+        "https://baebm.dk/nyheder/nyhedsarkiv/2026",
         "https://aeldremin.dk/nyheder/nyhedsarkiv/2026"
       ],
       "rss_urls": [],
@@ -398,27 +420,26 @@
     },
     {
       "source": "Socialministeriet",
-      "home_url": "https://www.sm.dk/",
+      "home_url": "https://sm.dk/",
       "active_start_urls": [
-        "https://www.sm.dk/nyheder"
+        "https://sm.dk/nyheder/"
       ],
       "historical_start_urls": [
-        "https://www.sm.dk/nyheder/nyhedsarkiv/2026"
+        "https://sm.dk/nyheder/2027/",
+        "https://sm.dk/nyheder/2026/"
       ],
-      "rss_urls": [
-        "https://www.sm.dk/handlers/DynamicRss.ashx?id=d66aadb0-8d96-4027-9a8f-7a3176ad49f9"
-      ],
+      "rss_urls": [],
       "technical_ok": true,
       "self_test": "warn",
       "methods": [
-        "Via Ritzau API"
+        "Via Ritzau API",
+        "HTML",
+        "Sitemap"
       ],
-      "redirects": [
-        "https://www.sm.dk/nyheder -> https://sm.dk/nyheder"
-      ],
+      "redirects": [],
       "unexpected_redirects": [],
       "errors": [
-        "Liste kunne ikke hentes: https://www.sm.dk/nyheder/nyhedsarkiv/2026: 404 Client Error: Not Found for url: https://sm.dk/nyheder/nyhedsarkiv/2026"
+        "Liste kunne ikke hentes: https://sm.dk/nyheder/2027/: 404 Client Error: Not Found for url: https://sm.dk/nyheder/2027/"
       ]
     },
     {
@@ -447,21 +468,24 @@
         "https://regeringen.dk/aktuelt/nyheder/"
       ],
       "historical_start_urls": [
+        "https://regeringen.dk/aktuelt/nyheder/2027/",
         "https://regeringen.dk/aktuelt/nyheder/2026/"
       ],
       "rss_urls": [],
       "technical_ok": true,
-      "self_test": "pass",
+      "self_test": "warn",
       "methods": [
         "Sitemap"
       ],
       "redirects": [],
       "unexpected_redirects": [],
-      "errors": []
+      "errors": [
+        "Liste kunne ikke hentes: https://regeringen.dk/aktuelt/nyheder/2027/: 404 Client Error: Not Found for url: https://regeringen.dk/aktuelt/nyheder/2027/"
+      ]
     }
   ],
   "monitoring": {
-    "checked_at": "2027-01-01T10:00:59.235382+00:00",
+    "checked_at": "2027-01-01T11:35:25.905104+00:00",
     "coverage": [
       {
         "source": "Økonomi- og Indenrigsministeriet",
@@ -571,7 +595,9 @@
         "source": "Kulturministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
+        ]
       },
       {
         "source": "Ministeriet for Samfundssikkerhed og Beredskab",
@@ -597,6 +623,62 @@
       }
     ],
     "links": [
+      {
+        "source": "Beskæftigelses- og Ligestillingsministeriet",
+        "url": "https://bm.dk/nyheder/pressemeddelelser/2027/01/ret-til-sorgorlov-ved-foraelders-doed",
+        "result": "ok",
+        "code": 200,
+        "final": "https://bm.dk/nyheder/pressemeddelelser/2027/01/ret-til-sorgorlov-ved-foraelders-doed"
+      },
+      {
+        "source": "By-, Land- og Transportministeriet",
+        "url": "https://www.bltm.dk/nyheder/2026/energipark-skal-omsaette-groen-stroem-til-lokale-arbejdspladser",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.bltm.dk/nyheder/2026/energipark-skal-omsaette-groen-stroem-til-lokale-arbejdspladser"
+      },
+      {
+        "source": "Børne-, Ældre- og Boligministeriet",
+        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2027/jan/news-page",
+        "result": "ok",
+        "code": 200,
+        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2027/jan/news-page"
+      },
+      {
+        "source": "Erhvervsministeriet",
+        "url": "https://www.em.dk/aktuelt/nyheder/2026/dec/news-page-4",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.em.dk/aktuelt/nyheder/2026/dec/news-page-4"
+      },
+      {
+        "source": "Finansministeriet",
+        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/"
+      },
+      {
+        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
+        "url": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/"
+      },
+      {
+        "source": "Forsvarsministeriet",
+        "url": "https://www.fmn.dk/da/nyheder/2026/der-oprettes-i-samarbejde-med-naalakkersuisut-en-ny-rangers-enhed-i-gronland/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.fmn.dk/da/nyheder/2026/der-oprettes-i-samarbejde-med-naalakkersuisut-en-ny-rangers-enhed-i-gronland/"
+      },
+      {
+        "source": "Justitsministeriet",
+        "url": "https://www.justitsministeriet.dk/pressemeddelelse/den-stoerste-samlede-strafskaerpelse-for-personfarlig-kriminalitet-i-nyere-tid-bliver-fuldfoert-ved-aarsskiftet/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.justitsministeriet.dk/pressemeddelelse/den-stoerste-samlede-strafskaerpelse-for-personfarlig-kriminalitet-i-nyere-tid-bliver-fuldfoert-ved-aarsskiftet/"
+      },
       {
         "source": "Klima-, Energi- og Forsyningsministeriet",
         "url": "https://www.kefm.dk/aktuelt/nyheder/2026/dec/begraensning-af-ny-elproduktion-fra-fossile-braendsler",
@@ -652,6 +734,48 @@
         "result": "missing",
         "code": 404,
         "final": "https://sm.dk/nyheder/2026/december/million-indsats-skal-sikre-mere-data-og-bedre-viden-paa-socialomraadet/"
+      },
+      {
+        "source": "Statsministeriet",
+        "url": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/"
+      },
+      {
+        "source": "Sundheds- og Kirkeministeriet",
+        "url": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser"
+      },
+      {
+        "source": "Udenrigsministeriet",
+        "url": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662",
+        "result": "ok",
+        "code": 200,
+        "final": "https://via.ritzau.dk/pressemeddelelse/15360078/danmark-stotter-flere-af-verdens-glemte-kriser-med-over-150-mio-kr?lang=da&publisherId=2012662"
+      },
+      {
+        "source": "Udlændinge- og Integrationsministeriet",
+        "url": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://uim.dk/nyhedsarkiv/2026/december/omkring-120-statsborgerskabsansoegere-skal-bestaa-en-ny-danskproeve-med-et-nyt-proevesaet/"
+      },
+      {
+        "source": "Undervisningsministeriet",
+        "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/",
+        "result": "ok",
+        "code": 200,
+        "final": "https://uvm.dk/aktuelt/nyheder/2026/december/261218-millioner-paa-vej-her-er-den-foreloebige-fordeling-til-de-100-skoler/"
+      },
+      {
+        "source": "Økonomi- og Indenrigsministeriet",
+        "url": "https://www.oim.dk/nyheder/2026/dec/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.oim.dk/nyheder/2026/dec/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed"
       }
     ]
   }
