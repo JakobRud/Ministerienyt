@@ -1418,7 +1418,7 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2026-12-31T09:48:49.571721+00:00",
+    "checked_at": "2027-01-01T10:07:04.459261+00:00",
     "coverage": [
       {
         "source": "Erhvervsstyrelsen",
@@ -1431,7 +1431,18 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 16 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 17 dage; normal tærskel er 10 dage."
+        ]
+      },
+      {
+        "source": "Forbrugerombudsmanden",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Kandidatniveauet er 0 mod forventet ca. 71.",
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage.",
+          "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret.",
+          "Kandidatantal faldt fra 72 til 0; arkivet bevares uændret som sikkerhedsnet."
         ]
       },
       {
@@ -1439,7 +1450,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 16 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1475,7 +1486,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1499,7 +1510,7 @@
           "https://dreamgruppen.dk/nyheder/2025/december/opdateret-version-af-makro-2025-december"
         ],
         "checks": [
-          "Ingen artikel i 16 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 17 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1507,7 +1518,10 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Kandidatniveauet er 0 mod forventet ca. 106.",
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage.",
+          "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret.",
+          "Kandidatantal faldt fra 109 til 0; arkivet bevares uændret som sikkerhedsnet."
         ]
       },
       {
@@ -1521,14 +1535,17 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage.",
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
         ]
       },
       {
         "source": "Danmarks Domstole/Domstolsstyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Danmarks Fængsler",
@@ -1568,14 +1585,17 @@
         "source": "Folketingets Ombudsmand",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
+        ]
       },
       {
         "source": "Rigsrevisionen",
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage.",
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
         ]
       },
       {
@@ -1588,7 +1608,9 @@
         "source": "Digitaliseringsstyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 18 dage; normal tærskel er 18 dage."
+        ]
       },
       {
         "source": "Danmarks Statistik",
@@ -1596,6 +1618,7 @@
         "not_in_archive": [],
         "checks": [
           "Kandidatniveauet er 0 mod forventet ca. 800.",
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage.",
           "Ingen teknisk vellykket hentemetode i denne kørsel."
         ]
       },
@@ -1636,7 +1659,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1645,7 +1668,7 @@
         "not_in_archive": [],
         "checks": [
           "En senere listeside kunne ikke hentes; den aktuelle forside blev hentet, og arkivet blev bevaret.",
-          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 12 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1677,7 +1700,9 @@
           "https://www.bane.dk/Nyt-fra-Banedanmark/Cykelparkeringsbroen-er-genaabnet-for-de-tohjulede",
           "https://www.bane.dk/Presse/Pressemeddelelser/Togtrafikken-paa-Svendborgbanen-indstilles_-naar-Banedanmark-udruller-nyt-signalsystem"
         ],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Bygningsstyrelsen",
@@ -1701,14 +1726,16 @@
         "source": "Trafikstyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Vejdirektoratet",
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 16 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 17 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1716,14 +1743,6 @@
         "sampled": 3,
         "not_in_archive": [],
         "checks": []
-      },
-      {
-        "source": "Styrelsen for International Rekruttering og Integration",
-        "sampled": 0,
-        "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
-        ]
       },
       {
         "source": "Styrelsen for It og Læring",
@@ -1738,7 +1757,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1758,7 +1777,7 @@
         "sampled": 10,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 16 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 17 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1772,7 +1791,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1786,18 +1805,20 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
         "source": "Lægemiddelstyrelsen",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Styrelsen for Patientsikkerhed",
-        "sampled": 9,
+        "sampled": 10,
         "not_in_archive": [],
         "checks": []
       },
@@ -1820,11 +1841,19 @@
         "checks": []
       },
       {
-        "source": "Naturstyrelsen",
+        "source": "Styrelsen for Grøn Arealomlægning og Vandmiljø",
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
           "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
+      },
+      {
+        "source": "Naturstyrelsen",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1849,7 +1878,9 @@
         "source": "Styrelsen for Samfundssikkerhed",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": []
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
       },
       {
         "source": "Beredskabsstyrelsen",
@@ -1868,7 +1899,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 13 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -1876,7 +1907,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 16 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1890,7 +1921,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -1908,60 +1939,60 @@
     ],
     "links": [
       {
-        "source": "Erhvervsstyrelsen",
-        "url": "https://erhvervsstyrelsen.dk/praksisaendring-vedroerende-revisorer-med-forfalden-gaeld-til-det-offentlige",
+        "source": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
+        "url": "https://www.fmi.dk/da/nyheder/2026/nyt-missilvildledningssystem-fremvist/",
         "result": "ok",
         "code": 200,
-        "final": "https://erhvervsstyrelsen.dk/praksisaendring-vedroerende-revisorer-med-forfalden-gaeld-til-det-offentlige"
+        "final": "https://www.fmi.dk/da/nyheder/2026/nyt-missilvildledningssystem-fremvist/"
       },
       {
-        "source": "Familieretshuset",
-        "url": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/",
+        "source": "Forsyningstilsynet",
+        "url": "https://forsyningstilsynet.dk/nyheder/2026/jun/forsyningstilsynet-har-aendret-afgoerelse-om-odsherred-varme-as",
         "result": "ok",
         "code": 200,
-        "final": "https://familieretshuset.dk/nyheder/2026/december/nye-bidragssatser-og-gebyrtakster-for-2027/"
+        "final": "https://forsyningstilsynet.dk/nyheder/2026/jun/forsyningstilsynet-har-aendret-afgoerelse-om-odsherred-varme-as"
       },
       {
-        "source": "Finanstilsynet",
-        "url": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/apr/forenklet-ansoegningsproces-for-tilbagekoeb-af-egne-kapitalinstrumenter",
+        "source": "Færdselsstyrelsen",
+        "url": "https://www.fstyr.dk/nyheder/2026/sep/60-vikarer-skal-hyres-ind-til-genbehandling-af-boedesager",
         "result": "ok",
         "code": 200,
-        "final": "https://www.finanstilsynet.dk/nyheder-og-presse/nyheder-og-pressemeddelelser/2026/apr/forenklet-ansoegningsproces-for-tilbagekoeb-af-egne-kapitalinstrumenter"
+        "final": "https://www.fstyr.dk/nyheder/2026/sep/60-vikarer-skal-hyres-ind-til-genbehandling-af-boedesager"
       },
       {
-        "source": "Folketingets Ombudsmand",
-        "url": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/rusmiddelcenter-burde-have-foert-notat-i-karantaenesag",
+        "source": "Fødevarestyrelsen",
+        "url": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/jan/nye-aftaler-styrker-det-veterinaere-beredskab",
         "result": "ok",
         "code": 200,
-        "final": "https://www.ombudsmanden.dk/find-viden/nyheder/2026/rusmiddelcenter-burde-have-foert-notat-i-karantaenesag"
+        "final": "https://www.foedevarestyrelsen.dk/nyheder/webnyheder/2026/jan/nye-aftaler-styrker-det-veterinaere-beredskab"
       },
       {
-        "source": "Forbrugerombudsmanden",
-        "url": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20260203-prodamp-idoemt-boede-paa-400000-kroner-for-ulovlig-reklame-for-elektroniske-cigaretter-og-nikotinposer",
+        "source": "GEUS",
+        "url": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/feb/dansk-biokulforskning-danner-grundlag-for-nye-eu-regler",
         "result": "ok",
         "code": 200,
-        "final": "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20260203-prodamp-idoemt-boede-paa-400000-kroner-for-ulovlig-reklame-for-elektroniske-cigaretter-og-nikotinposer"
+        "final": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2026/feb/dansk-biokulforskning-danner-grundlag-for-nye-eu-regler"
       },
       {
-        "source": "Forsvaret/Forsvarskommandoen",
-        "url": "https://www.forsvaret.dk/da/nyheder/2026/kampbataljonen-uddanner-sig-i-bekampelse-af-droner/",
+        "source": "Geodatastyrelsen",
+        "url": "https://gst.dk/nyheder/2026/sep/geodatastyrelsen-lukker-gamle-portaler-for-matrikulaere-oplysninger",
         "result": "ok",
         "code": 200,
-        "final": "https://www.forsvaret.dk/da/nyheder/2026/kampbataljonen-uddanner-sig-i-bekampelse-af-droner/"
+        "final": "https://gst.dk/nyheder/2026/sep/geodatastyrelsen-lukker-gamle-portaler-for-matrikulaere-oplysninger"
       },
       {
-        "source": "Forsvarets Efterretningstjeneste",
-        "url": "https://www.fe-ddis.dk/da/nyheder/2026/myndighederne-har-ikke-afdakket-fremmed-statslig-pavirkningsaktivitet-i-forbindelse-med-folketingsvalget-2026/",
+        "source": "Gældsstyrelsen",
+        "url": "https://gaeldst.dk/nyheder/450000-faerre-borgere-har-gaeld-til-det-offentlige",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fe-ddis.dk/da/nyheder/2026/myndighederne-har-ikke-afdakket-fremmed-statslig-pavirkningsaktivitet-i-forbindelse-med-folketingsvalget-2026/"
+        "final": "https://gaeldst.dk/nyheder/450000-faerre-borgere-har-gaeld-til-det-offentlige"
       },
       {
-        "source": "Forsvarsministeriets Auditørkorps",
-        "url": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/",
+        "source": "Hjemmeværnet",
+        "url": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/9.-september/et-arbejdsliv-med-plads-til-uniformen/",
         "result": "ok",
         "code": 200,
-        "final": "https://www.fauk.dk/da/nyheder/20262/arsberetning-2025/"
+        "final": "https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/9.-september/et-arbejdsliv-med-plads-til-uniformen/"
       }
     ]
   }
