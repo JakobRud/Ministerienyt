@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T09:12:48.622456+00:00",
+  "generated_at": "2027-01-01T09:42:13.432145+00:00",
   "note": "Diagnostik fra seneste crawl. Filen publiceres ikke på GitHub Pages.",
-  "total_rejected": 476,
+  "total_rejected": 475,
   "summary_by_reason": {
     "before_archive_start": 458,
     "future_publication_date": 1,
     "missing_safe_publication_date": 3,
-    "source_filter_mismatch": 14
+    "source_filter_mismatch": 13
   },
   "rejected": [
     {
@@ -4689,16 +4689,6 @@
       "discovered_by": "Ny i Danmark API",
       "detail": "",
       "detected_date": "2026-05-20T00:00:00+00:00"
-    },
-    {
-      "source": "Udlændingestyrelsen",
-      "title": "Au pair: Nye satser pr. 1. januar 2027 for lommepenge og beløb til finansiering af danskundervisning",
-      "url": "https://www.nyidanmark.dk/da/Nyheder/2026/12/Au-pair-nye-satser-2027",
-      "reason": "source_filter_mismatch",
-      "reason_da": "Artiklen tilhører ikke den valgte myndighed",
-      "discovered_by": "Ny i Danmark API",
-      "detail": "",
-      "detected_date": "2027-01-01T00:00:00+00:00"
     },
     {
       "source": "Udlændingestyrelsen",
