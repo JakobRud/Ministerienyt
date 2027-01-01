@@ -1,6 +1,6 @@
 {
   "version": "9.0.5",
-  "updated_at": "2027-01-01T01:43:04.006069+00:00",
+  "updated_at": "2027-01-01T02:12:45.464906+00:00",
   "archive_start": "2026-01-01",
   "total_archive_items": 4127,
   "display_items_after_deduplication": 4109,
@@ -10,7 +10,7 @@
   "unreachable_sources": 1,
   "coverage_degraded": false,
   "crawl_runner": "ubuntu-latest",
-  "crawl_slot": "2027-01-01T01:37:00+00:00",
+  "crawl_slot": "2027-01-01T02:07:00+00:00",
   "crawl_slot_retry": false,
   "retired_source_count": 1,
   "unusually_silent_sources": 27,
@@ -37,12 +37,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.891,
+      "crawl_seconds": 5.022,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 4.0,
@@ -65,8 +65,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Konkurrence- og Forbrugerstyrelsen",
@@ -90,7 +90,7 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [
@@ -98,7 +98,7 @@
         "https://www.kfst.dk/menu/presse/nyhedsarkiv -> https://kfst.dk/menu/presse/nyhedsarkiv"
       ],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.82,
+      "crawl_seconds": 3.825,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 17,
       "median_publication_gap_days": 1.5,
@@ -121,8 +121,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Forbrugerombudsmanden",
@@ -145,15 +145,15 @@
       "self_test": "warn",
       "public_warning": true,
       "issue_since": "2026-12-31T23:12:20.273623+00:00",
-      "issue_slots": 6,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "issue_slots": 7,
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [
         "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.838,
+      "crawl_seconds": 5.963,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 3.5,
@@ -176,8 +176,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Patent- og Varemærkestyrelsen",
@@ -201,12 +201,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.068,
+      "crawl_seconds": 4.391,
       "last_published_at": "2026-12-16T00:00:00+00:00",
       "days_since_last_publication": 16,
       "median_publication_gap_days": 3.0,
@@ -230,8 +230,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Søfartsstyrelsen",
@@ -255,12 +255,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.882,
+      "crawl_seconds": 1.908,
       "last_published_at": "2026-10-21T00:00:00+00:00",
       "days_since_last_publication": 72,
       "median_publication_gap_days": null,
@@ -282,8 +282,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Nævnenes Hus",
@@ -307,12 +307,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.465,
+      "crawl_seconds": 3.336,
       "last_published_at": "2026-12-11T00:00:00+00:00",
       "days_since_last_publication": 21,
       "median_publication_gap_days": null,
@@ -333,8 +333,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Fødevarestyrelsen",
@@ -358,12 +358,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.532,
+      "crawl_seconds": 4.762,
       "last_published_at": "2026-12-31T09:40:51+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 8.5,
@@ -385,8 +385,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Økonomistyrelsen",
@@ -410,12 +410,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.585,
+      "crawl_seconds": 2.217,
       "last_published_at": "2026-12-11T00:00:00+00:00",
       "days_since_last_publication": 21,
       "median_publication_gap_days": null,
@@ -436,8 +436,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Medarbejder- og Kompetencestyrelsen",
@@ -461,12 +461,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.382,
+      "crawl_seconds": 2.653,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 3.0,
@@ -489,8 +489,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Statens It",
@@ -514,12 +514,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.593,
+      "crawl_seconds": 2.976,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 17,
       "median_publication_gap_days": null,
@@ -540,8 +540,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Statens Administration",
@@ -565,12 +565,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.858,
+      "crawl_seconds": 2.504,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 7.5,
@@ -592,8 +592,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "DREAM",
@@ -617,12 +617,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.793,
+      "crawl_seconds": 1.74,
       "last_published_at": "2026-12-15T12:08:20+00:00",
       "days_since_last_publication": 17,
       "median_publication_gap_days": 2.0,
@@ -646,8 +646,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "VIVE",
@@ -670,15 +670,15 @@
       "self_test": "warn",
       "public_warning": true,
       "issue_since": "2026-12-31T23:12:20.273623+00:00",
-      "issue_slots": 6,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "issue_slots": 7,
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [
         "Nyhedssiden kunne hentes, men ingen artikelkandidater blev genkendt; layoutet kan være ændret."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 6.962,
+      "crawl_seconds": 6.731,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": 2.5,
@@ -701,8 +701,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Anklagemyndigheden",
@@ -726,12 +726,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 6.731,
+      "crawl_seconds": 6.13,
       "last_published_at": "2026-12-21T12:53:23+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 4.5,
@@ -752,8 +752,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Datatilsynet",
@@ -776,15 +776,15 @@
       "self_test": "warn",
       "public_warning": true,
       "issue_since": "2026-12-31T23:12:20.273623+00:00",
-      "issue_slots": 6,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "issue_slots": 7,
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [
         "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.089,
+      "crawl_seconds": 2.126,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 2.0,
@@ -810,8 +810,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Danmarks Domstole/Domstolsstyrelsen",
@@ -835,12 +835,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.354,
+      "crawl_seconds": 1.99,
       "last_published_at": "2026-12-22T00:00:00+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 3.5,
@@ -863,8 +863,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Danmarks Fængsler",
@@ -888,12 +888,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.326,
+      "crawl_seconds": 2.364,
       "last_published_at": "2026-12-16T05:00:00+00:00",
       "days_since_last_publication": 16,
       "median_publication_gap_days": null,
@@ -914,8 +914,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Rigspolitiet/politi.dk",
@@ -939,12 +939,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 7.671,
+      "crawl_seconds": 7.457,
       "last_published_at": "2026-12-18T08:07:53+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": 7.0,
@@ -965,8 +965,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "PET",
@@ -990,12 +990,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.963,
+      "crawl_seconds": 1.853,
       "last_published_at": "2026-11-27T00:00:00+00:00",
       "days_since_last_publication": 35,
       "median_publication_gap_days": null,
@@ -1016,8 +1016,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Den Uafhængige Politiklagemyndighed",
@@ -1041,12 +1041,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T00:42:57.490896+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.822,
+      "crawl_seconds": 5.594,
       "last_published_at": "2026-12-09T00:00:00+00:00",
       "days_since_last_publication": 23,
       "median_publication_gap_days": null,
@@ -1068,8 +1068,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Civilstyrelsen",
@@ -1093,12 +1093,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.779,
+      "crawl_seconds": 1.692,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 10.5,
@@ -1120,8 +1120,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Tilsynet med Efterretningstjenesterne",
@@ -1145,12 +1145,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T00:42:57.490896+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.577,
+      "crawl_seconds": 6.212,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 17,
       "median_publication_gap_days": null,
@@ -1172,8 +1172,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Folketingets Ombudsmand",
@@ -1196,15 +1196,15 @@
       "self_test": "warn",
       "public_warning": true,
       "issue_since": "2026-12-31T23:12:20.273623+00:00",
-      "issue_slots": 6,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "issue_slots": 7,
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [
         "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.721,
+      "crawl_seconds": 2.542,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 5.5,
@@ -1228,8 +1228,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Rigsrevisionen",
@@ -1252,15 +1252,15 @@
       "self_test": "warn",
       "public_warning": true,
       "issue_since": "2026-12-31T23:12:20.273623+00:00",
-      "issue_slots": 6,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "issue_slots": 7,
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [
         "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
       ],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.26,
+      "crawl_seconds": 1.763,
       "last_published_at": "2026-12-17T00:00:00+00:00",
       "days_since_last_publication": 15,
       "median_publication_gap_days": 3.0,
@@ -1286,8 +1286,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Uddannelses- og Forskningsstyrelsen",
@@ -1311,12 +1311,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.306,
+      "crawl_seconds": 1.959,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": null,
@@ -1337,8 +1337,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Digitaliseringsstyrelsen",
@@ -1362,12 +1362,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.688,
+      "crawl_seconds": 2.344,
       "last_published_at": "2026-12-14T00:00:00+00:00",
       "days_since_last_publication": 18,
       "median_publication_gap_days": 6.0,
@@ -1391,8 +1391,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Danmarks Statistik",
@@ -1415,7 +1415,7 @@
       "self_test": "fail",
       "public_warning": true,
       "issue_since": "2026-12-23T15:42:52.379032+00:00",
-      "issue_slots": 405,
+      "issue_slots": 406,
       "last_good": "2026-12-23T15:12:20.681605+00:00",
       "self_test_notes": [
         "Ingen teknisk vellykket hentemetode i denne kørsel."
@@ -1423,7 +1423,7 @@
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 29.322,
+      "crawl_seconds": 29.311,
       "last_published_at": "2026-12-22T00:00:00+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 1.0,
@@ -1437,7 +1437,7 @@
       ],
       "methods": [],
       "errors": [
-        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7fd16cf66690>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
+        "Liste kunne ikke hentes: https://www.dst.dk/da/Statistik/udgivelser?gmi=01&pub=nyt: HTTPSConnectionPool(host='www.dst.dk', port=443): Max retries exceeded with url: /da/Statistik/udgivelser?gmi=01&pub=nyt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dst.dk', port=443) at 0x7f5a3303a630>, 'Connection to www.dst.dk timed out. (connect timeout=12)'))"
       ],
       "recovery_errors": null,
       "retired_from": "",
@@ -1446,7 +1446,7 @@
       "listing_sample": null,
       "crawl_ok": false,
       "ok": false,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
       "last_successful_at": "2026-12-23T15:12:17.989976+00:00"
     },
     {
@@ -1471,12 +1471,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.113,
+      "crawl_seconds": 2.218,
       "last_published_at": "2026-12-16T00:00:00+00:00",
       "days_since_last_publication": 16,
       "median_publication_gap_days": null,
@@ -1498,8 +1498,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Energistyrelsen",
@@ -1523,12 +1523,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.202,
+      "crawl_seconds": 2.167,
       "last_published_at": "2026-12-03T09:00:00+00:00",
       "days_since_last_publication": 29,
       "median_publication_gap_days": null,
@@ -1549,8 +1549,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Geodatastyrelsen",
@@ -1574,12 +1574,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.756,
+      "crawl_seconds": 1.674,
       "last_published_at": "2026-11-13T08:54:09+00:00",
       "days_since_last_publication": 49,
       "median_publication_gap_days": null,
@@ -1601,8 +1601,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Klimadatastyrelsen",
@@ -1626,12 +1626,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.317,
+      "crawl_seconds": 2.073,
       "last_published_at": "2026-12-07T00:00:00+00:00",
       "days_since_last_publication": 25,
       "median_publication_gap_days": 9.0,
@@ -1653,8 +1653,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Forsyningstilsynet",
@@ -1678,12 +1678,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.859,
+      "crawl_seconds": 1.87,
       "last_published_at": "2026-12-22T10:14:53+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 7.0,
@@ -1705,8 +1705,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "GEUS",
@@ -1730,12 +1730,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.298,
+      "crawl_seconds": 2.207,
       "last_published_at": "2026-12-21T10:00:32+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 2.0,
@@ -1759,8 +1759,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "DMI",
@@ -1784,12 +1784,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.93,
+      "crawl_seconds": 4.898,
       "last_published_at": "2026-12-20T00:00:00+00:00",
       "days_since_last_publication": 12,
       "median_publication_gap_days": 2.0,
@@ -1812,8 +1812,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Banedanmark",
@@ -1837,14 +1837,14 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [
         "https://www.bane.dk/da/Presse/Pressemeddelelser -> https://www.bane.dk/Presse/Pressemeddelelser"
       ],
       "unexpected_redirects": [],
-      "crawl_seconds": 7.752,
+      "crawl_seconds": 7.052,
       "last_published_at": "2026-12-22T00:00:00+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 3.0,
@@ -1868,8 +1868,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Bygningsstyrelsen",
@@ -1893,12 +1893,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.775,
+      "crawl_seconds": 2.612,
       "last_published_at": "2026-12-10T00:00:00+00:00",
       "days_since_last_publication": 22,
       "median_publication_gap_days": null,
@@ -1920,8 +1920,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Færdselsstyrelsen",
@@ -1945,12 +1945,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.165,
+      "crawl_seconds": 1.786,
       "last_published_at": "2026-12-22T12:00:00+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 4.0,
@@ -1972,8 +1972,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Plan- og Landdistriktsstyrelsen",
@@ -1997,12 +1997,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.966,
+      "crawl_seconds": 2.01,
       "last_published_at": "2026-12-30T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 6.0,
@@ -2024,8 +2024,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Trafikstyrelsen",
@@ -2049,12 +2049,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.407,
+      "crawl_seconds": 2.114,
       "last_published_at": "2026-12-22T10:44:01+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 3.0,
@@ -2078,8 +2078,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Vejdirektoratet",
@@ -2103,12 +2103,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 17.033,
+      "crawl_seconds": 18.918,
       "last_published_at": "2026-12-15T05:45:00+00:00",
       "days_since_last_publication": 17,
       "median_publication_gap_days": 4.0,
@@ -2131,8 +2131,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Hjemrejsestyrelsen",
@@ -2156,12 +2156,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.27,
+      "crawl_seconds": 2.337,
       "last_published_at": "2026-10-22T00:00:00+00:00",
       "days_since_last_publication": 71,
       "median_publication_gap_days": null,
@@ -2182,8 +2182,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Styrelsen for International Rekruttering og Integration",
@@ -2207,12 +2207,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 14.955,
+      "crawl_seconds": 14.113,
       "last_published_at": "2027-01-01T00:00:00+00:00",
       "days_since_last_publication": 0,
       "median_publication_gap_days": 4.0,
@@ -2233,8 +2233,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Udlændingestyrelsen",
@@ -2258,12 +2258,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 13.091,
+      "crawl_seconds": 11.932,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": 6.0,
@@ -2284,8 +2284,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Styrelsen for It og Læring",
@@ -2309,14 +2309,14 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [
         "https://www.stil.dk/aktuelt -> https://stil.dk/aktuelt"
       ],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.411,
+      "crawl_seconds": 2.99,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": null,
@@ -2337,8 +2337,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Arbejdstilsynet",
@@ -2362,12 +2362,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.189,
+      "crawl_seconds": 3.007,
       "last_published_at": "2026-12-16T00:00:00+00:00",
       "days_since_last_publication": 16,
       "median_publication_gap_days": 7.0,
@@ -2388,8 +2388,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Styrelsen for Arbejdsmarked og Rekruttering",
@@ -2413,12 +2413,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.418,
+      "crawl_seconds": 1.486,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": 2.0,
@@ -2441,8 +2441,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Det Nationale Forskningscenter for Arbejdsmiljø",
@@ -2466,12 +2466,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.422,
+      "crawl_seconds": 1.404,
       "last_published_at": "2026-12-23T00:00:00+00:00",
       "days_since_last_publication": 9,
       "median_publication_gap_days": 5.0,
@@ -2492,8 +2492,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Forsvaret/Forsvarskommandoen",
@@ -2517,12 +2517,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.537,
+      "crawl_seconds": 3.164,
       "last_published_at": "2026-12-30T00:00:00+00:00",
       "days_since_last_publication": 2,
       "median_publication_gap_days": 1.0,
@@ -2544,8 +2544,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Hjemmeværnet",
@@ -2569,12 +2569,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.715,
+      "crawl_seconds": 2.665,
       "last_published_at": "2026-12-15T00:00:00+00:00",
       "days_since_last_publication": 17,
       "median_publication_gap_days": 4.0,
@@ -2597,8 +2597,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Forsvarets Efterretningstjeneste",
@@ -2622,12 +2622,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.089,
+      "crawl_seconds": 2.722,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": null,
@@ -2649,8 +2649,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
@@ -2674,12 +2674,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.141,
+      "crawl_seconds": 2.854,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 2.0,
@@ -2703,8 +2703,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Forsvarsministeriets Auditørkorps",
@@ -2728,12 +2728,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.271,
+      "crawl_seconds": 2.638,
       "last_published_at": "2026-06-30T00:00:00+00:00",
       "days_since_last_publication": 185,
       "median_publication_gap_days": null,
@@ -2755,8 +2755,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Skattestyrelsen",
@@ -2780,12 +2780,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.363,
+      "crawl_seconds": 2.059,
       "last_published_at": "2026-12-29T00:00:00+00:00",
       "days_since_last_publication": 3,
       "median_publication_gap_days": 5.0,
@@ -2806,8 +2806,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Vurderingsstyrelsen",
@@ -2831,12 +2831,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.085,
+      "crawl_seconds": 1.763,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": 5.0,
@@ -2857,8 +2857,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Motorstyrelsen",
@@ -2882,12 +2882,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.146,
+      "crawl_seconds": 1.797,
       "last_published_at": "2026-11-26T00:00:00+00:00",
       "days_since_last_publication": 36,
       "median_publication_gap_days": null,
@@ -2908,8 +2908,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Gældsstyrelsen",
@@ -2933,12 +2933,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.907,
+      "crawl_seconds": 1.818,
       "last_published_at": "2026-11-27T00:00:00+00:00",
       "days_since_last_publication": 35,
       "median_publication_gap_days": null,
@@ -2959,8 +2959,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Toldstyrelsen",
@@ -2984,12 +2984,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.364,
+      "crawl_seconds": 2.117,
       "last_published_at": "2026-12-23T00:00:00+00:00",
       "days_since_last_publication": 9,
       "median_publication_gap_days": 7.5,
@@ -3010,8 +3010,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Spillemyndigheden",
@@ -3035,12 +3035,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.059,
+      "crawl_seconds": 1.859,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 4.0,
@@ -3061,8 +3061,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Finanstilsynet",
@@ -3086,12 +3086,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.14,
+      "crawl_seconds": 1.774,
       "last_published_at": "2026-12-17T13:00:47+00:00",
       "days_since_last_publication": 15,
       "median_publication_gap_days": 2.0,
@@ -3115,8 +3115,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Udviklings- og Forenklingsstyrelsen",
@@ -3140,12 +3140,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.923,
+      "crawl_seconds": 1.616,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": null,
@@ -3166,8 +3166,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "It-tilsynet",
@@ -3191,12 +3191,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.671,
+      "crawl_seconds": 1.868,
       "last_published_at": "2026-09-10T00:00:00+00:00",
       "days_since_last_publication": 113,
       "median_publication_gap_days": null,
@@ -3217,8 +3217,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Lægemiddelstyrelsen",
@@ -3242,12 +3242,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.531,
+      "crawl_seconds": 3.189,
       "last_published_at": "2026-12-22T00:00:00+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 2.0,
@@ -3271,8 +3271,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Sundhedsstyrelsen",
@@ -3296,12 +3296,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.6,
+      "crawl_seconds": 1.357,
       "last_published_at": "2026-12-11T05:00:00+00:00",
       "days_since_last_publication": 21,
       "median_publication_gap_days": null,
@@ -3322,8 +3322,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Styrelsen for Patientsikkerhed",
@@ -3347,14 +3347,14 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [
         "https://stps.dk/da/nyheder -> https://stps.dk/nyt-fra-styrelsen-for-patientsikkerhed"
       ],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.621,
+      "crawl_seconds": 2.764,
       "last_published_at": "2026-12-31T16:05:19+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": null,
@@ -3376,8 +3376,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Sundhedsdatastyrelsen",
@@ -3450,12 +3450,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.516,
+      "crawl_seconds": 2.867,
       "last_published_at": "2026-12-31T00:00:00+00:00",
       "days_since_last_publication": 1,
       "median_publication_gap_days": 4.0,
@@ -3476,8 +3476,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Styrelsen for Patientklager",
@@ -3501,12 +3501,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.721,
+      "crawl_seconds": 1.882,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": 8.0,
@@ -3527,8 +3527,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Styrelsen for Grøn Arealomlægning og Vandmiljø",
@@ -3552,14 +3552,14 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [
         "https://sgav.dk/alle-nyheder?Page=1 -> https://www.sgav.dk/alle-nyheder?Page=1"
       ],
       "unexpected_redirects": [],
-      "crawl_seconds": 11.479,
+      "crawl_seconds": 8.69,
       "last_published_at": "2026-12-22T00:00:00+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 2.0,
@@ -3582,8 +3582,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Naturstyrelsen",
@@ -3607,12 +3607,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 4.657,
+      "crawl_seconds": 4.277,
       "last_published_at": "2026-12-21T09:23:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 3.0,
@@ -3636,8 +3636,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Slots- og Kulturstyrelsen",
@@ -3661,12 +3661,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.261,
+      "crawl_seconds": 2.742,
       "last_published_at": "2026-11-18T00:00:00+00:00",
       "days_since_last_publication": 44,
       "median_publication_gap_days": null,
@@ -3687,8 +3687,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Rigsarkivet",
@@ -3712,12 +3712,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.24,
+      "crawl_seconds": 1.073,
       "last_published_at": "2026-12-21T00:00:00+00:00",
       "days_since_last_publication": 11,
       "median_publication_gap_days": 10.0,
@@ -3738,8 +3738,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Dansk Sprognævn",
@@ -3763,12 +3763,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.139,
+      "crawl_seconds": 1.957,
       "last_published_at": "2026-12-01T00:00:00+00:00",
       "days_since_last_publication": 31,
       "median_publication_gap_days": 10.0,
@@ -3789,8 +3789,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Styrelsen for Samfundssikkerhed",
@@ -3814,12 +3814,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.093,
+      "crawl_seconds": 2.743,
       "last_published_at": "2026-12-22T00:00:00+00:00",
       "days_since_last_publication": 10,
       "median_publication_gap_days": 2.0,
@@ -3843,8 +3843,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Beredskabsstyrelsen",
@@ -3868,12 +3868,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.592,
+      "crawl_seconds": 3.065,
       "last_published_at": "2026-12-28T00:00:00+00:00",
       "days_since_last_publication": 4,
       "median_publication_gap_days": 3.0,
@@ -3895,8 +3895,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Dansk Dekommissionering",
@@ -3920,12 +3920,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 5.402,
+      "crawl_seconds": 4.667,
       "last_published_at": "2026-12-11T00:00:00+00:00",
       "days_since_last_publication": 21,
       "median_publication_gap_days": null,
@@ -3947,8 +3947,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Ankestyrelsen",
@@ -3972,12 +3972,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.701,
+      "crawl_seconds": 1.779,
       "last_published_at": "2026-12-18T12:30:06+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": 4.0,
@@ -4001,8 +4001,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Social- og Boligstyrelsen",
@@ -4026,12 +4026,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.85,
+      "crawl_seconds": 1.728,
       "last_published_at": "2026-12-16T19:27:28+00:00",
       "days_since_last_publication": 16,
       "median_publication_gap_days": 3.5,
@@ -4055,8 +4055,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Familieretshuset",
@@ -4080,12 +4080,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.539,
+      "crawl_seconds": 2.424,
       "last_published_at": "2026-12-08T00:00:00+00:00",
       "days_since_last_publication": 24,
       "median_publication_gap_days": null,
@@ -4106,8 +4106,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Miljøstyrelsen",
@@ -4131,12 +4131,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:16:04.392363+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 6.308,
+      "crawl_seconds": 5.356,
       "last_published_at": "2026-12-23T10:05:11+00:00",
       "days_since_last_publication": 9,
       "median_publication_gap_days": 1.5,
@@ -4158,8 +4158,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "National enhed for Særlig Kriminalitet (NSK)",
@@ -4183,12 +4183,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 8.112,
+      "crawl_seconds": 8.277,
       "last_published_at": "2026-12-17T15:29:32+00:00",
       "days_since_last_publication": 15,
       "median_publication_gap_days": 3.0,
@@ -4211,8 +4211,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Digital Sundhed Danmark",
@@ -4236,12 +4236,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 1.907,
+      "crawl_seconds": 1.893,
       "last_published_at": "2026-12-18T00:00:00+00:00",
       "days_since_last_publication": 14,
       "median_publication_gap_days": null,
@@ -4262,8 +4262,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Danmarks Nationalbank",
@@ -4287,12 +4287,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T01:13:54.468325+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 3.708,
+      "crawl_seconds": 3.274,
       "last_published_at": "2026-12-17T16:00:00+00:00",
       "days_since_last_publication": 15,
       "median_publication_gap_days": null,
@@ -4313,8 +4313,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     },
     {
       "name": "Institut for Menneskerettigheder",
@@ -4338,12 +4338,12 @@
       "public_warning": false,
       "issue_since": "",
       "issue_slots": 0,
-      "last_good": "2027-01-01T00:42:57.490896+00:00",
+      "last_good": "2027-01-01T01:43:07.191616+00:00",
       "self_test_notes": [],
       "date_pattern_warning": "",
       "redirects": [],
       "unexpected_redirects": [],
-      "crawl_seconds": 2.556,
+      "crawl_seconds": 2.349,
       "last_published_at": "2026-12-16T07:25:46+00:00",
       "days_since_last_publication": 16,
       "median_publication_gap_days": 6.0,
@@ -4364,8 +4364,8 @@
       "listing_sample": null,
       "crawl_ok": true,
       "ok": true,
-      "last_checked_at": "2027-01-01T01:43:04.006069+00:00",
-      "last_successful_at": "2027-01-01T01:43:04.006069+00:00"
+      "last_checked_at": "2027-01-01T02:12:45.464906+00:00",
+      "last_successful_at": "2027-01-01T02:12:45.464906+00:00"
     }
   ]
 }
