@@ -485,8 +485,17 @@
     }
   ],
   "monitoring": {
-    "checked_at": "2027-01-01T11:35:25.905104+00:00",
+    "checked_at": "2027-01-02T09:27:03.302298+00:00",
     "coverage": [
+      {
+        "source": "Statsministeriet",
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 15 dage; normal tærskel er 15 dage.",
+          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
+        ]
+      },
       {
         "source": "Økonomi- og Indenrigsministeriet",
         "sampled": 24,
@@ -500,7 +509,7 @@
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -531,7 +540,7 @@
           "https://fudm.dk/aktuelt/nyheder/2021/oktober/uddannelses-og-forskningsmoedet-2022-afholdes-den-7-8-april-2022/"
         ],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage.",
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage.",
           "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
         ]
       },
@@ -540,6 +549,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
+          "Ingen artikel i 12 dage; normal tærskel er 12 dage.",
           "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
         ]
       },
@@ -548,7 +558,7 @@
         "sampled": 5,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 11 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -556,7 +566,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 12 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 12 dage."
         ]
       },
       {
@@ -564,7 +574,7 @@
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -577,17 +587,14 @@
         "source": "Sundheds- og Kirkeministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage.",
-          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
-        ]
+        "checks": []
       },
       {
         "source": "Ministeriet for Natur og Dyrevelfærd",
         "sampled": 24,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 15 dage; normal tærskel er 12 dage.",
+          "Ingen artikel i 16 dage; normal tærskel er 12 dage.",
           "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
         ]
       },
@@ -595,16 +602,14 @@
         "source": "Kulturministeriet",
         "sampled": 24,
         "not_in_archive": [],
-        "checks": [
-          "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
-        ]
+        "checks": []
       },
       {
         "source": "Ministeriet for Samfundssikkerhed og Beredskab",
         "sampled": 0,
         "not_in_archive": [],
         "checks": [
-          "Ingen artikel i 14 dage; normal tærskel er 10 dage."
+          "Ingen artikel i 15 dage; normal tærskel er 10 dage."
         ]
       },
       {
@@ -620,121 +625,17 @@
         "checks": [
           "Kilden havde delvise hentefejl, men mindst én metode lykkedes."
         ]
-      }
-    ],
-    "links": [
-      {
-        "source": "Beskæftigelses- og Ligestillingsministeriet",
-        "url": "https://bm.dk/nyheder/pressemeddelelser/2027/01/ret-til-sorgorlov-ved-foraelders-doed",
-        "result": "ok",
-        "code": 200,
-        "final": "https://bm.dk/nyheder/pressemeddelelser/2027/01/ret-til-sorgorlov-ved-foraelders-doed"
-      },
-      {
-        "source": "By-, Land- og Transportministeriet",
-        "url": "https://www.bltm.dk/nyheder/2026/energipark-skal-omsaette-groen-stroem-til-lokale-arbejdspladser",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.bltm.dk/nyheder/2026/energipark-skal-omsaette-groen-stroem-til-lokale-arbejdspladser"
-      },
-      {
-        "source": "Børne-, Ældre- og Boligministeriet",
-        "url": "https://baebm.dk/nyheder/nyhedsarkiv/2027/jan/news-page",
-        "result": "ok",
-        "code": 200,
-        "final": "https://baebm.dk/nyheder/nyhedsarkiv/2027/jan/news-page"
-      },
-      {
-        "source": "Erhvervsministeriet",
-        "url": "https://www.em.dk/aktuelt/nyheder/2026/dec/news-page-4",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.em.dk/aktuelt/nyheder/2026/dec/news-page-4"
-      },
-      {
-        "source": "Finansministeriet",
-        "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://fm.dk/nyheder/nyhedsarkiv/2026/december/ny-statusrapport-fra-statistikudvalget-paa-det-offentlige-omraade-som-blev-nedsat-med-trepartsaftale-om-loen-og-arbejdsvilkaar/"
-      },
-      {
-        "source": "Forsknings-, Uddannelses- og Digitaliseringsministeriet",
-        "url": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://fudm.dk/aktuelt/nyheder/2026/december/det-danske-digitale-demokrati-er-stabilt-men-under-pres/"
-      },
-      {
-        "source": "Forsvarsministeriet",
-        "url": "https://www.fmn.dk/da/nyheder/2026/der-oprettes-i-samarbejde-med-naalakkersuisut-en-ny-rangers-enhed-i-gronland/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.fmn.dk/da/nyheder/2026/der-oprettes-i-samarbejde-med-naalakkersuisut-en-ny-rangers-enhed-i-gronland/"
-      },
-      {
-        "source": "Justitsministeriet",
-        "url": "https://www.justitsministeriet.dk/pressemeddelelse/den-stoerste-samlede-strafskaerpelse-for-personfarlig-kriminalitet-i-nyere-tid-bliver-fuldfoert-ved-aarsskiftet/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.justitsministeriet.dk/pressemeddelelse/den-stoerste-samlede-strafskaerpelse-for-personfarlig-kriminalitet-i-nyere-tid-bliver-fuldfoert-ved-aarsskiftet/"
-      },
-      {
-        "source": "Klima-, Energi- og Forsyningsministeriet",
-        "url": "https://www.kefm.dk/aktuelt/nyheder/2026/dec/begraensning-af-ny-elproduktion-fra-fossile-braendsler",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.kefm.dk/aktuelt/nyheder/2026/dec/begraensning-af-ny-elproduktion-fra-fossile-braendsler"
-      },
-      {
-        "source": "Kulturministeriet",
-        "url": "https://kum.dk/aktuelt/nyheder/238-mio-til-laeselyst-og-biblioteker-er-paa-vej-ud-i-landet",
-        "result": "ok",
-        "code": 200,
-        "final": "https://kum.dk/aktuelt/nyheder/238-mio-til-laeselyst-og-biblioteker-er-paa-vej-ud-i-landet"
       },
       {
         "source": "Miljøministeriet",
-        "url": "https://mim.dk/nyheder/pressemeddelelser/2026/december/flere-fiskemuligheder-skal-holde-haanden-under-dansk-bundgarnsfiskeri",
-        "result": "ok",
-        "code": 200,
-        "final": "https://mim.dk/nyheder/pressemeddelelser/2026/december/flere-fiskemuligheder-skal-holde-haanden-under-dansk-bundgarnsfiskeri"
-      },
-      {
-        "source": "Ministeriet for Natur og Dyrevelfærd",
-        "url": "https://www.mndv.dk/nyheder/2026/dec/danmark-og-tyskland-vil-hjaelpe-flensborg-fjord-med-fem-faelles-skridt",
-        "result": "ok",
-        "code": 200,
-        "final": "https://www.mndv.dk/nyheder/2026/dec/danmark-og-tyskland-vil-hjaelpe-flensborg-fjord-med-fem-faelles-skridt"
-      },
-      {
-        "source": "Ministeriet for Samfundssikkerhed og Beredskab",
-        "url": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/regeringen-styrker-havmiljoeberedskabet-med-leasing-af-havmiljoefartoejet-fortuna-b/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://mssb.dk/nyheder/nyhedsarkiv/2026/december/regeringen-styrker-havmiljoeberedskabet-med-leasing-af-havmiljoefartoejet-fortuna-b/"
-      },
-      {
-        "source": "Regeringen.dk",
-        "url": "https://regeringen.dk/aktuelt/nyheder/2026/aftale-om-cyberpakke-danmarks-vaern-mod-cyberangreb-styrkes/",
-        "result": "ok",
-        "code": 200,
-        "final": "https://regeringen.dk/aktuelt/nyheder/2026/aftale-om-cyberpakke-danmarks-vaern-mod-cyberangreb-styrkes/"
-      },
-      {
-        "source": "Skatte- og Vækstministeriet",
-        "url": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/skatteforvaltningen-indbringer-yderligere-ca-1-6-mia-kr-til-statskassen",
-        "result": "ok",
-        "code": 200,
-        "final": "https://svmn.dk/aktuelt/presse-nyheder/pressemeddelelser/skatteforvaltningen-indbringer-yderligere-ca-1-6-mia-kr-til-statskassen"
-      },
-      {
-        "source": "Socialministeriet",
-        "url": "https://sm.dk/nyheder/2026/december/million-indsats-skal-sikre-mere-data-og-bedre-viden-paa-socialomraadet/",
-        "result": "missing",
-        "code": 404,
-        "final": "https://sm.dk/nyheder/2026/december/million-indsats-skal-sikre-mere-data-og-bedre-viden-paa-socialomraadet/"
-      },
+        "sampled": 0,
+        "not_in_archive": [],
+        "checks": [
+          "Ingen artikel i 10 dage; normal tærskel er 10 dage."
+        ]
+      }
+    ],
+    "links": [
       {
         "source": "Statsministeriet",
         "url": "https://stm.dk/presse/pressemeddelelser/2026/finansministeren-gaar-paa-foraeldreorlov/",
@@ -744,10 +645,10 @@
       },
       {
         "source": "Sundheds- og Kirkeministeriet",
-        "url": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser",
+        "url": "https://www.skim.dk/nyheder/2027/januar/nye-initiativer-skal-styrke-forebyggelsen-af-kraeft",
         "result": "ok",
         "code": 200,
-        "final": "https://www.skim.dk/nyheder/2026/december/nedsaettelse-af-udvalg-vedr-stiftsgraenser"
+        "final": "https://www.skim.dk/nyheder/2027/januar/nye-initiativer-skal-styrke-forebyggelsen-af-kraeft"
       },
       {
         "source": "Udenrigsministeriet",
@@ -776,6 +677,20 @@
         "result": "ok",
         "code": 200,
         "final": "https://www.oim.dk/nyheder/2026/dec/oekonomi-og-indenrigsministeriet-udtaler-sig-om-to-sager-om-kommunal-overskudskapacitet-som-oeverste-tilsynsmyndighed"
+      },
+      {
+        "source": "Beskæftigelses- og Ligestillingsministeriet",
+        "url": "https://bm.dk/nyheder/nyheder/2026/11/faktaark-om-beskaeftigelseskrav-for-ret-til-dimittenddagpenge",
+        "result": "ok",
+        "code": 200,
+        "final": "https://bm.dk/nyheder/nyheder/2026/11/faktaark-om-beskaeftigelseskrav-for-ret-til-dimittenddagpenge"
+      },
+      {
+        "source": "By-, Land- og Transportministeriet",
+        "url": "https://www.bltm.dk/nyheder/2026/5-3-millioner-kroner-til-groennere-kollektiv-transport-paa-bornholm",
+        "result": "ok",
+        "code": 200,
+        "final": "https://www.bltm.dk/nyheder/2026/5-3-millioner-kroner-til-groennere-kollektiv-transport-paa-bornholm"
       }
     ]
   }
